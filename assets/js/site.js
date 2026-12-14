@@ -296,7 +296,7 @@
   function stageHTML(p, comp, ex, opts = {}) {
     const key = `ex${++exampleSeq}`; STORE.set(key, { p, comp, ex });
     return `<div class="stage" data-view="preview" data-key="${key}">
-      <div class="stage-bar"><div class="tabs" role="tablist">${["Preview", "React", "Angular", "HTML", "CSS"].map((t, i) => `<button role="tab" data-view="${t.toLowerCase()}" aria-selected="${i === 0}">${t}</button>`).join("")}</div>
+      <div class="stage-bar"><div class="tabs" role="tablist">${["Preview", "React", "Angular", "HTML", "CSS"].map((t, i) => `<button role="tab" data-view="${t.toLowerCase()}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t}</button>`).join("")}</div>
       <div class="stage-actions"><button class="act" data-act="figma" title="Copy as editable layers, then paste in Figma">${I("figma", 16)}<span>Copy to Figma</span></button><button class="act" data-act="svg" title="Download SVG">${I("download", 16)}</button><button class="act act--primary" data-act="code">${I("copy", 15)}<span>Copy code</span></button></div></div>
       <div class="canvas ${p.canvas}${ex.wide || opts.wide ? " canvas--wide" : ""}"><div class="export-root ${p.root}">${ex.html}</div></div>
       <div class="code"><pre><code></code></pre></div></div>`;
@@ -319,14 +319,32 @@
       <details class="side-group" open><summary>Components ${I("chevron-right", 14)}</summary>${cats.map((cat) => `<div class="side-sub">${cat}</div>${p.reg.filter((c) => c.category === cat).map((c) => link(`#/${pk}/components/${c.id}`, c.name, current === "c:" + c.id)).join("")}`).join("")}</details>`;
   }
 
-  function thumb(p, html, scale = 0.5, h) { return `<div class="card-thumb ${p.thumb}" aria-hidden="true" inert${h ? ` style="height:${h}px"` : ""}><div class="${p.root}" style="--s:${scale}">${html.replace(/\s(id|aria-labelledby)="[^"]*"/g, "")}</div></div>`; }
-  function thumbScale(comp) { const h = comp.examples[0].html; if (h.includes("ios-device")) return 0.2; if (comp.examples[0].wide) return 0.34; return 0.5; }
+  // Previews are decorative: strip links, ids and forms so they never take focus or duplicate ids.
+  const thumbSafe = (html) => html.replace(/\s(id|aria-labelledby|href)="[^"]*"/g, "").replace(/<a(\s|>)/g, "<span$1").replace(/<\/a>/g, "</span>").replace(/<form(\s|>)/g, "<div$1").replace(/<\/form>/g, "</div>");
+  // Thumbnails render at a design width, then fitThumbs() scales each to its card (tall ones crop from the top).
+  function thumb(p, ex) {
+    const phone = ex.html.includes("ios-device");
+    const w = phone ? "" : ex.wide ? "width:880px;" : "max-width:520px;";
+    return `<div class="card-thumb ${p.thumb}" aria-hidden="true" inert><div class="${p.root}" style="${w}">${thumbSafe(ex.html)}</div></div>`;
+  }
+  function fitThumbs() {
+    $$(".card-thumb > div").forEach((el) => {
+      const box = el.parentElement;
+      if (el.offsetWidth < 40) el.style.width = "360px";
+      const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return;
+      const aw = box.clientWidth - 40, ah = box.clientHeight - 32;
+      const s = Math.max(0.12, Math.min(0.85, aw / w, (ah / h) * 1.35));
+      el.style.setProperty("--s", s.toFixed(3));
+      box.classList.toggle("card-thumb--crop", h * s > ah);
+    });
+  }
+  let fitRAF = 0; window.addEventListener("resize", () => { cancelAnimationFrame(fitRAF); fitRAF = requestAnimationFrame(fitThumbs); });
 
   // ================================================================ PAGES
   function pageHome() {
     const phoneHTML = P.ios.reg.find((c) => c.id === "lists").examples[0].html;
     const dash = window.PATTERNS.web.find((x) => x.id === "dashboard").examples[0].html;
-    const comps = (pk) => P[pk].reg.slice(0, 8).map((c) => `<a class="card" href="#/${pk}/components/${c.id}">${thumb(P[pk], c.examples[0].html, thumbScale(c))}<div class="card-body"><b>${c.name}</b><small>${c.category}</small></div></a>`).join("");
+    const comps = (pk) => P[pk].reg.slice(0, 8).map((c) => `<div class="card">${thumb(P[pk], c.examples[0])}<div class="card-body"><b><a class="card-link" href="#/${pk}/components/${c.id}">${c.name}</a></b><small>${c.category}</small></div></div>`).join("");
     const sample = `import "${PKG}/dist/unison-web.css";\n\nexport function SaveBar() {\n  return (\n    <div className="un-root un-btn-group">\n      <button className="un-btn un-btn--default">Cancel</button>\n      <button className="un-btn un-btn--primary">Save changes</button>\n    </div>\n  );\n}`;
     return `<section class="hero"><div class="hero-badge"><i></i>${counts.web + counts.ios} components · React · Angular · Figma</div>
       <h1>One system.<br><span class="grad">Two platforms.</span></h1>
@@ -340,7 +358,10 @@
         <div class="three"><div class="feature">${I("code", 28)}<b>React</b><small>JSX with className and defaultValue, ready to paste into a component.</small></div><div class="feature">${I("layers", 28)}<b>Angular</b><small>A standalone component with the template and selector filled in.</small></div><div class="feature">${I("figma", 28)}<b>Figma</b><small>Copy, then press ⌘V in Figma. You get vector layers and real text layers, named after the parts.</small></div></div>
         <pre class="code-card" style="margin-top:16px"><code>${highlight(sample)}</code></pre></section>
       <section class="section"><div class="section-head"><div><h2>Web components</h2><p>Based on the Atlassian Design System.</p></div><a href="#/web/components">See all ${counts.web} ${I("chevron-right", 14)}</a></div><div class="cards">${comps("web")}</div></section>
-      <section class="section"><div class="section-head"><div><h2>Mobile components</h2><p>Based on Apple's Human Interface Guidelines for iOS.</p></div><a href="#/ios/components">See all ${counts.ios} ${I("chevron-right", 14)}</a></div><div class="cards">${comps("ios")}</div></section>`;
+      <section class="section"><div class="section-head"><div><h2>Mobile components</h2><p>Based on Apple's Human Interface Guidelines for iOS.</p></div><a href="#/ios/components">See all ${counts.ios} ${I("chevron-right", 14)}</a></div><div class="cards">${comps("ios")}</div></section>
+      <section class="section cta"><h2>Start building.</h2><p>Install the package, import one stylesheet, then copy any example as React, Angular or HTML.</p>
+        <div class="cta-code"><code>npm install github:kushagraathale/designsystem</code><button class="act" data-copy="npm install github:kushagraathale/designsystem" aria-label="Copy install command">${I("copy", 15)}</button></div>
+        <div class="hero-ctas"><a class="pill" href="#/start/installation">Installation guide</a><a class="pill pill--ghost" href="#/start/figma">Figma workflow</a><a class="pill pill--ghost" href="#/start/tokens">Design tokens</a></div></section>`;
   }
 
   function pageOverview(pk) {
@@ -349,12 +370,12 @@
       <p class="lede">${pk === "web" ? "For dashboards and data-heavy products. Foundations come from the Atlassian Design System: 8px spacing, semantic colour tokens with dark mode, a seven-step heading scale and components built for density." : "For native-feeling iPhone apps. Foundations come from Apple's Human Interface Guidelines: system colours that adapt to dark mode, Dynamic Type, materials, 44pt touch targets and capsule controls."}</p>
       <div class="meta-row"><a href="${p.basisUrl}" target="_blank" rel="noopener">Source: ${p.basis} ${I("external", 12)}</a><span>${p.reg.length} components</span><span>${window.PATTERNS[pk].length} patterns</span></div>
       <h2>Foundations</h2><div class="feature-grid">${FOUNDATIONS.map(([id, l, ic]) => `<a class="feature" href="#/${pk}/foundations/${id}">${I(ic, 26)}<b>${l}</b></a>`).join("")}</div>
-      <h2>Patterns</h2><div class="cards">${window.PATTERNS[pk].map((pt) => `<a class="card" href="#/${pk}/patterns/${pt.id}">${thumb(p, pt.examples[0].html, pt.examples[0].html.includes("ios-device") ? 0.2 : pt.examples[0].wide ? 0.26 : 0.45)}<div class="card-body"><b>${pt.name}</b><small>${pt.summary.split(".")[0]}.</small></div></a>`).join("")}</div>
+      <h2>Patterns</h2><div class="cards">${window.PATTERNS[pk].map((pt) => `<div class="card">${thumb(p, pt.examples[0])}<div class="card-body"><b><a class="card-link" href="#/${pk}/patterns/${pt.id}">${pt.name}</a></b><small>${pt.summary.split(".")[0]}.</small></div></div>`).join("")}</div>
       <h2>Components</h2>${componentGrid(pk)}</div>`;
   }
   function componentGrid(pk) {
     const p = P[pk]; const cats = [...new Set(p.reg.map((c) => c.category))];
-    return cats.map((cat) => `<h3>${cat}</h3><div class="cards">${p.reg.filter((c) => c.category === cat).map((c) => `<a class="card" href="#/${pk}/components/${c.id}">${thumb(p, c.examples[0].html, thumbScale(c))}<div class="card-body"><b>${c.name}</b><small>${c.summary.split(".")[0]}.</small></div></a>`).join("")}</div>`).join("");
+    return `<h2 class="sr-only">Components by category</h2>` + cats.map((cat) => `<h3>${cat}</h3><div class="cards">${p.reg.filter((c) => c.category === cat).map((c) => `<div class="card">${thumb(p, c.examples[0])}<div class="card-body"><b><a class="card-link" href="#/${pk}/components/${c.id}">${c.name}</a></b><small>${c.summary.split(".")[0]}.</small></div></div>`).join("")}</div>`).join("");
   }
   const pageComponents = (pk) => `<div class="doc"><div class="eyebrow"><span class="chip ${P[pk].chip}">${P[pk].long}</span></div><h1>Components</h1><p class="lede">${P[pk].reg.length} components based on the ${P[pk].basis}. Each one has live examples, code for React and Angular, and a Copy to Figma button.</p>${componentGrid(pk)}</div>`;
 
@@ -363,10 +384,12 @@
     const i = p.reg.indexOf(c), prev = p.reg[i - 1], next = p.reg[i + 1];
     return `<div class="doc"><div class="eyebrow"><span class="chip ${p.chip}">${p.long}</span>${c.category}</div><h1>${c.name}</h1><p class="lede">${c.summary}</p>
       <div class="meta-row"><a href="${c.source}" target="_blank" rel="noopener">Guidance: ${p.basis} ${I("external", 12)}</a><span>${c.examples.length} example${c.examples.length > 1 ? "s" : ""}</span></div>
+      <nav class="jump" aria-label="On this page">${c.examples.map((ex) => `<button data-jump="${kebab(ex.title)}">${ex.title}</button>`).join("")}<button data-jump="specs">Specifications</button><button data-jump="best-practices">Best practices</button><button data-jump="accessibility">Accessibility</button></nav>
+      <h2 class="sr-only">Examples</h2>
       ${c.examples.map((ex) => `<section class="example" id="${kebab(ex.title)}"><h3>${ex.title}</h3>${ex.desc ? `<p>${ex.desc}</p>` : ""}${stageHTML(p, c, ex)}</section>`).join("")}
-      <h2>Specifications</h2><table class="specs"><tbody>${c.specs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>
-      <h2>Best practices</h2><div class="dodont"><div class="dd dd--do"><h4>${I("success", 18)}Do</h4><ul>${c.dos.map((d) => `<li>${d}</li>`).join("")}</ul></div><div class="dd dd--dont"><h4>${I("error", 18)}Don't</h4><ul>${c.donts.map((d) => `<li>${d}</li>`).join("")}</ul></div></div>
-      <h2>Accessibility</h2><ul class="a11y">${c.a11y.map((d) => `<li>${d}</li>`).join("")}</ul>
+      <h2 id="specs">Specifications</h2><table class="specs"><tbody>${c.specs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>
+      <h2 id="best-practices">Best practices</h2><div class="dodont"><div class="dd dd--do"><h3>${I("success", 18)}Do</h3><ul>${c.dos.map((d) => `<li>${d}</li>`).join("")}</ul></div><div class="dd dd--dont"><h3>${I("error", 18)}Don’t</h3><ul>${c.donts.map((d) => `<li>${d}</li>`).join("")}</ul></div></div>
+      <h2 id="accessibility">Accessibility</h2><ul class="a11y">${c.a11y.map((d) => `<li>${d}</li>`).join("")}</ul>
       <div class="pager">${prev ? `<a href="#/${pk}/components/${prev.id}"><small>Previous</small>${prev.name}</a>` : "<span></span>"}${next ? `<a href="#/${pk}/components/${next.id}"><small>Next</small>${next.name}</a>` : ""}</div></div>`;
   }
 
@@ -376,7 +399,8 @@
     return `<div class="doc"><div class="eyebrow"><span class="chip ${p.chip}">${p.long}</span>Pattern</div><h1>${pt.name}</h1><p class="lede">${pt.summary}</p>
       <div class="meta-row"><a href="${pt.source}" target="_blank" rel="noopener">Guidance: ${p.basis} ${I("external", 12)}</a></div>
       <h2>Best practices</h2><table class="specs"><tbody>${pt.guidance.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>
-      ${pt.examples.map((ex) => `<section class="example"><h3>${ex.title}</h3>${ex.desc ? `<p>${ex.desc}</p>` : ""}${stageHTML(p, { id: pt.id, name: pt.name + " pattern" }, ex)}</section>`).join("")}
+      <h2>Examples</h2>
+      ${pt.examples.map((ex) => `<section class="example" id="${kebab(ex.title)}"><h3>${ex.title}</h3>${ex.desc ? `<p>${ex.desc}</p>` : ""}${stageHTML(p, { id: pt.id, name: pt.name + " pattern" }, ex)}</section>`).join("")}
       <div class="pager">${prev ? `<a href="#/${pk}/patterns/${prev.id}"><small>Previous</small>${prev.name}</a>` : "<span></span>"}${next ? `<a href="#/${pk}/patterns/${next.id}"><small>Next</small>${next.name}</a>` : ""}</div></div>`;
   }
 
@@ -496,21 +520,34 @@
     app.className = full ? "layout layout--full" : "layout";
     app.innerHTML = full ? `<main class="main" id="main">${html}${footer()}</main>` : `<aside class="side" aria-label="Section navigation">${sidebar(side, cur)}</aside><main class="main" id="main">${html}${footer()}</main>`;
     $$(".gnav-links a").forEach((l) => l.setAttribute("aria-current", l.dataset.sec === (a || "home") ? "page" : "false"));
-    document.title = (($("h1", app) || {}).textContent || "Unison").replace(/\s+/g, " ").trim() + (a ? " · Unison Design System" : "");
-    document.body.classList.remove("side-open");
+    document.title = (($("h1", app) || {}).innerText || "Unison").replace(/\s+/g, " ").trim() + (a ? " · Unison Design System" : "");
+    setMenu(false);
     window.scrollTo(0, 0);
-    const curLink = $(".side [aria-current='page']"); if (curLink) curLink.scrollIntoView({ block: "center" });
+    const curLink = $(".side [aria-current='page']"), sideEl = $(".side"); if (curLink && sideEl) sideEl.scrollTop = curLink.offsetTop - sideEl.clientHeight / 2;
+    fitThumbs(); if (document.fonts) document.fonts.ready.then(fitThumbs);
   }
   const footer = () => `<footer class="footer">Unison Design System · <a href="${REPO}" target="_blank" rel="noopener">GitHub</a> · Web token values from @atlaskit/tokens (Apache-2.0). Mobile values from Apple's Human Interface Guidelines. Not affiliated with Atlassian or Apple.</footer>`;
+  function setMenu(open) {
+    document.body.classList.toggle("side-open", open);
+    const b = $("#menu-btn"); if (b) { b.setAttribute("aria-expanded", open); b.setAttribute("aria-label", open ? "Close navigation" : "Open navigation"); }
+  }
   window.addEventListener("hashchange", route);
+  document.addEventListener("keydown", (e) => {
+    const tab = e.target.closest && e.target.closest("[role=tab]"); if (!tab) return;
+    const tabs = $$("[role=tab]", tab.parentElement), i = tabs.indexOf(tab);
+    const j = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+    if (j < 0) return; e.preventDefault(); tabs[j].focus(); tabs[j].click();
+  });
 
   // ================================================================ INTERACTIONS
   document.addEventListener("click", async (e) => {
     const t = e.target;
+    const jump = t.closest("[data-jump]");
+    if (jump) { const el = document.getElementById(jump.dataset.jump); if (el) { el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); } return; }
     const tab = t.closest(".stage .tabs button");
     if (tab) {
       const st = tab.closest(".stage"), view = tab.dataset.view;
-      $$(".tabs button", st).forEach((b) => b.setAttribute("aria-selected", b === tab));
+      $$(".tabs button", st).forEach((b) => { b.setAttribute("aria-selected", b === tab); b.tabIndex = b === tab ? 0 : -1; });
       st.dataset.view = view;
       if (view !== "preview") $(".code code", st).innerHTML = highlight(codeFor(STORE.get(st.dataset.key), view));
       return;
@@ -535,7 +572,8 @@
     const seg = t.closest("[data-seg] .ios-segment"); if (seg) { $$(".ios-segment", seg.parentElement).forEach((b) => b.setAttribute("aria-selected", b === seg)); return; }
     const pill = t.closest(".ios-segment-pill"); if (pill) { $$(".ios-segment-pill", pill.parentElement).forEach((b) => b.setAttribute("aria-pressed", b === pill)); return; }
     if (t.closest("#play-motion")) { $$(".motion-track").forEach((tr) => { const dot = $(".motion-dot", tr); dot.style.transition = "none"; tr.classList.remove("go"); void dot.offsetWidth; dot.style.transition = `left ${tr.dataset.dur} ${tr.dataset.ease}`; tr.classList.add("go"); }); return; }
-    if (t.closest("#menu-btn")) { document.body.classList.toggle("side-open"); return; }
+    if (t.closest("#menu-btn")) { setMenu(!document.body.classList.contains("side-open")); return; }
+    if (document.body.classList.contains("side-open") && !t.closest(".side")) { setMenu(false); return; }
     if (t.closest(".canvas a[href='#'], .card-thumb a")) e.preventDefault();
   });
   document.addEventListener("input", (e) => {
@@ -561,7 +599,7 @@
   pal.addEventListener("click", (e) => { if (e.target === pal || e.target.closest("a")) closePal(); });
   pin.addEventListener("input", () => { sel = 0; renderPal(); });
   pin.addEventListener("keydown", (e) => { const items = $$("a", pul); if (e.key === "ArrowDown") { sel = Math.min(sel + 1, items.length - 1); renderPal(); e.preventDefault(); } if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); renderPal(); e.preventDefault(); } if (e.key === "Enter" && items[sel]) { location.hash = items[sel].getAttribute("href"); closePal(); } });
-  document.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.classList.contains("open") ? closePal() : openPal(); } if (e.key === "Escape") { closePal(); document.body.classList.remove("side-open"); } if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openPal(); } });
+  document.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.classList.contains("open") ? closePal() : openPal(); } if (e.key === "Escape") { closePal(); setMenu(false); } if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openPal(); } });
 
   route();
 })();
