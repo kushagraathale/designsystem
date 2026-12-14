@@ -24,12 +24,108 @@ const shape = decls(await load("themes/atlassian-shape.js"));
 const motion = decls(await load("themes/atlassian-motion.js"));
 const typeRaw = decls(await load("themes/atlassian-typography.js"));
 const rawLight = (await import(pathToFileURL(join(art, "tokens-raw/atlassian-light.js")).href)).default;
+const rawDark = (await import(pathToFileURL(join(art, "tokens-raw/atlassian-dark.js")).href)).default;
+
+// ---------- Unison web theme (BoardUI-inspired look on Atlassian's semantic structure) ----------
+// Every Atlassian colour token keeps its meaning; only the palette under it changes (scripts/unison-palette.mjs),
+// then a few tokens are tuned by hand to the values measured on boardui.com.
+const { PALETTE, RAMPS } = await import(pathToFileURL(join(root, "scripts/unison-palette.mjs")).href);
+const cssName = (clean) => "--ds-" + clean.replace(/^color\./, "").replace(/^elevation\./, "").replace(/\./g, "-");
+const rebase = (raw, decl) => {
+  for (const t of raw) {
+    if (t.attributes?.state !== "active") continue;
+    const k = cssName(t.cleanName), ref = t.original?.value;
+    if (!(k in decl) || typeof ref !== "string") continue;
+    if (PALETTE[ref]) decl[k] = PALETTE[ref];
+    else if (/^#(388BFF|1D7AFC)/i.test(ref)) decl[k] = "#2b7fff" + ref.slice(7);
+  }
+};
+const atlLight = { ...light }, atlDark = { ...dark };
+rebase(rawLight, light);
+rebase(rawDark, dark);
+const THEME = {
+  light: {
+    "--ds-text": "#0a0a0a", "--ds-text-subtle": "#4a4a4a", "--ds-text-subtlest": "#666666",
+    "--ds-icon": "#0a0a0a", "--ds-icon-subtle": "#5c5c5c",
+    "--ds-border": "#ebebeb", "--ds-border-bold": "#737373", "--ds-border-input": "#737373", "--ds-border-focused": "#2b7fff",
+    "--ds-surface": "#ffffff", "--ds-surface-hovered": "#f7f7f7", "--ds-surface-pressed": "#ebebeb",
+    "--ds-surface-sunken": "#f7f7f7", "--ds-surface-raised": "#ffffff", "--ds-surface-raised-hovered": "#f7f7f7", "--ds-surface-raised-pressed": "#ebebeb",
+    "--ds-surface-overlay": "#ffffff", "--ds-surface-overlay-hovered": "#f7f7f7", "--ds-surface-overlay-pressed": "#ebebeb",
+    "--ds-background-input": "#ffffff", "--ds-background-input-hovered": "#fafafa", "--ds-background-input-pressed": "#ffffff",
+    "--ds-background-neutral": "#f2f2f2", "--ds-background-neutral-hovered": "#ebebeb", "--ds-background-neutral-pressed": "#d4d4d4",
+    "--ds-background-neutral-subtle-hovered": "#f5f5f5", "--ds-background-neutral-subtle-pressed": "#ebebeb",
+    "--ds-background-brand-bold": "#155dfc", "--ds-background-brand-bold-hovered": "#1447e6", "--ds-background-brand-bold-pressed": "#193cb8",
+    "--ds-background-selected": "#eff6ff", "--ds-background-selected-hovered": "#dbeafe", "--ds-background-selected-pressed": "#bedbff",
+    "--ds-background-selected-bold": "#155dfc", "--ds-background-selected-bold-hovered": "#1447e6", "--ds-background-selected-bold-pressed": "#193cb8",
+    "--ds-text-selected": "#1447e6", "--ds-icon-selected": "#155dfc", "--ds-border-selected": "#2b7fff", "--ds-text-brand": "#155dfc", "--ds-icon-brand": "#1447e6", "--ds-background-brand-subtlest-pressed": "#dbeafe",
+    "--ds-link": "#1447e6", "--ds-link-pressed": "#193cb8",
+    "--ds-skeleton": "#f2f2f2", "--ds-skeleton-subtle": "#f7f7f7",
+    "--ds-shadow-raised": "0 0 0 1px #ebebeb, 0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+    "--ds-shadow-overlay": "0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 12px 0 rgba(0, 0, 0, 0.06), 0 8px 24px -4px rgba(0, 0, 0, 0.10)",
+    "--ds-shadow-overflow": "0 0 8px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.12)",
+  },
+  dark: {
+    "--ds-text": "#fafafa", "--ds-text-subtle": "#c4c4c4", "--ds-text-subtlest": "#a1a1a1",
+    "--ds-icon": "#fafafa", "--ds-icon-subtle": "#a1a1a1",
+    "--ds-border": "#262626", "--ds-border-bold": "#8f8f8f", "--ds-border-input": "#8f8f8f", "--ds-border-focused": "#51a2ff",
+    "--ds-surface": "#121212", "--ds-surface-hovered": "#1c1c1c", "--ds-surface-pressed": "#262626",
+    "--ds-surface-sunken": "#0a0a0a", "--ds-surface-raised": "#171717", "--ds-surface-raised-hovered": "#1f1f1f", "--ds-surface-raised-pressed": "#262626",
+    "--ds-surface-overlay": "#1c1c1c", "--ds-surface-overlay-hovered": "#262626", "--ds-surface-overlay-pressed": "#2e2e2e",
+    "--ds-background-input": "#171717", "--ds-background-input-hovered": "#1c1c1c", "--ds-background-input-pressed": "#171717",
+    "--ds-background-neutral": "#262626", "--ds-background-neutral-hovered": "#2e2e2e", "--ds-background-neutral-pressed": "#404040",
+    "--ds-background-neutral-subtle-hovered": "#1f1f1f", "--ds-background-neutral-subtle-pressed": "#262626",
+    "--ds-background-brand-bold": "#51a2ff", "--ds-background-brand-bold-hovered": "#8ec5ff", "--ds-background-brand-bold-pressed": "#bedbff",
+    "--ds-background-selected": "#16255680", "--ds-background-selected-hovered": "#162556", "--ds-background-selected-pressed": "#1c398e",
+    "--ds-background-selected-bold": "#51a2ff", "--ds-background-selected-bold-hovered": "#8ec5ff", "--ds-background-selected-bold-pressed": "#bedbff",
+    "--ds-text-selected": "#8ec5ff", "--ds-icon-selected": "#8ec5ff", "--ds-border-selected": "#51a2ff", "--ds-text-brand": "#8ec5ff", "--ds-icon-brand": "#8ec5ff",
+    "--ds-link": "#8ec5ff", "--ds-link-pressed": "#bedbff",
+    "--ds-skeleton": "#262626", "--ds-skeleton-subtle": "#1c1c1c",
+    "--ds-shadow-raised": "0 0 0 1px #262626, 0 1px 2px 0 rgba(0, 0, 0, 0.3)",
+    "--ds-shadow-overlay": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px -4px rgba(0, 0, 0, 0.6)",
+    "--ds-shadow-overflow": "0 0 8px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 255, 255, 0.1)",
+  },
+};
+for (const [k, v] of Object.entries(THEME.light)) { if (!(k in light)) throw new Error("unknown light token " + k); light[k] = v; }
+for (const [k, v] of Object.entries(THEME.dark)) { if (!(k in dark)) throw new Error("unknown dark token " + k); dark[k] = v; }
+// Contrast pass: Tailwind's steps sit slightly lighter than Atlassian's, so any foreground/background pair that met
+// its target with Atlassian's values but misses it here moves its foreground one ramp step at a time until it passes.
+{
+  const { generatedPairs } = await import(pathToFileURL(join(art, "generated-pairs.js")).href);
+  const tok = (c) => "--ds-" + c.replace(/^color\./, "").replace(/\./g, "-");
+  const rgb = (v) => { if (!/^#[0-9a-f]{6}/i.test(v || "")) return null; const h = v.slice(1); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).concat(h.length >= 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1); };
+  const over = (f, b) => [0, 1, 2].map((i) => f[i] * f[3] + b[i] * (1 - f[3])).concat(1);
+  const lum = (x) => { const [r, g, b] = x.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (T, p) => { const s = rgb(T["--ds-surface"]), f = rgb(T[tok(p.foreground)]), b = rgb(T[tok(p.background)]); if (!s || !f || !b) return null; const bg = over(b, s), fg = over(f, bg); return [(Math.max(lum(fg), lum(bg)) + 0.05) / (Math.min(lum(fg), lum(bg)) + 0.05), lum(fg) < lum(bg)]; };
+  const rampOf = (v) => { const base = v.slice(0, 7).toLowerCase(); for (const r of Object.values(RAMPS)) { const i = r.indexOf(base); if (i >= 0) return [r, i]; } return null; };
+  const fixed = new Set([...Object.keys(THEME.light), ...Object.keys(THEME.dark)]);
+  for (const [T, A] of [[light, atlLight], [dark, atlDark]]) {
+    for (let pass = 0; pass < 6; pass++) {
+      let changed = 0;
+      for (const p of generatedPairs) {
+        const k = tok(p.foreground), was = ratio(A, p), now = ratio(T, p);
+        if (!was || !now || fixed.has(k) || was[0] < p.desiredContrast - 0.01 || now[0] >= p.desiredContrast - 0.01) continue;
+        const at = rampOf(T[k]); if (!at) continue;
+        const [r, i] = at, j = now[1] ? i + 1 : i - 1; if (j < 0 || j >= r.length) continue;
+        T[k] = r[j] + T[k].slice(7); changed++;
+      }
+      if (!changed) break;
+    }
+  }
+}
+// Radius: BoardUI's softer scale (badges 6, controls 10, cards 16, panels 20, sheets 24).
+Object.assign(shape, { "--ds-radius-xsmall": "0.25rem", "--ds-radius-small": "0.375rem", "--ds-radius-medium": "0.625rem", "--ds-radius-large": "1rem", "--ds-radius-xlarge": "1.25rem", "--ds-radius-xxlarge": "1.5rem" });
 
 // Atlassian Sans is not redistributable; Inter is the open-licence stand-in (same geometric, tall x-height feel).
 const FONT = `"Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif`;
 const typography = Object.fromEntries(
   Object.entries(typeRaw).map(([k, v]) => [k, v.replace(/"Atlassian Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif/g, FONT)])
 );
+// BoardUI sets headings and numbers in Inter Medium (500); small headings stay Semibold so they hold up at 12-14px.
+for (const k of Object.keys(typography)) {
+  if (/--ds-font-(heading-(xxlarge|xlarge|large|medium)|metric-)/.test(k)) typography[k] = typography[k].replace(/normal 653 /, "normal 500 ");
+  else typography[k] = typography[k].replace(/normal 653 /, "normal 600 ");
+}
+typography["--ds-font-weight-bold"] = "600";
 const motionPick = Object.fromEntries(Object.entries(motion).filter(([k]) => /^--ds-(duration|easing)-/.test(k)));
 
 const desc = {};
@@ -115,7 +211,7 @@ const header = (s) => `/* Unison Design System - ${s}\n   Generated by scripts/b
 
 const webStatic = { ...spacing, ...shape, ...typography, ...motionPick };
 const webCss =
-  header("Web tokens (values from the Atlassian Design System, @atlaskit/tokens, Apache-2.0)") +
+  header("Web tokens (Atlassian Design System token structure, @atlaskit/tokens Apache-2.0, on the Unison palette in scripts/unison-palette.mjs)") +
   block(':root, [data-theme="light"]', { "color-scheme": "light", ...light, ...webStatic }) +
   block('[data-theme="dark"]', { "color-scheme": "dark", ...dark }) +
   `@media (prefers-color-scheme: dark) {\n${block(':root:not([data-theme="light"])', { "color-scheme": "dark", ...dark }).replace(/^/gm, "  ")}}\n`;

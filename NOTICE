@@ -8,7 +8,10 @@ https://www.apache.org/licenses/LICENSE-2.0
 Files containing these values: packages/tokens/web.css, packages/tokens/tokens.json,
 packages/tokens/figma-tokens-studio.json, assets/js/tokens-data.js, dist/unison-web.css.
 The values were converted to new file formats; "Atlassian Sans" font references were
-replaced with Inter.
+replaced with Inter. Colour values were then remapped onto the colour ramps of Tailwind CSS
+(https://tailwindcss.com), Copyright Tailwind Labs, Inc., licensed under the MIT License;
+the mapping is in scripts/unison-palette.mjs. Radius, shadow and heading-weight values
+were changed by hand.
 
 iOS colour and typography values follow the published tables in Apple's Human Interface
 Guidelines. Atlassian, Apple, iPhone and iOS are trademarks of their respective owners.

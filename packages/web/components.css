@@ -14,6 +14,7 @@
 .un-focus:focus-visible, .un-root :focus-visible { outline: 2px solid var(--ds-border-focused); outline-offset: 2px; }
 
 /* ---------- Heading ---------- */
+.un-h-xxl, .un-h-xl, .un-h-l, .un-h-m, .un-kpi-value, .un-chartcard-value, .un-pageheader h1, .un-tpl h1 { letter-spacing: -0.02em; }
 .un-h-xxl { font: var(--ds-font-heading-xxlarge); margin: 0; }
 .un-h-xl { font: var(--ds-font-heading-xlarge); margin: 0; }
 .un-h-l { font: var(--ds-font-heading-large); margin: 0; }
@@ -30,18 +31,18 @@
 /* ---------- Button ---------- */
 .un-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-075);
-  height: 32px; padding: 0 var(--ds-space-150); border: 0; border-radius: var(--ds-radius-small);
+  height: 32px; padding: 0 var(--ds-space-150); border: 0; border-radius: var(--ds-radius-medium);
   font: var(--ds-font-body); font-weight: var(--ds-font-weight-medium); white-space: nowrap; cursor: pointer;
   background: var(--ds-background-neutral); color: var(--ds-text-subtle); text-decoration: none;
   transition: background var(--ds-duration-short) var(--ds-easing-out-practical);
 }
 .un-btn:hover { background: var(--ds-background-neutral-hovered); }
 .un-btn:active { background: var(--ds-background-neutral-pressed); }
-.un-btn--default { background: transparent; box-shadow: inset 0 0 0 1px var(--ds-border); }
+.un-btn--default { background: var(--ds-surface-raised); color: var(--ds-text); box-shadow: inset 0 0 0 1px var(--ds-border), 0 1px 2px rgba(0, 0, 0, 0.05); }
 .un-btn--default:hover { background: var(--ds-background-neutral-subtle-hovered); }
-.un-btn--primary { background: var(--ds-background-brand-bold); color: var(--ds-text-inverse); }
-.un-btn--primary:hover { background: var(--ds-background-brand-bold-hovered); }
-.un-btn--primary:active { background: var(--ds-background-brand-bold-pressed); }
+.un-btn--primary { background: var(--ds-background-brand-bold) linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0)); color: var(--ds-text-inverse); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.08); }
+.un-btn--primary:hover { background-color: var(--ds-background-brand-bold-hovered); }
+.un-btn--primary:active { background-color: var(--ds-background-brand-bold-pressed); }
 .un-btn--subtle { background: transparent; }
 .un-btn--subtle:hover { background: var(--ds-background-neutral-subtle-hovered); }
 .un-btn--warning { background: var(--ds-background-warning-bold); color: var(--ds-text-warning-inverse); }
@@ -91,7 +92,7 @@
 .un-input--area textarea { min-height: 72px; resize: vertical; }
 .un-input select { appearance: none; -webkit-appearance: none; cursor: pointer; }
 .un-select-value { flex: 1; }
-.un-kbd { font: var(--ds-font-body-small); color: var(--ds-text-subtlest); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-xsmall); padding: 0 4px; }
+.un-kbd { font: var(--ds-font-body-small); font-weight: var(--ds-font-weight-semibold); color: var(--ds-text-subtle); background: var(--ds-background-neutral); border-radius: var(--ds-radius-full); padding: 1px 6px; }
 
 /* ---------- Checkbox, radio, toggle, range ---------- */
 .un-check { display: inline-flex; align-items: center; gap: var(--ds-space-100); cursor: pointer; font: var(--ds-font-body); color: var(--ds-text); }
@@ -173,8 +174,8 @@
 .un-badge--removed { background: var(--ds-background-danger-subtler); color: var(--ds-text-danger); }
 .un-badge--inverse { background: var(--ds-surface); color: var(--ds-text-brand); }
 .un-lozenge {
-  display: inline-flex; align-items: center; height: 16px; padding: 0 var(--ds-space-050); border-radius: var(--ds-radius-xsmall);
-  font: var(--ds-font-heading-xxsmall); font-size: 11px; text-transform: uppercase; white-space: nowrap;
+  display: inline-flex; align-items: center; height: 20px; padding: 0 var(--ds-space-075); border-radius: var(--ds-radius-small);
+  font: var(--ds-font-body-small); font-weight: var(--ds-font-weight-medium); white-space: nowrap;
   background: var(--ds-background-neutral); color: var(--ds-text-subtle);
 }
 .un-lozenge--success { background: var(--ds-background-success); color: var(--ds-text-success); }
@@ -310,11 +311,12 @@
 .un-sidenav-header b { display: block; font: var(--ds-font-heading-xsmall); }
 .un-sidenav-header small { display: block; font: var(--ds-font-body-small); color: var(--ds-text-subtlest); }
 .un-sidenav-section { padding: var(--ds-space-200) var(--ds-space-100) var(--ds-space-050); font: var(--ds-font-heading-xxsmall); color: var(--ds-text-subtlest); }
-.un-navitem { display: flex; align-items: center; gap: var(--ds-space-100); height: 32px; padding: 0 var(--ds-space-100); border-radius: var(--ds-radius-small); color: var(--ds-text-subtle); text-decoration: none; font: var(--ds-font-body); font-weight: var(--ds-font-weight-medium); cursor: pointer; }
+.un-navitem { display: flex; align-items: center; gap: var(--ds-space-100); height: 32px; padding: 0 var(--ds-space-100); border-radius: var(--ds-radius-medium); color: var(--ds-text-subtle); text-decoration: none; font: var(--ds-font-body); font-weight: var(--ds-font-weight-medium); cursor: pointer; }
 .un-navitem:hover { background: var(--ds-background-neutral-subtle-hovered); }
 .un-navitem .ic { color: var(--ds-icon-subtle); }
-.un-navitem--selected { background: var(--ds-background-selected); color: var(--ds-text-selected); }
-.un-navitem--selected .ic { color: var(--ds-icon-selected); }
+.un-navitem--selected { background: var(--ds-background-brand-bold) linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0)); color: var(--ds-text-inverse); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.un-navitem--selected .ic { color: var(--ds-icon-inverse); }
+.un-navitem--selected .un-badge { background: rgba(255, 255, 255, 0.22); color: inherit; }
 .un-navitem .un-badge { margin-left: auto; }
 .un-topnav { display: flex; align-items: center; gap: var(--ds-space-100); height: 48px; padding: 0 var(--ds-space-150); background: var(--ds-surface); border-bottom: 1px solid var(--ds-border); }
 .un-topnav-logo { display: flex; align-items: center; gap: var(--ds-space-100); font: var(--ds-font-heading-small); color: var(--ds-text); margin-right: var(--ds-space-100); }
@@ -436,12 +438,12 @@
    ===================================================================== */
 
 /* ---------- Series colours ----------
-   Light: Atlassian chart.categorical 1–4. Dark: blue.bold, lime #6A9A23, purple.bold, orange #E06C00
-   (Atlassian palette steps), chosen because categorical 2–4 are too light for the dark lightness band.
-   Validated: adjacent CVD ΔE ≥ 26, normal-vision ΔE ≥ 29, both modes. */
+   Light: chart.categorical 1–4 (blue-500, lime-500, purple-400, orange-400). Dark: blue-500, lime-600, purple-500, orange-600
+   (same ramps, one step deeper, because the light steps fall outside the dark lightness band).
+   Validated: adjacent CVD ΔE ≥ 30, normal-vision ΔE ≥ 31, contrast ≥ 3:1 on dark cards. */
 .un-root, :root { --un-series-1: var(--ds-chart-categorical-1); --un-series-2: var(--ds-chart-categorical-2); --un-series-3: var(--ds-chart-categorical-3); --un-series-4: var(--ds-chart-categorical-4); --un-series-neutral: var(--ds-chart-neutral); }
-[data-theme="dark"] .un-root, [data-theme="dark"]:root, .un-root[data-theme="dark"] { --un-series-1: var(--ds-chart-blue-bold); --un-series-2: #6A9A23; --un-series-3: var(--ds-chart-purple-bold); --un-series-4: #E06C00; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .un-root, :root:not([data-theme="light"]) { --un-series-1: var(--ds-chart-blue-bold); --un-series-2: #6A9A23; --un-series-3: var(--ds-chart-purple-bold); --un-series-4: #E06C00; } }
+[data-theme="dark"] .un-root, [data-theme="dark"]:root, .un-root[data-theme="dark"] { --un-series-1: #2b7fff; --un-series-2: #5ea500; --un-series-3: #ad46ff; --un-series-4: #f54900; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .un-root, :root:not([data-theme="light"]) { --un-series-1: #2b7fff; --un-series-2: #5ea500; --un-series-3: #ad46ff; --un-series-4: #f54900; } }
 .un-root .s0 { --c: var(--un-series-neutral); } .un-root .s1 { --c: var(--un-series-1); } .un-root .s2 { --c: var(--un-series-2); } .un-root .s3 { --c: var(--un-series-3); } .un-root .s4 { --c: var(--un-series-4); }
 
 /* ---------- SVG charts ---------- */
