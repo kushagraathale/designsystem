@@ -1,0 +1,20 @@
+{
+  "name": "designsystem",
+  "version": "1.0.0",
+  "description": "Unison Design System: web components on Atlassian foundations and iOS components on Apple HIG foundations, with React, Angular and Figma output.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/kushagraathale/designsystem.git" },
+  "homepage": "https://kushagraathale.github.io/designsystem/",
+  "files": ["dist", "packages", "assets/js/icons.js", "LICENSE", "NOTICE"],
+  "exports": {
+    "./dist/unison-web.css": "./dist/unison-web.css",
+    "./dist/unison-ios.css": "./dist/unison-ios.css",
+    "./packages/*": "./packages/*",
+    "./icons": "./assets/js/icons.js"
+  },
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "dev": "python3 -m http.server 4173"
+  },
+  "devDependencies": { "@atlaskit/tokens": "20.15.1" }
+}
