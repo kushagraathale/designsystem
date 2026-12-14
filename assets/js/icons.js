@@ -100,6 +100,7 @@ window.ICONS = {
   "corner": '<path d="M4 20V11a7 7 0 0 1 7-7h9"/>',
   "stack": '<rect x="5" y="9" width="14" height="11" rx="2.5"/><path d="M7.5 6h9M10 3h4"/>',
   "motion": '<path d="M3 12h4M5 7.5h6M5 16.5h6"/><circle cx="16" cy="12" r="4.5"/>',
+  "sutra": '<path d="M26 7.25H10.5a3.1 3.1 0 0 0 0 6.2h3a3.1 3.1 0 0 1 0 6.2H6.5" transform="translate(0 -1.25)"/>',
   "component": '<path d="m12 3 3.5 3.5L12 10 8.5 6.5ZM12 14l3.5 3.5L12 21l-3.5-3.5ZM6.5 8.5 10 12l-3.5 3.5L3 12ZM17.5 8.5 21 12l-3.5 3.5L14 12Z"/>',
   "pattern": '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 17h7M17 13.5v7"/>',
   "figma": '<path d="M9 3.5h3v6H9a3 3 0 0 1 0-6ZM12 3.5h3a3 3 0 0 1 0 6h-3ZM9 9.5h3v6H9a3 3 0 0 1 0-6ZM15 12.5a3 3 0 1 1-3 3 3 3 0 0 1 3-3ZM9 15.5h3v2a3 3 0 1 1-3-2Z"/>',

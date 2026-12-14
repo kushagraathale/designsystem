@@ -1839,7 +1839,7 @@
 .un-topnav-search { flex: 1; max-width: 560px; margin: 0 auto; }
 .un-topnav-search .un-input { height: 32px; border-color: var(--ds-border-input-search, var(--ds-border)); }
 .un-topnav-right { display: flex; align-items: center; gap: var(--ds-space-050); }
-.un-logo-mark { display: inline-flex; width: 24px; height: 24px; border-radius: var(--ds-radius-small); background: var(--ds-background-brand-bold); color: var(--ds-text-inverse); align-items: center; justify-content: center; }
+.un-logo-mark { display: inline-flex; width: 24px; height: 24px; border-radius: var(--ds-radius-small); overflow: hidden; background: var(--ds-background-neutral-bold); color: var(--ds-text-inverse); align-items: center; justify-content: center; }
 
 /* ---------- Progress & loading ---------- */
 .un-progress { position: relative; height: 6px; width: 100%; border-radius: var(--ds-radius-full); background: var(--ds-background-neutral); overflow: hidden; }
@@ -3293,3 +3293,6 @@ polygon.un-viz-area.un-viz-line { stroke: var(--c); stroke-width: 2; }
   .un-donut-legend { grid-column: 1; }
   .un-xcards { grid-template-columns: 1fr 1fr; }
 }
+
+/* Sutra mark inside logo tiles: the thread runs off the tile's right edge, like the docs logo. */
+.un-logo-mark > .ic { width: 100%; height: 100%; stroke-width: 2.6; }
