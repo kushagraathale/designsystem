@@ -303,6 +303,8 @@
   }
   function codeFor(st, view) { const { p, comp, ex } = st; return view === "react" ? genReact(p, comp, ex) : view === "angular" ? genAngular(p, comp, ex) : view === "html" ? genHTML(p, ex) : genCSS(p, ex); }
 
+  const TPL = (pk) => (window.TEMPLATES && window.TEMPLATES[pk]) || [];
+  const tplCard = (pk, t) => `<div class="card">${thumb(P[pk], t.examples[0])}<div class="card-body"><b><a class="card-link" href="#/${pk}/templates/${t.id}">${t.name}</a></b><small>${t.examples.length > 1 ? t.examples.length + " screens · " : ""}${t.summary.split(".")[0]}.</small></div></div>`;
   // ---------------------------------------------------------------- sidebar
   function sidebar(pk, current) {
     if (pk === "start") {
@@ -316,6 +318,7 @@
       ${link(`#/${pk}`, "Overview", current === "overview", I("home", 16))}${link(`#/${pk}/components`, "All components", current === "components", I("component", 16))}
       <details class="side-group" open><summary>Foundations ${I("chevron-right", 14)}</summary>${FOUNDATIONS.map(([id, l]) => link(`#/${pk}/foundations/${id}`, l, current === "f:" + id)).join("")}</details>
       <details class="side-group" open><summary>Patterns ${I("chevron-right", 14)}</summary>${window.PATTERNS[pk].map((pt) => link(`#/${pk}/patterns/${pt.id}`, pt.name, current === "p:" + pt.id)).join("")}</details>
+      ${TPL(pk).length ? `<details class="side-group" open><summary>Templates ${I("chevron-right", 14)}</summary>${link(`#/${pk}/templates`, "All templates", current === "templates")}${TPL(pk).map((t) => link(`#/${pk}/templates/${t.id}`, t.name, current === "t:" + t.id)).join("")}</details>` : ""}
       <details class="side-group" open><summary>Components ${I("chevron-right", 14)}</summary>${cats.map((cat) => `<div class="side-sub">${cat}</div>${p.reg.filter((c) => c.category === cat).map((c) => link(`#/${pk}/components/${c.id}`, c.name, current === "c:" + c.id)).join("")}`).join("")}</details>`;
   }
 
@@ -350,7 +353,7 @@
       <h1>One system.<br><span class="grad">Two platforms.</span></h1>
       <p>Unison pairs the Atlassian Design System's foundations for dense web products with Apple's Human Interface Guidelines for iPhone. Every component ships as React, Angular, HTML and editable Figma layers.</p>
       <div class="hero-ctas"><a class="pill" href="#/web">${I("apps", 18)}Explore Web</a><a class="pill pill--ghost" href="#/ios">${I("phone", 18)}Explore Mobile</a></div>
-      <div class="stats"><div><b>${counts.web}</b><small>Web components</small></div><div><b>${counts.ios}</b><small>iOS components</small></div><div><b>${window.PATTERNS.web.length + window.PATTERNS.ios.length}</b><small>Patterns</small></div><div><b>${counts.tokens}</b><small>Design tokens</small></div></div></section>
+      <div class="stats"><div><b>${counts.web}</b><small>Web components</small></div><div><b>${counts.ios}</b><small>iOS components</small></div><div><b>${window.PATTERNS.web.length + window.PATTERNS.ios.length}</b><small>Patterns</small></div><div><b>${TPL("web").length + TPL("ios").length}</b><small>Templates</small></div><div><b>${counts.tokens}</b><small>Design tokens</small></div></div></section>
       <div class="showcase"><div class="showcase-web"><div class="browserbar"><i></i><i></i><i></i><span>your-app.example/dashboard</span></div><div class="scaled un-root">${dash}</div></div><div class="showcase-phone ios-root">${phoneHTML}</div></div>
       <section class="section"><div class="section-head"><div><h2>Built on two proven foundations.</h2><p>Web uses Atlassian's 8px spacing, 464 semantic colour tokens and dense data components. Mobile uses Apple's Dynamic Type, system colours, materials and 44pt targets.</p></div></div>
         <div class="feature-grid">${FOUNDATIONS.slice(0, 6).map(([id, l, ic]) => `<a class="feature" href="#/web/foundations/${id}">${I(ic, 28)}<b>${l}</b><small>${{ color: "Semantic tokens with light and dark values on both platforms.", typography: "Atlassian's heading and body scale; Apple's 11 Dynamic Type styles.", spacing: "8px base on web, 4pt grid with 16pt margins on iOS.", radius: "From 2px badges to 38pt sheets.", elevation: "Surfaces and shadows on web; Liquid Glass materials on iOS.", motion: "Durations, easings and spring curves." }[id]}</small></a>`).join("")}</div></section>
@@ -368,9 +371,10 @@
     const p = P[pk];
     return `<div class="doc"><div class="eyebrow"><span class="chip ${p.chip}">${p.long}</span></div><h1>${pk === "web" ? "Unison for the web" : "Unison for iPhone"}</h1>
       <p class="lede">${pk === "web" ? "For dashboards and data-heavy products. Foundations come from the Atlassian Design System: 8px spacing, semantic colour tokens with dark mode, a seven-step heading scale and components built for density." : "For native-feeling iPhone apps. Foundations come from Apple's Human Interface Guidelines: system colours that adapt to dark mode, Dynamic Type, materials, 44pt touch targets and capsule controls."}</p>
-      <div class="meta-row"><a href="${p.basisUrl}" target="_blank" rel="noopener">Source: ${p.basis} ${I("external", 12)}</a><span>${p.reg.length} components</span><span>${window.PATTERNS[pk].length} patterns</span></div>
+      <div class="meta-row"><a href="${p.basisUrl}" target="_blank" rel="noopener">Source: ${p.basis} ${I("external", 12)}</a><span>${p.reg.length} components</span><span>${window.PATTERNS[pk].length} patterns</span>${TPL(pk).length ? `<span>${TPL(pk).length} templates</span>` : ""}</div>
       <h2>Foundations</h2><div class="feature-grid">${FOUNDATIONS.map(([id, l, ic]) => `<a class="feature" href="#/${pk}/foundations/${id}">${I(ic, 26)}<b>${l}</b></a>`).join("")}</div>
       <h2>Patterns</h2><div class="cards">${window.PATTERNS[pk].map((pt) => `<div class="card">${thumb(p, pt.examples[0])}<div class="card-body"><b><a class="card-link" href="#/${pk}/patterns/${pt.id}">${pt.name}</a></b><small>${pt.summary.split(".")[0]}.</small></div></div>`).join("")}</div>
+      ${TPL(pk).length ? `<h2>Templates</h2><div class="cards">${TPL(pk).map((t) => tplCard(pk, t)).join("")}</div>` : ""}
       <h2>Components</h2>${componentGrid(pk)}</div>`;
   }
   function componentGrid(pk) {
@@ -384,13 +388,27 @@
     const i = p.reg.indexOf(c), prev = p.reg[i - 1], next = p.reg[i + 1];
     return `<div class="doc"><div class="eyebrow"><span class="chip ${p.chip}">${p.long}</span>${c.category}</div><h1>${c.name}</h1><p class="lede">${c.summary}</p>
       <div class="meta-row"><a href="${c.source}" target="_blank" rel="noopener">Guidance: ${p.basis} ${I("external", 12)}</a><span>${c.examples.length} example${c.examples.length > 1 ? "s" : ""}</span></div>
-      <nav class="jump" aria-label="On this page">${c.examples.map((ex) => `<button data-jump="${kebab(ex.title)}">${ex.title}</button>`).join("")}<button data-jump="specs">Specifications</button><button data-jump="best-practices">Best practices</button><button data-jump="accessibility">Accessibility</button></nav>
+      <nav class="jump" aria-label="On this page">${c.examples.map((ex) => `<button data-jump="ex-${kebab(ex.title)}">${ex.title}</button>`).join("")}<button data-jump="specs">Specifications</button><button data-jump="best-practices">Best practices</button><button data-jump="accessibility">Accessibility</button></nav>
       <h2 class="sr-only">Examples</h2>
-      ${c.examples.map((ex) => `<section class="example" id="${kebab(ex.title)}"><h3>${ex.title}</h3>${ex.desc ? `<p>${ex.desc}</p>` : ""}${stageHTML(p, c, ex)}</section>`).join("")}
+      ${c.examples.map((ex) => `<section class="example" id="ex-${kebab(ex.title)}"><h3>${ex.title}</h3>${ex.desc ? `<p>${ex.desc}</p>` : ""}${stageHTML(p, c, ex)}</section>`).join("")}
       <h2 id="specs">Specifications</h2><table class="specs"><tbody>${c.specs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>
       <h2 id="best-practices">Best practices</h2><div class="dodont"><div class="dd dd--do"><h3>${I("success", 18)}Do</h3><ul>${c.dos.map((d) => `<li>${d}</li>`).join("")}</ul></div><div class="dd dd--dont"><h3>${I("error", 18)}Don’t</h3><ul>${c.donts.map((d) => `<li>${d}</li>`).join("")}</ul></div></div>
       <h2 id="accessibility">Accessibility</h2><ul class="a11y">${c.a11y.map((d) => `<li>${d}</li>`).join("")}</ul>
       <div class="pager">${prev ? `<a href="#/${pk}/components/${prev.id}"><small>Previous</small>${prev.name}</a>` : "<span></span>"}${next ? `<a href="#/${pk}/components/${next.id}"><small>Next</small>${next.name}</a>` : ""}</div></div>`;
+  }
+
+  const pageTemplates = (pk) => `<div class="doc"><div class="eyebrow"><span class="chip ${P[pk].chip}">${P[pk].long}</span></div><h1>Templates</h1><p class="lede">${TPL(pk).length} full screens built only from Unison components: dashboards, AI chat, settings and generative UI. Copy a whole screen as React, Angular, HTML or Figma layers, then swap in your data.</p><div class="cards">${TPL(pk).map((t) => tplCard(pk, t)).join("")}</div></div>`;
+  function pageTemplate(pk, id) {
+    const p = P[pk], list = TPL(pk), t = list.find((x) => x.id === id); if (!t) return notFound();
+    const i = list.indexOf(t), prev = list[i - 1], next = list[i + 1];
+    const uses = (t.uses || []).map((u) => findComp(pk, u)).filter(Boolean);
+    return `<div class="doc doc--wide"><div class="eyebrow"><span class="chip ${p.chip}">${p.long}</span>Template</div><h1>${t.name}</h1><p class="lede">${t.summary}</p>
+      <div class="meta-row"><span>${t.examples.length} screen${t.examples.length > 1 ? "s" : ""}</span><span>All names and data are fictional</span></div>
+      ${uses.length ? `<p class="uses"><b>Built with</b> ${uses.map((c) => `<a href="#/${pk}/components/${c.id}">${c.name}</a>`).join("")}</p>` : ""}
+      ${t.examples.length > 1 ? `<nav class="jump" aria-label="On this page">${t.examples.map((ex) => `<button data-jump="ex-${kebab(ex.title)}">${ex.title}</button>`).join("")}</nav>` : ""}
+      <h2 class="sr-only">Screens</h2>
+      ${t.examples.map((ex) => `<section class="example" id="ex-${kebab(ex.title)}"><h3>${ex.title}</h3>${ex.desc ? `<p>${ex.desc}</p>` : ""}${stageHTML(p, { id: t.id + "-" + kebab(ex.title), name: t.name + " " + ex.title }, ex, { wide: true })}</section>`).join("")}
+      <div class="pager">${prev ? `<a href="#/${pk}/templates/${prev.id}"><small>Previous</small>${prev.name}</a>` : "<span></span>"}${next ? `<a href="#/${pk}/templates/${next.id}"><small>Next</small>${next.name}</a>` : ""}</div></div>`;
   }
 
   function pagePattern(pk, id) {
@@ -400,7 +418,7 @@
       <div class="meta-row"><a href="${pt.source}" target="_blank" rel="noopener">Guidance: ${p.basis} ${I("external", 12)}</a></div>
       <h2>Best practices</h2><table class="specs"><tbody>${pt.guidance.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>
       <h2>Examples</h2>
-      ${pt.examples.map((ex) => `<section class="example" id="${kebab(ex.title)}"><h3>${ex.title}</h3>${ex.desc ? `<p>${ex.desc}</p>` : ""}${stageHTML(p, { id: pt.id, name: pt.name + " pattern" }, ex)}</section>`).join("")}
+      ${pt.examples.map((ex) => `<section class="example" id="ex-${kebab(ex.title)}"><h3>${ex.title}</h3>${ex.desc ? `<p>${ex.desc}</p>` : ""}${stageHTML(p, { id: pt.id, name: pt.name + " pattern" }, ex)}</section>`).join("")}
       <div class="pager">${prev ? `<a href="#/${pk}/patterns/${prev.id}"><small>Previous</small>${prev.name}</a>` : "<span></span>"}${next ? `<a href="#/${pk}/patterns/${next.id}"><small>Next</small>${next.name}</a>` : ""}</div></div>`;
   }
 
@@ -514,6 +532,8 @@
       else if (b === "components" && !c) { cur = "components"; html = pageComponents(a); }
       else if (b === "components") { cur = "c:" + c; html = pageComponent(a, c); }
       else if (b === "patterns") { cur = "p:" + c; html = pagePattern(a, c); }
+      else if (b === "templates" && !c) { cur = "templates"; html = pageTemplates(a); }
+      else if (b === "templates") { cur = "t:" + c; html = pageTemplate(a, c); }
       else if (b === "foundations") { cur = "f:" + c; html = foundation(a, c); }
       else html = notFound();
     } else { html = notFound(); full = true; }
@@ -586,6 +606,7 @@
     ...["web", "ios"].flatMap((pk) => [
       ...P[pk].reg.map((c) => ({ t: c.name, s: `${P[pk].label} · ${c.category}`, h: `#/${pk}/components/${c.id}` })),
       ...window.PATTERNS[pk].map((x) => ({ t: x.name, s: `${P[pk].label} · Pattern`, h: `#/${pk}/patterns/${x.id}` })),
+      ...TPL(pk).map((x) => ({ t: x.name, s: `${P[pk].label} · Template`, h: `#/${pk}/templates/${x.id}` })),
       ...FOUNDATIONS.map(([id, l]) => ({ t: l, s: `${P[pk].label} · Foundation`, h: `#/${pk}/foundations/${id}` })),
     ]),
     ...START.map(([id, l]) => ({ t: l, s: "Get started", h: `#/start/${id}` })),
