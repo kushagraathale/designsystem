@@ -1,5 +1,5 @@
 // Sutra icon set: original 24px outline icons (MIT, part of this repo).
-// Apple's SF Symbols and Atlassian's icon glyphs are licensed separately, so neither is redistributed here.
+// Every glyph here is original to Sutra.
 window.ICONS = {
   "chevron-down": '<path d="m6 9 6 6 6-6"/>',
   "chevron-up": '<path d="m6 15 6-6 6 6"/>',

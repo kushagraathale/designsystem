@@ -1,13 +1,13 @@
 // Builds every token artifact from two sources:
-//   Web    -> @atlaskit/tokens (Apache-2.0), the Atlassian Design System's own published values
-//   Mobile -> Apple Human Interface Guidelines tables (iOS system colours, Dynamic Type "Large")
-// Usage: ATLASKIT_TOKENS=/path/to/@atlaskit/tokens node scripts/build-tokens.mjs
+//   Web    -> the upstream Apache-2.0 token package in devDependencies (see NOTICE), on the Sutra palette
+//   Mobile -> the iOS system colour and Dynamic Type "Large" tables below
+// Usage: npm run build:tokens   (or TOKENS_SOURCE=/path/to/package node scripts/build-tokens.mjs)
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const atk = process.env.ATLASKIT_TOKENS || join(root, "node_modules/@atlaskit/tokens");
+const atk = process.env.TOKENS_SOURCE || join(root, "node_modules/@atlaskit/tokens");
 const art = join(atk, "dist/esm/artifacts");
 const load = async (p) => (await import(pathToFileURL(join(art, p)).href)).default;
 
@@ -26,8 +26,8 @@ const typeRaw = decls(await load("themes/atlassian-typography.js"));
 const rawLight = (await import(pathToFileURL(join(art, "tokens-raw/atlassian-light.js")).href)).default;
 const rawDark = (await import(pathToFileURL(join(art, "tokens-raw/atlassian-dark.js")).href)).default;
 
-// ---------- Sutra web theme (BoardUI-inspired look on Atlassian's semantic structure) ----------
-// Every Atlassian colour token keeps its meaning; only the palette under it changes (scripts/sutra-palette.mjs),
+// ---------- Sutra web theme (BoardUI-inspired look on the upstream semantic structure) ----------
+// Every colour token keeps its meaning; only the palette under it changes (scripts/sutra-palette.mjs),
 // then a few tokens are tuned by hand to the values measured on boardui.com.
 const { PALETTE, RAMPS } = await import(pathToFileURL(join(root, "scripts/sutra-palette.mjs")).href);
 const cssName = (clean) => "--ds-" + clean.replace(/^color\./, "").replace(/^elevation\./, "").replace(/\./g, "-");
@@ -87,8 +87,8 @@ const THEME = {
 };
 for (const [k, v] of Object.entries(THEME.light)) { if (!(k in light)) throw new Error("unknown light token " + k); light[k] = v; }
 for (const [k, v] of Object.entries(THEME.dark)) { if (!(k in dark)) throw new Error("unknown dark token " + k); dark[k] = v; }
-// Contrast pass: Tailwind's steps sit slightly lighter than Atlassian's, so any foreground/background pair that met
-// its target with Atlassian's values but misses it here moves its foreground one ramp step at a time until it passes.
+// Contrast pass: Tailwind's steps sit slightly lighter than the upstream palette, so any foreground/background pair that met
+// its target with the upstream values but misses it here moves its foreground one ramp step at a time until it passes.
 {
   const { generatedPairs } = await import(pathToFileURL(join(art, "generated-pairs.js")).href);
   const tok = (c) => "--ds-" + c.replace(/^color\./, "").replace(/\./g, "-");
@@ -115,10 +115,14 @@ for (const [k, v] of Object.entries(THEME.dark)) { if (!(k in dark)) throw new E
 // Radius: BoardUI's softer scale (badges 6, controls 10, cards 16, panels 20, sheets 24).
 Object.assign(shape, { "--ds-radius-xsmall": "0.25rem", "--ds-radius-small": "0.375rem", "--ds-radius-medium": "0.625rem", "--ds-radius-large": "1rem", "--ds-radius-xlarge": "1.25rem", "--ds-radius-xxlarge": "1.5rem" });
 
-// Atlassian Sans is not redistributable; Inter is the open-licence stand-in (same geometric, tall x-height feel).
+// The upstream brand typefaces aren't redistributable: every sans family becomes Inter (open licence, same tall
+// x-height feel) and the code family falls back to the system monospace stack.
 const FONT = `"Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif`;
+const MONO = `ui-monospace, Menlo, "Segoe UI Mono", "Ubuntu Mono", monospace`;
 const typography = Object.fromEntries(
-  Object.entries(typeRaw).map(([k, v]) => [k, v.replace(/"Atlassian Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif/g, FONT)])
+  Object.entries(typeRaw).map(([k, v]) => [k, v
+    .replace(/"[^"]+", ui-sans-serif, [^,]+, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif/g, FONT)
+    .replace(/"[^"]+", ui-monospace, Menlo, "Segoe UI Mono", "Ubuntu Mono", monospace/g, MONO)])
 );
 // BoardUI sets headings and numbers in Inter Medium (500); small headings stay Semibold so they hold up at 12-14px.
 for (const k of Object.keys(typography)) {
@@ -135,7 +139,7 @@ for (const t of rawLight) {
   desc[css] = t.attributes.description || "";
 }
 
-// ---------- Apple iOS (HIG) ----------
+// ---------- iOS ----------
 const rgba = (r, g, b, a) => `rgba(${r}, ${g}, ${b}, ${a})`;
 const ios = {
   colors: [
@@ -177,7 +181,7 @@ const ios = {
     ["separator", "Separator", rgba(60, 60, 67, 0.29), rgba(84, 84, 88, 0.6), "Separators", "Hairlines that let content show through"],
     ["opaque-separator", "Opaque separator", "#C6C6C8", "#38383A", "Separators", "Hairlines that hide content beneath"],
   ],
-  // HIG Dynamic Type, "Large (default)" column. Tracking from the HIG SF Pro tracking table.
+  // Dynamic Type, "Large (default)" column, with the published tracking values.
   type: [
     ["large-title", "Large Title", 34, 41, 400, 700, 0.4],
     ["title1", "Title 1", 28, 34, 400, 700, 0.38],
@@ -193,7 +197,7 @@ const ios = {
   ],
   // 4pt grid; 16 compact margin, 20 regular margin, 44 minimum hit target.
   space: [["0", 0], ["050", 2], ["100", 4], ["150", 6], ["200", 8], ["300", 12], ["400", 16], ["500", 20], ["600", 24], ["800", 32], ["1100", 44], ["1200", 48]],
-  // Apple does not publish a radius scale; these are the radii its iOS components use (continuous corners).
+  // There is no published iOS radius scale; these are the radii system components use (continuous corners).
   radius: [["xs", 4], ["sm", 8], ["md", 10], ["lg", 12], ["xl", 16], ["2xl", 22], ["3xl", 26], ["sheet", 38], ["full", 999]],
   // SwiftUI spring presets rendered as CSS linear() curves (approximate).
   motion: [
@@ -211,7 +215,7 @@ const header = (s) => `/* Sutra Design System - ${s}\n   Generated by scripts/bu
 
 const webStatic = { ...spacing, ...shape, ...typography, ...motionPick };
 const webCss =
-  header("Web tokens (Atlassian Design System token structure, @atlaskit/tokens Apache-2.0, on the Sutra palette in scripts/sutra-palette.mjs)") +
+  header("Web tokens (includes Apache-2.0 values modified for Sutra, see NOTICE; palette in scripts/sutra-palette.mjs)") +
   block(':root, [data-theme="light"]', { "color-scheme": "light", ...light, ...webStatic }) +
   block('[data-theme="dark"]', { "color-scheme": "dark", ...dark }) +
   `@media (prefers-color-scheme: dark) {\n${block(':root:not([data-theme="light"])', { "color-scheme": "dark", ...dark }).replace(/^/gm, "  ")}}\n`;
@@ -238,7 +242,7 @@ const glass = (mode) => mode === "light"
   ? { "--ios-glass": "rgba(255, 255, 255, 0.62)", "--ios-glass-edge": "rgba(255, 255, 255, 0.85)", "--ios-glass-shadow": "0 8px 32px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06)", "--ios-shadow-menu": "0 10px 40px rgba(0, 0, 0, 0.18), 0 0 1px rgba(0, 0, 0, 0.2)", "--ios-dimming": "rgba(0, 0, 0, 0.2)" }
   : { "--ios-glass": "rgba(40, 40, 44, 0.62)", "--ios-glass-edge": "rgba(255, 255, 255, 0.14)", "--ios-glass-shadow": "0 8px 32px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3)", "--ios-shadow-menu": "0 10px 40px rgba(0, 0, 0, 0.6), 0 0 1px rgba(255, 255, 255, 0.2)", "--ios-dimming": "rgba(0, 0, 0, 0.48)" };
 const iosCss =
-  header("iOS tokens (values from the Apple Human Interface Guidelines)") +
+  header("iOS tokens") +
   block(':root, [data-theme="light"]', { ...iosVars("light"), ...glass("light"), ...iosStatic }) +
   block('[data-theme="dark"]', { ...iosVars("dark"), ...glass("dark") }) +
   `@media (prefers-color-scheme: dark) {\n${block(':root:not([data-theme="light"])', { ...iosVars("dark"), ...glass("dark") }).replace(/^/gm, "  ")}}\n`;

@@ -1,7 +1,6 @@
-// Mobile components: foundations from Apple's Human Interface Guidelines (iOS).
+// Mobile (iOS) components.
 (function () {
   const I = window.ic;
-  const HIG = (p) => `https://developer.apple.com/design/human-interface-guidelines/${p}`;
   const spokes = (s = 20) => `<svg class="ios-activity" width="${s}" height="${s}" viewBox="0 0 20 20" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<rect x="9" y="1" width="2" height="5.5" rx="1" fill="currentColor" opacity="${(1 - i * 0.11).toFixed(2)}" transform="rotate(${-i * 45} 10 10)"/>`).join("")}</svg>`;
   const status = `<div class="ios-statusbar"><span>9:41</span><div class="ios-island"></div><span class="ios-statusbar-icons">${I("cellular", 17)}${I("wifi", 17)}${I("battery", 25)}</span></div>`;
   const phone = (inner, cls = "") => `<div class="ios-device"><div class="ios-screen ${cls}">${status}${inner}<div class="ios-home-indicator"></div></div></div>`;
@@ -14,7 +13,7 @@
   window.IOSH = { phone, cell, sw, tabbar, spokes, settingsList, stage };
   window.REG_IOS = [
     // ---------------- Actions ----------------
-    { id: "button", name: "Buttons", category: "Menus and actions", source: HIG("buttons"),
+    { id: "button", name: "Buttons", category: "Menus and actions", source: "",
       summary: "Buttons start an action. iOS buttons are capsules, sized for touch, with styles that show how important the action is.",
       examples: [
         { title: "Styles", desc: "Filled for the most likely action, tinted and gray for secondary ones, plain for low emphasis, and glass for controls floating over content.", html: `<div class="ios-row"><button class="ios-btn">Filled</button><button class="ios-btn ios-btn--tinted">Tinted</button><button class="ios-btn ios-btn--gray">Gray</button><button class="ios-btn ios-btn--plain">Plain</button><button class="ios-btn ios-btn--glass">Glass</button><button class="ios-btn ios-btn--destructive">Delete</button><button class="ios-btn ios-btn--destructive ios-btn--tinted">Remove</button><button class="ios-btn" disabled>Disabled</button></div>` },
@@ -24,30 +23,30 @@
       dos: ["Use a verb: “Continue”, “Add to Cart”.", "Make the most likely action the filled button."], donts: ["Don't put more than one filled button in a view.", "Don't make hit targets smaller than 44pt even if the button looks smaller."],
       a11y: ["Support Dynamic Type; labels must grow.", "Icon-only buttons need an accessibility label."] },
 
-    { id: "menus", name: "Menus and pull-down buttons", category: "Menus and actions", source: HIG("pull-down-buttons"),
+    { id: "menus", name: "Menus and pull-down buttons", category: "Menus and actions", source: "",
       summary: "A pull-down button reveals a menu of actions. Items have a trailing symbol; destructive items are red and last.",
       examples: [{ title: "Pull-down menu", desc: "Group items with separators. A top row of compact actions works well for the most common commands.", html: `<div class="ios-col" style="align-items:flex-end;width:280px"><button class="ios-glass-btn ios-glass-btn--round" aria-label="More" aria-expanded="true">${I("more", 22)}</button><div class="ios-menu" role="menu"><div class="ios-menu-row"><div>${I("copy", 20)}Copy</div><div>${I("share", 20)}Share</div><div>${I("bookmark", 20)}Save</div></div><div class="ios-menu-item" role="menuitem"><span>Rename</span>${I("edit", 18)}</div><div class="ios-menu-item" role="menuitem"><span>Move to Folder</span>${I("folder", 18)}</div><div class="ios-menu-sep"></div><div class="ios-menu-item" role="menuitem"><span>Sort By<small>Date Modified</small></span>${I("chevron-right", 16)}</div><div class="ios-menu-sep"></div><div class="ios-menu-item ios-menu-item--destructive" role="menuitem"><span>Delete</span>${I("trash", 18)}</div></div></div>` }],
       specs: [["Width", "250pt"], ["Item height", "44pt"], ["Material", "Glass, regular thickness"], ["Radius", "22pt"]],
       dos: ["Keep menus short and use title-style capitalisation."], donts: ["Don't hide the main action in a menu."], a11y: ["Menus must be reachable with VoiceOver and Full Keyboard Access."] },
 
-    { id: "context-menu", name: "Context menus", category: "Menus and actions", source: HIG("context-menus"),
+    { id: "context-menu", name: "Context menus", category: "Menus and actions", source: "",
       summary: "A long press shows a preview and a context menu of actions for that item.",
       examples: [{ title: "Preview and menu", desc: "The background blurs; the item lifts with a preview above its menu.", html: phone(`<div class="ios-content" style="padding:20px 24px;gap:10px;align-items:center;justify-content:center;background:var(--ios-dimming);backdrop-filter:blur(12px)"><div class="ios-preview-card"><div style="height:150px;background:linear-gradient(135deg,#ffb36b,#ff6f91)"></div><div style="padding:12px 14px"><b class="ios-headline">Lisbon trip</b><p class="ios-footnote ios-secondary">48 photos · Oct 2026</p></div></div><div class="ios-menu"><div class="ios-menu-item"><span>Share</span>${I("share", 18)}</div><div class="ios-menu-item"><span>Add to Favorites</span>${I("heart", 18)}</div><div class="ios-menu-item"><span>Copy Link</span>${I("link", 18)}</div><div class="ios-menu-sep"></div><div class="ios-menu-item ios-menu-item--destructive"><span>Delete Album</span>${I("trash", 18)}</div></div></div>`, "ios-screen--short") }],
       specs: [["Trigger", "Long press or secondary click"], ["Menu width", "250pt"], ["Preview", "Lifted, 22pt radius"]],
       dos: ["Offer the same actions elsewhere too; context menus are hidden."], donts: ["Don't put a feature only in a context menu."], a11y: ["VoiceOver exposes these as custom actions."] },
 
-    { id: "edit-menu", name: "Edit menus", category: "Menus and actions", source: HIG("edit-menus"),
+    { id: "edit-menu", name: "Edit menus", category: "Menus and actions", source: "",
       summary: "The edit menu appears over selected text with Cut, Copy, Paste and related commands.",
       examples: [{ title: "Edit menu", desc: "", html: stage(`<div class="ios-edit-menu" role="menu"><button>Cut</button><i></i><button>Copy</button><i></i><button>Paste</button><i></i><button>Look Up</button><i></i><button aria-label="More">${I("chevron-right", 14)}</button></div><p class="ios-body">Ship the <span class="ios-selection">dashboard redesign</span> before the quarterly review.</p>`) }],
       specs: [["Height", "40pt"], ["Shape", "Capsule, glass"], ["Commands", "Cut, Copy, Paste, then app-specific"]], dos: ["Add only commands that act on the selection."], donts: ["Don't replace the system edit menu."], a11y: ["Works with VoiceOver rotor actions."] },
 
-    { id: "activity-view", name: "Activity views (share sheet)", category: "Menus and actions", source: HIG("activity-views"),
+    { id: "activity-view", name: "Activity views (share sheet)", category: "Menus and actions", source: "",
       summary: "The share sheet offers people, apps and actions for the current item.",
       examples: [{ title: "Share sheet", desc: "", html: phone(`<div class="ios-content"></div><div class="ios-dim"></div><div class="ios-sheet ios-sheet--grouped"><div class="ios-grabber"></div><div class="ios-sheet-head"><div class="ios-row" style="gap:10px"><span class="ios-icon-tile ios-icon-tile--lg" style="background:linear-gradient(135deg,#ffb36b,#ff6f91)">${I("photo", 22)}</span><div><b class="ios-headline">Lisbon trip</b><div class="ios-footnote ios-secondary">48 photos</div></div></div><button class="ios-btn ios-btn--gray ios-btn--circle ios-btn--small" aria-label="Close" style="color:var(--ios-secondary-label)">${I("close", 16)}</button></div><div class="ios-share-people"><div><span class="ios-avatar ios-avatar--lg">AK</span>Amara</div><div><span class="ios-avatar ios-avatar--lg" style="background:linear-gradient(#7fb2ff,#4a7bd8)">LM</span>Leo</div><div><span class="ios-avatar ios-avatar--lg" style="background:linear-gradient(#ffb27a,#e9784a)">PS</span>Priya</div><div><span class="ios-avatar ios-avatar--lg" style="background:linear-gradient(#9be3b0,#3fb46b)">JR</span>Jonah</div></div><div class="ios-list-section"><div class="ios-list">${cell("Copy", { chevron: false, trailing: I("copy", 20) })}${cell("Add to Shared Album", { chevron: false, trailing: I("photo", 20) })}${cell("Save to Files", { chevron: false, trailing: I("folder", 20) })}</div></div></div>`, "ios-screen--short") }],
       specs: [["Presentation", "Sheet, medium detent"], ["Rows", "52pt"]], dos: ["Use the system share sheet instead of building your own."], donts: ["Don't add actions that duplicate system ones."], a11y: ["System sheet is fully accessible by default."] },
 
     // ---------------- Navigation ----------------
-    { id: "navigation-bar", name: "Navigation bars", category: "Navigation and search", source: HIG("navigation-bars"),
+    { id: "navigation-bar", name: "Navigation bars", category: "Navigation and search", source: "",
       summary: "The navigation bar shows the current screen's title, a back button and a few controls. Large titles collapse to inline titles on scroll.",
       examples: [
         { title: "Large title", desc: "Use large titles at the top of a hierarchy. Controls float in glass buttons.", html: phone(`<div class="ios-navbar"><div class="ios-navbar-row"><span class="ios-navbar-side"></span><span class="ios-navbar-side ios-navbar-side--end"><span class="ios-glass-group"><button aria-label="Filter">${I("filter", 20)}</button><button aria-label="New">${I("compose", 20)}</button></span></span></div><h1 class="ios-large-title">Settings</h1><div class="ios-search">${I("search", 17)}<input placeholder="Search" aria-label="Search">${I("mic", 17)}</div></div><div class="ios-content" style="padding-top:12px">${settingsList}</div>`) },
@@ -56,7 +55,7 @@
       specs: [["Bar height", "44pt + 52pt large title"], ["Large title", "Large Title, bold (34pt)"], ["Inline title", "Headline (17pt semibold)"], ["Side margins", "16pt"]],
       dos: ["Use a short title that names the content.", "Keep to two or three bar buttons."], donts: ["Don't put a segmented control and a large title together without a clear hierarchy."], a11y: ["Back buttons keep their label for VoiceOver even when only the chevron shows."] },
 
-    { id: "tab-bar", name: "Tab bars", category: "Navigation and search", source: HIG("tab-bars"),
+    { id: "tab-bar", name: "Tab bars", category: "Navigation and search", source: "",
       summary: "A tab bar switches between top-level sections. On current iOS it floats above content as a glass capsule.",
       examples: [
         { title: "Floating tab bar", desc: "Three to five tabs. A separate search tab can sit at the trailing end.", html: phone(`<div class="ios-navbar"><h1 class="ios-large-title" style="padding-top:44px">Inbox</h1></div><div class="ios-content">${[["Priya Shah", "Design review moved to 3 PM", "9:24"], ["Leo Martin", "New tokens are merged 🎉", "8:02"], ["Amara Kofi", "Can you check the chart colours?", "Yesterday"], ["Jonah Reyes", "Sprint notes", "Monday"]].map(([n, m, t]) => `<div class="ios-cell"><span class="ios-avatar">${n.split(" ").map((x) => x[0]).join("")}</span><div class="ios-cell-content"><div class="ios-cell-text"><b class="ios-headline">${n}</b><small>${m}</small></div><span class="ios-footnote ios-secondary">${t}</span></div></div>`).join("")}</div>${tabbar(2)}`, "ios-screen--plain") },
@@ -65,88 +64,88 @@
       specs: [["Height", "62pt floating · 49pt + safe area classic"], ["Tabs", "3 to 5"], ["Label", "10pt medium"], ["Badge", "systemRed, 18pt"]],
       dos: ["Use tabs for navigation, never for actions.", "Keep the tab bar visible on every top-level screen."], donts: ["Don't disable a tab; show an empty state inside it."], a11y: ["Labels are required even when icons are clear."] },
 
-    { id: "toolbar", name: "Toolbars", category: "Navigation and search", source: HIG("toolbars"),
+    { id: "toolbar", name: "Toolbars", category: "Navigation and search", source: "",
       summary: "A toolbar holds actions for the current screen at the bottom, in grouped glass buttons.",
       examples: [{ title: "Bottom toolbar", desc: "", html: phone(`<div class="ios-navbar"><div class="ios-navbar-row"><span class="ios-navbar-side"><button class="ios-glass-btn ios-glass-btn--round" aria-label="Back">${I("chevron-left", 22)}</button></span><span class="ios-navbar-title">Sprint notes</span><span class="ios-navbar-side ios-navbar-side--end"><button class="ios-glass-btn ios-glass-btn--round ios-glass-btn--tint" aria-label="Done">${I("check", 22, ' stroke-width="2.4"')}</button></span></div></div><div class="ios-content" style="padding:8px 20px"><p class="ios-body">Ship the filter bar first. Then the chart palette in dark mode, validated against the surface.</p></div><div class="ios-toolbar"><span class="ios-glass-group"><button aria-label="Checklist">${I("list", 22)}</button><button aria-label="Camera">${I("camera", 22)}</button><button aria-label="Attach">${I("link", 22)}</button></span><button class="ios-glass-btn ios-glass-btn--round" aria-label="New note">${I("compose", 22)}</button></div>`, "ios-screen--short ios-screen--plain") }],
       specs: [["Buttons", "44pt circles, glass"], ["Inset", "21pt from screen edges"]], dos: ["Group related actions in one glass capsule."], donts: ["Don't show a toolbar and a tab bar at the same time."], a11y: ["Every icon needs an accessibility label."] },
 
-    { id: "search-field", name: "Search fields", category: "Navigation and search", source: HIG("search-fields"),
+    { id: "search-field", name: "Search fields", category: "Navigation and search", source: "",
       summary: "A search field filters content as people type. It's a capsule with a magnifying glass and optional dictation.",
       examples: [{ title: "Idle and active", desc: "When active, a Cancel button appears and the keyboard shows.", html: stage(`<div class="ios-search">${I("search", 17)}<input placeholder="Search" aria-label="Search">${I("mic", 17)}</div><div class="ios-search-row"><div class="ios-search">${I("search", 17)}<input value="dashboard" aria-label="Search"><span style="color:var(--ios-tertiary-label)">${I("close", 16)}</span></div><button class="ios-btn ios-btn--plain">Cancel</button></div><div class="ios-row" style="gap:8px"><button class="ios-segment-pill" aria-pressed="true">All</button><button class="ios-segment-pill">Notes</button><button class="ios-segment-pill">Files</button><button class="ios-segment-pill">People</button></div>`) }],
       specs: [["Height", "36pt"], ["Fill", "tertiarySystemFill"], ["Shape", "Capsule"], ["Text", "Body (17pt)"]], dos: ["Show recent searches when the field is empty."], donts: ["Don't make people press Return to see results."], a11y: ["Placeholder says what can be searched."] },
 
-    { id: "page-control", name: "Page controls", category: "Navigation and search", source: HIG("page-controls"),
+    { id: "page-control", name: "Page controls", category: "Navigation and search", source: "",
       summary: "Page controls show how many pages there are and which one is visible.",
       examples: [{ title: "Page control", desc: "", html: `<div class="ios-row" style="gap:24px"><div class="ios-pagecontrol"><span aria-current="page"></span><span></span><span></span><span></span></div><div class="ios-pagecontrol ios-pagecontrol--bg"><span></span><span aria-current="page"></span><span></span></div></div>` }],
       specs: [["Dot", "7pt, 9pt gap"], ["Current", "label colour; others tertiaryLabel"]], dos: ["Use for flat, ordered pages."], donts: ["Don't use for more than about 10 pages."], a11y: ["Supports swipe up/down to change page in VoiceOver."] },
 
     // ---------------- Presentation ----------------
-    { id: "sheet", name: "Sheets", category: "Presentation", source: HIG("sheets"),
+    { id: "sheet", name: "Sheets", category: "Presentation", source: "",
       summary: "A sheet slides up for a focused task. Medium detents keep the parent visible; large detents cover most of it.",
       examples: [{ title: "Medium detent", desc: "A grabber shows it can be resized. Cancel on the left, Done on the right.", html: phone(`<div class="ios-navbar"><h1 class="ios-large-title" style="padding-top:44px">Reminders</h1></div><div class="ios-content">${settingsList}</div><div class="ios-dim" style="background:rgba(0,0,0,.12)"></div><div class="ios-sheet ios-sheet--grouped" style="top:300px"><div class="ios-grabber"></div><div class="ios-sheet-head"><button class="ios-glass-btn ios-glass-btn--round" aria-label="Cancel">${I("close", 20)}</button><span class="ios-headline">New Reminder</span><button class="ios-glass-btn ios-glass-btn--round ios-glass-btn--tint" aria-label="Add">${I("check", 20, ' stroke-width="2.4"')}</button></div><div class="ios-list-section"><div class="ios-list"><div class="ios-field" style="border-radius:0"><input placeholder="Title" aria-label="Title"></div><div class="ios-field" style="border-radius:0;border-top:.5px solid var(--ios-separator)"><input placeholder="Notes" aria-label="Notes"></div></div></div><div class="ios-list-section"><div class="ios-list">${cell("Date", { icon: "calendar", tile: "bg-red", chevron: false, trailing: sw(true) })}${cell("Time", { icon: "clock", tile: "bg-blue", chevron: false, trailing: sw(false) })}</div></div></div>`) }],
       specs: [["Corner radius", "38pt (inset sheets)"], ["Detents", "medium (about half) · large"], ["Grabber", "36 × 5pt, tertiaryLabel"]],
       dos: ["Use for short, self-contained tasks.", "Ask before dismissing a sheet with unsaved changes."], donts: ["Don't stack sheets more than one deep."], a11y: ["Swipe down and Escape both dismiss; VoiceOver uses the two-finger scrub."] },
 
-    { id: "alert", name: "Alerts", category: "Presentation", source: HIG("alerts"),
+    { id: "alert", name: "Alerts", category: "Presentation", source: "",
       summary: "Alerts interrupt to deliver critical information or confirm a destructive action. Use them sparingly.",
       examples: [{ title: "Two actions", desc: "The title states the problem; the message adds detail. The safe choice is on the left.", html: phone(`<div class="ios-content">${settingsList}</div><div class="ios-dim"></div><div class="ios-center"><div class="ios-alert" role="alertdialog" aria-labelledby="al-t"><h4 id="al-t">Delete “Lisbon trip”?</h4><p>This album and its 48 photos will be deleted from all your devices.</p><div class="ios-alert-actions"><button class="ios-btn">Cancel</button><button class="ios-btn ios-btn--destructive">Delete</button></div></div></div>`, "ios-screen--short") },
         { title: "Stacked actions", desc: "Use a stacked layout when there are three actions or long labels.", html: `<div class="ios-alert" role="alertdialog" style="position:relative"><h4>Allow “Sutra” to use your location?</h4><p>Your location is used to show nearby offices and meeting rooms.</p><div class="ios-alert-actions ios-alert-actions--stacked"><button class="ios-btn ios-btn--primary">Allow While Using App</button><button class="ios-btn">Allow Once</button><button class="ios-btn">Don't Allow</button></div></div>` }],
       specs: [["Width", "300pt"], ["Radius", "34pt"], ["Title", "Headline (17pt semibold)"], ["Message", "Subheadline (15pt)"], ["Buttons", "48pt capsules"]],
       dos: ["Write a title that works on its own.", "Label buttons with verbs: “Delete”, not “Yes”."], donts: ["Don't use an alert just to tell people something worked."], a11y: ["VoiceOver reads the title, then the message, then the actions."] },
 
-    { id: "action-sheet", name: "Action sheets", category: "Presentation", source: HIG("action-sheets"),
+    { id: "action-sheet", name: "Action sheets", category: "Presentation", source: "",
       summary: "An action sheet offers choices related to an action people just started, such as discarding a draft.",
       examples: [{ title: "Action sheet", desc: "Cancel is separate and at the bottom.", html: phone(`<div class="ios-content"></div><div class="ios-dim"></div><div class="ios-action-sheet"><div class="ios-action-group"><div class="ios-action-title">Are you sure you want to discard this draft?</div><button class="ios-action ios-action--destructive">Discard Draft</button><button class="ios-action">Save Draft</button></div><div class="ios-action-group"><button class="ios-action ios-action--cancel">Cancel</button></div></div>`, "ios-screen--short ios-screen--plain") }],
       specs: [["Row height", "57pt"], ["Text", "Title 3 (20pt)"], ["Radius", "26pt groups"]], dos: ["Put the destructive option first."], donts: ["Don't use an action sheet for navigation."], a11y: ["Always include Cancel."] },
 
-    { id: "popover", name: "Popovers", category: "Presentation", source: HIG("popovers"),
+    { id: "popover", name: "Popovers", category: "Presentation", source: "",
       summary: "Popovers show content next to the control that opened it. On iPhone they usually adapt into sheets.",
       examples: [{ title: "Popover", desc: "", html: `<div class="ios-col" style="align-items:flex-start;width:300px"><button class="ios-btn ios-btn--gray">${I("info", 18)}Details</button><div class="ios-popover"><b class="ios-headline">Shared with 4 people</b><p class="ios-subheadline ios-secondary">Anyone with the link can view. Only editors can change the layout.</p><button class="ios-btn ios-btn--tinted ios-btn--small" style="align-self:flex-start">Manage</button></div></div>` }],
       specs: [["Radius", "22pt"], ["Padding", "16pt"]], dos: ["Use on iPad for content tied to one control."], donts: ["Don't show a popover from inside a popover."], a11y: ["Dismiss with a tap outside or Escape."] },
 
     // ---------------- Selection & input ----------------
-    { id: "toggle", name: "Toggles", category: "Selection and input", source: HIG("toggles"),
+    { id: "toggle", name: "Toggles", category: "Selection and input", source: "",
       summary: "A switch turns a setting on or off instantly. Green means on.",
       examples: [{ title: "Switches in a list", desc: "The switch sits at the trailing edge of a row; the label describes what is on.", html: stage(`<div class="ios-list">${cell("Wi-Fi Calling", { chevron: false, trailing: sw(true) })}${cell("Low Data Mode", { chevron: false, trailing: sw(false) })}${cell("Show Battery Percentage", { chevron: false, trailing: sw(true) })}</div>`) }],
       specs: [["Size", "51 × 31pt"], ["Thumb", "27pt white"], ["On", "systemGreen"], ["Off", "secondarySystemFill"]], dos: ["Use in lists and settings."], donts: ["Don't use a switch inside a form that needs Save."], a11y: ["VoiceOver announces “switch button, on”."] },
 
-    { id: "slider", name: "Sliders", category: "Selection and input", source: HIG("sliders"),
+    { id: "slider", name: "Sliders", category: "Selection and input", source: "",
       summary: "A slider picks a value in a continuous range, with optional icons at each end.",
       examples: [{ title: "Slider", desc: "", html: stage(`<div class="ios-slider">${I("sun", 16)}<div class="ios-slider-track"><span class="ios-slider-fill" style="width:62%"></span><span class="ios-slider-thumb" style="left:62%"></span></div>${I("sun", 24)}</div><div class="ios-slider"><div class="ios-slider-track"><span class="ios-slider-fill" style="width:30%;background:var(--ios-orange)"></span><span class="ios-slider-thumb" style="left:30%"></span></div></div>`) }],
       specs: [["Track", "4pt, systemFill"], ["Thumb", "28pt with shadow"], ["Fill", "Tint"]], dos: ["Add min and max icons for context."], donts: ["Don't use when an exact value matters."], a11y: ["Swipe up/down adjusts the value in VoiceOver."] },
 
-    { id: "stepper", name: "Steppers", category: "Selection and input", source: HIG("steppers"),
+    { id: "stepper", name: "Steppers", category: "Selection and input", source: "",
       summary: "A stepper changes a value by small, fixed amounts.",
       examples: [{ title: "Stepper", desc: "Show the value next to it.", html: stage(`<div class="ios-list">${cell("Guests: 2", { chevron: false, trailing: `<div class="ios-stepper"><button aria-label="Decrease">${I("minus", 18)}</button><i></i><button aria-label="Increase">${I("plus", 18)}</button></div>` })}${cell("Nights: 1", { chevron: false, trailing: `<div class="ios-stepper"><button aria-label="Decrease" disabled>${I("minus", 18)}</button><i></i><button aria-label="Increase">${I("plus", 18)}</button></div>` })}</div>`) }],
       specs: [["Size", "94 × 32pt"], ["Fill", "tertiarySystemFill"], ["Radius", "9pt"]], dos: ["Use for small ranges."], donts: ["Don't hide the current value."], a11y: ["Label each button: Increase, Decrease."] },
 
-    { id: "segmented-control", name: "Segmented controls", category: "Selection and input", source: HIG("segmented-controls"),
+    { id: "segmented-control", name: "Segmented controls", category: "Selection and input", source: "",
       summary: "A segmented control switches between two to five closely related views or modes.",
       examples: [{ title: "Segmented control", desc: "", html: stage(`<div class="ios-segmented" role="tablist" data-seg><button class="ios-segment" role="tab" aria-selected="true">Day</button><button class="ios-segment" role="tab" aria-selected="false">Week</button><button class="ios-segment" role="tab" aria-selected="false">Month</button><button class="ios-segment" role="tab" aria-selected="false">Year</button></div><div class="ios-segmented" role="tablist" data-seg><button class="ios-segment" role="tab" aria-selected="false">List</button><button class="ios-segment" role="tab" aria-selected="true">Grid</button></div>`) }],
       specs: [["Height", "32pt"], ["Shape", "Capsule track with a raised selected pill"], ["Text", "Subheadline (15pt)"]], dos: ["Keep segment labels similar in length."], donts: ["Don't use for more than 5 segments."], a11y: ["Announced as tabs with selected state."] },
 
-    { id: "text-field", name: "Text fields", category: "Selection and input", source: HIG("text-fields"),
+    { id: "text-field", name: "Text fields", category: "Selection and input", source: "",
       summary: "Text fields take short text. In iOS forms they usually live inside grouped list rows.",
       examples: [{ title: "In a form", desc: "Placeholders describe the content; the right keyboard type is set for each field.", html: stage(`<div><div class="ios-field-label">Account</div><div class="ios-list"><div class="ios-field" style="border-radius:0"><input placeholder="Name" value="Priya Shah" aria-label="Name"></div><div class="ios-field" style="border-radius:0;border-top:.5px solid var(--ios-separator)"><input placeholder="Email" type="email" aria-label="Email"></div><div class="ios-field" style="border-radius:0;border-top:.5px solid var(--ios-separator)"><input placeholder="Password" type="password" aria-label="Password">${I("eye", 18)}</div></div></div><div class="ios-field ios-field--bordered"><input placeholder="Standalone field" aria-label="Standalone field"></div><div class="ios-otp"><span>4</span><span>8</span><span aria-current="true"></span><span></span><span></span><span></span></div>`) }],
       specs: [["Row height", "44pt minimum"], ["Padding", "16pt"], ["Radius", "10pt standalone"], ["Placeholder", "placeholderText"]], dos: ["Set the keyboard type and autofill content type."], donts: ["Don't use the placeholder as the only label for complex fields."], a11y: ["Set textContentType so AutoFill and VoiceOver work."] },
 
-    { id: "picker", name: "Pickers", category: "Selection and input", source: HIG("pickers"),
+    { id: "picker", name: "Pickers", category: "Selection and input", source: "",
       summary: "A wheel picker chooses from a medium-length list of values, one per column.",
       examples: [{ title: "Wheel", desc: "", html: stage(`<div class="ios-list" style="border-radius:26px"><div class="ios-wheel"><span class="ios-wheel-band"></span>${[["7", "8", "9", "10", "11"], ["15", "20", "25", "30", "35"], ["", "", "AM", "PM", ""]].map((c) => `<div class="ios-wheel-col">${c.map((v) => `<span>${v}</span>`).join("")}</div>`).join("")}</div></div>`) }],
       specs: [["Height", "216pt"], ["Row", "36pt"], ["Selection band", "tertiarySystemFill, 9pt radius"]], dos: ["Use for 5 to 20 options."], donts: ["Don't use for very long lists; use a list with search."], a11y: ["Each column is adjustable with swipe up/down."] },
 
-    { id: "date-picker", name: "Date pickers", category: "Selection and input", source: HIG("pickers"),
+    { id: "date-picker", name: "Date pickers", category: "Selection and input", source: "",
       summary: "Date pickers come in compact (a button that opens a calendar), inline (calendar in place) and wheel styles.",
       examples: [{ title: "Compact and inline", desc: "", html: stage(`<div class="ios-list">${cell("Starts", { chevron: false, trailing: '<div class="ios-row" style="gap:6px"><span class="ios-chip">Dec 18, 2026</span><span class="ios-chip ios-chip--active">2:30 PM</span></div>' })}</div><div class="ios-list"><div class="ios-cal"><div class="ios-cal-head"><b>December 2026${I("chevron-right", 14, ' stroke-width="2.5"')}</b><span class="ios-row" style="gap:20px">${I("chevron-left", 20)}${I("chevron-right", 20)}</span></div><div class="ios-cal-grid">${["S", "M", "T", "W", "T", "F", "S"].map((d) => `<span class="ios-cal-dow">${d}</span>`).join("")}${'<span></span>'.repeat(2)}${Array.from({ length: 31 }, (_, i) => `<span class="ios-cal-day${i + 1 === 18 ? " ios-cal-day--selected" : ""}${i + 1 === 14 ? " ios-cal-day--today" : ""}">${i + 1}</span>`).join("")}</div></div></div>`) }],
       specs: [["Compact chip", "34pt, tertiarySystemFill, 8pt radius"], ["Day cell", "44pt circle"], ["Selected", "Tint fill"], ["Today", "Tint text"]], dos: ["Use compact in forms, inline when the date is the main task."], donts: ["Don't build a custom calendar."], a11y: ["Days are announced with full dates."] },
 
-    { id: "color-well", name: "Color wells", category: "Selection and input", source: HIG("color-wells"),
+    { id: "color-well", name: "Color wells", category: "Selection and input", source: "",
       summary: "A color well shows the current colour and opens the colour picker.",
       examples: [{ title: "Color well and swatches", desc: "", html: stage(`<div class="ios-list">${cell("Accent Color", { chevron: false, trailing: '<span class="ios-colorwell"><span style="background:var(--ios-blue)"></span></span>' })}</div><div class="ios-swatches">${["red", "orange", "yellow", "green", "teal", "blue", "indigo", "purple", "pink"].map((c, i) => `<span class="bg-${c}"${i === 5 ? ' aria-current="true"' : ""}></span>`).join("")}</div>`) }],
       specs: [["Size", "30pt ring"]], dos: ["Use the system colour picker."], donts: ["Don't offer colours that fail contrast for text."], a11y: ["Each swatch needs a colour name."] },
 
     // ---------------- Layout ----------------
-    { id: "lists", name: "Lists and tables", category: "Layout and organization", source: HIG("lists-and-tables"),
+    { id: "lists", name: "Lists and tables", category: "Layout and organization", source: "",
       summary: "Lists are the backbone of iOS. Inset grouped lists organise settings and forms; plain lists show content.",
       examples: [
         { title: "Inset grouped", desc: "Rows are at least 44pt. Leading icons sit in coloured rounded squares; chevrons show navigation.", html: phone(`<div class="ios-navbar"><h1 class="ios-large-title" style="padding-top:44px">Settings</h1></div><div class="ios-content"><div class="ios-list-section"><div class="ios-list"><div class="ios-cell"><span class="ios-avatar ios-avatar--lg">PS</span><div class="ios-cell-content"><div class="ios-cell-text"><span class="ios-title3">Priya Shah</span><small>Account, Cloud, Media & Purchases</small></div><span class="ios-cell-chevron">${I("chevron-right", 14, ' stroke-width="2.5"')}</span></div></div></div></div>${settingsList}</div>`) },
@@ -155,64 +154,64 @@
       specs: [["Row height", "44pt minimum (52pt with icon)"], ["Insets", "16pt sides; separators inset to text"], ["Section radius", "26pt"], ["Icon tile", "30pt, 8pt radius"]],
       dos: ["Keep row text short; use subtitles for detail.", "Use section footers to explain settings."], donts: ["Don't put chevrons on rows that don't navigate."], a11y: ["Whole rows are one accessibility element."] },
 
-    { id: "swipe-actions", name: "Swipe actions", category: "Layout and organization", source: HIG("lists-and-tables"),
+    { id: "swipe-actions", name: "Swipe actions", category: "Layout and organization", source: "",
       summary: "Swiping a row reveals actions. A full swipe performs the first action.",
       examples: [{ title: "Trailing actions", desc: "", html: stage(`<div class="ios-swipe"><div class="ios-cell"><span class="ios-avatar">LM</span><div class="ios-cell-content"><div class="ios-cell-text"><b class="ios-headline">Leo Martin</b><small>New tokens are merged</small></div></div></div><div class="ios-swipe-actions"><button class="bg-gray">${I("more", 20)}More</button><button class="bg-red">${I("trash", 20)}Delete</button></div></div>`) }],
       specs: [["Action width", "74pt"], ["Destructive", "systemRed, trailing edge"]], dos: ["Offer the same actions in a context menu."], donts: ["Don't put more than 3 actions on one side."], a11y: ["Exposed as VoiceOver custom actions."] },
 
-    { id: "disclosure", name: "Disclosure controls", category: "Layout and organization", source: HIG("disclosure-controls"),
+    { id: "disclosure", name: "Disclosure controls", category: "Layout and organization", source: "",
       summary: "A disclosure group expands to show more content in place.",
       examples: [{ title: "Disclosure group", desc: "", html: stage(`<div class="ios-list"><details class="ios-disclosure" open><summary>Advanced ${I("chevron-right", 16, ' stroke-width="2.5"')}</summary><div class="ios-disclosure-body">Proxy, DNS and network diagnostics settings.</div></details><details class="ios-disclosure" style="border-top:.5px solid var(--ios-separator)"><summary>Diagnostics ${I("chevron-right", 16, ' stroke-width="2.5"')}</summary><div class="ios-disclosure-body">Logs are kept for 7 days.</div></details></div>`) }],
       specs: [["Indicator", "Tinted chevron, rotates 90°"]], dos: ["Use for optional detail."], donts: ["Don't hide required settings."], a11y: ["Announces expanded/collapsed."] },
 
-    { id: "collections", name: "Collections", category: "Layout and organization", source: HIG("collections"),
+    { id: "collections", name: "Collections", category: "Layout and organization", source: "",
       summary: "Collections show items in a grid, like a photo library, with tight 2pt gutters.",
       examples: [{ title: "Photo grid", desc: "", html: stage(`<div class="ios-grid" style="border-radius:16px;overflow:hidden">${["#ffb36b,#ff6f91", "#6a8dff,#b38cff", "#4fd1c5,#3182ce", "#f6e05e,#ed8936", "#9ae6b4,#38a169", "#fbb6ce,#d53f8c", "#90cdf4,#2b6cb0", "#feb2b2,#c53030", "#c3dafe,#5a67d8"].map((g) => `<span style="background:linear-gradient(135deg,${g})"></span>`).join("")}</div>`) }],
       specs: [["Gutter", "2pt for media"], ["Columns", "3 on iPhone portrait"]], dos: ["Let people pinch to change density."], donts: ["Don't crop important content in thumbnails."], a11y: ["Each item needs a description."] },
 
-    { id: "card", name: "Cards", category: "Layout and organization", source: HIG("layout"),
-      summary: "Cards group media and text on a grouped background. Apple doesn't name a card component; this is the common pattern.",
+    { id: "card", name: "Cards", category: "Layout and organization", source: "",
+      summary: "Cards group media and text on a grouped background. They are a common pattern rather than a system control.",
       examples: [{ title: "Content card", desc: "", html: stage(`<div class="ios-card"><div class="ios-card-art" style="background:linear-gradient(135deg,#6a8dff,#b38cff)"></div><div class="ios-card-body"><span class="ios-footnote ios-secondary" style="text-transform:uppercase">Design</span><b class="ios-title3" style="font-weight:600">Building for both platforms</b><span class="ios-subheadline ios-secondary">How one token set drives web and iOS.</span></div></div>`) }],
       specs: [["Radius", "26pt"], ["Padding", "16pt"]], dos: ["Make the whole card tappable."], donts: ["Don't put multiple competing buttons in a card."], a11y: ["Combine the card into one element with a clear label."] },
 
     // ---------------- Status ----------------
-    { id: "progress", name: "Progress indicators", category: "Status", source: HIG("progress-indicators"),
+    { id: "progress", name: "Progress indicators", category: "Status", source: "",
       summary: "Progress bars show known progress; the activity indicator shows that work is happening.",
       examples: [{ title: "Bar and activity indicator", desc: "", html: stage(`<div class="ios-col" style="gap:6px"><span class="ios-footnote ios-secondary">Uploading 3 of 8</span><div class="ios-progress"><span style="width:38%"></span></div></div><div class="ios-row" style="gap:24px">${spokes(20)}${spokes(36)}<span class="ios-row ios-subheadline ios-secondary" style="gap:8px">${spokes(20)}Loading…</span></div>`) }],
       specs: [["Bar", "4pt, systemFill track"], ["Activity", "20pt medium, 36pt large"]], dos: ["Show determinate progress when you can."], donts: ["Don't use an activity indicator for long waits without explanation."], a11y: ["Announce progress changes for long tasks."] },
 
-    { id: "refresh", name: "Refresh content controls", category: "Status", source: HIG("refresh-content-controls"),
+    { id: "refresh", name: "Refresh content controls", category: "Status", source: "",
       summary: "Pull to refresh shows an activity indicator above a list while it reloads.",
       examples: [{ title: "Pull to refresh", desc: "", html: stage(`<div class="ios-refresh">${spokes(24)}</div><div class="ios-list">${cell("Updated just now", { chevron: false, sub: "Pull down to refresh" })}</div>`) }],
       specs: [["Indicator", "Activity indicator, 24pt"]], dos: ["Refresh automatically too; pull is a backup."], donts: ["Don't use for content that can't change."], a11y: ["Provide a refresh button for people who can't pull."] },
 
-    { id: "gauge", name: "Gauges", category: "Status", source: HIG("gauges"),
+    { id: "gauge", name: "Gauges", category: "Status", source: "",
       summary: "Gauges show a value within a range, as a ring or a linear track.",
       examples: [{ title: "Circular and linear", desc: "", html: stage(`<div class="ios-row" style="gap:24px"><span class="ios-gauge"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--ios-fill)" stroke-width="6" stroke-dasharray="127 170" stroke-linecap="round" transform="rotate(135 32 32)"/><circle cx="32" cy="32" r="27" fill="none" stroke="var(--ios-green)" stroke-width="6" stroke-dasharray="88 170" stroke-linecap="round" transform="rotate(135 32 32)"/></svg><b>72</b></span><span class="ios-gauge"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--ios-fill)" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="var(--ios-orange)" stroke-width="6" stroke-dasharray="110 170" stroke-linecap="round" transform="rotate(-90 32 32)"/></svg><b>65%</b></span></div><div class="ios-gauge-linear"><div class="ios-row" style="justify-content:space-between"><span class="ios-subheadline">Air quality</span><span class="ios-subheadline ios-secondary">42 · Good</span></div><div class="ios-gauge-linear-track"><span style="left:28%"></span></div></div>`) }],
-      specs: [["Ring", "6pt stroke"], ["Value", "SF Pro Rounded semibold"]], dos: ["Label the range and units."], donts: ["Don't use red/green alone to signal meaning."], a11y: ["Expose the value and range as text."] },
+      specs: [["Ring", "6pt stroke"], ["Value", "System rounded font, semibold"]], dos: ["Label the range and units."], donts: ["Don't use red/green alone to signal meaning."], a11y: ["Expose the value and range as text."] },
 
-    { id: "badge", name: "Badges", category: "Status", source: HIG("app-icons"),
+    { id: "badge", name: "Badges", category: "Status", source: "",
       summary: "Badges show a count of new items on tab bar items and app icons.",
       examples: [{ title: "Badges", desc: "", html: `<div class="ios-row" style="gap:28px"><span class="ios-badge">3</span><span class="ios-badge">12</span><span class="ios-app-icon" style="background:linear-gradient(180deg,#4facfe,#2f6fe0)">${I("mail", 30)}<span class="ios-badge">5</span></span><span class="ios-app-icon" style="background:linear-gradient(180deg,#43e97b,#1fb85a)">${I("message", 30)}<span class="ios-badge">1</span></span></div>` }],
       specs: [["Height", "18 to 24pt"], ["Fill", "systemRed"], ["Text", "White, semibold"]], dos: ["Use only for counts of new items."], donts: ["Don't badge for promotional content."], a11y: ["Include the count in the accessibility label."] },
 
-    { id: "chart", name: "Charts", category: "Content", source: HIG("charts"),
+    { id: "chart", name: "Charts", category: "Content", source: "",
       summary: "Charts follow Swift Charts styling: rounded bars, quiet axes, and a highlighted current value.",
       examples: [{ title: "Bar chart", desc: "Highlight the latest period; dim the rest.", html: stage(`<div class="ios-chart"><span class="ios-footnote ios-secondary" style="text-transform:uppercase">Steps · Average</span><b class="ios-title1" style="font-weight:700">8,412 <span class="ios-subheadline ios-secondary" style="font-weight:400">steps</span></b><div class="ios-chart-bars" role="img" aria-label="Steps per day this week">${[55, 72, 40, 88, 64, 30, 92].map((h, i) => `<span class="${i < 6 ? "dim" : ""}" style="height:${h}%"></span>`).join("")}</div><div class="ios-chart-axis">${["M", "T", "W", "T", "F", "S", "S"].map((d) => `<span>${d}</span>`).join("")}</div></div>`) }],
       specs: [["Bar radius", "4pt top corners"], ["Axis", "Caption 2, secondaryLabel"]], dos: ["Use Audio Graphs for VoiceOver."], donts: ["Don't rely on colour alone."], a11y: ["Provide an accessibility summary of the trend."] },
 
     // ---------------- System experiences ----------------
-    { id: "notification", name: "Notifications", category: "System experiences", source: HIG("notifications"),
+    { id: "notification", name: "Notifications", category: "System experiences", source: "",
       summary: "Notifications deliver timely, useful information on the Lock Screen and as banners.",
       examples: [{ title: "Lock Screen", desc: "", html: phone(`<div class="ios-content" style="padding:40px 12px 0;gap:10px"><div style="text-align:center;color:#fff;margin-bottom:24px"><div style="font:600 20px var(--ios-font)">Monday, December 14</div><div style="font:700 92px/1 var(--ios-font-rounded);letter-spacing:-2px">9:41</div></div><div class="ios-notification"><span class="ios-icon-tile" style="background:var(--ios-blue)">${I("component", 18)}</span><div class="ios-notification-body"><div class="ios-notification-head"><b>Sutra</b><time>now</time></div><p><b>Build passed</b> · Tokens 2.4 published to npm.</p></div></div><div class="ios-notification"><span class="ios-icon-tile" style="background:var(--ios-green)">${I("message", 18)}</span><div class="ios-notification-body"><div class="ios-notification-head"><b>Priya Shah</b><time>9m ago</time></div><p>Can you review the dashboard filters before standup?</p></div></div></div>`, "ios-wallpaper ios-screen--short") }],
       specs: [["Radius", "26pt"], ["Material", "Glass, thick"], ["Title", "Subheadline semibold"]], dos: ["Make every notification actionable or informative."], donts: ["Don't send marketing as notifications."], a11y: ["Group related notifications with a thread identifier."] },
 
-    { id: "widget", name: "Widgets", category: "System experiences", source: HIG("widgets"),
+    { id: "widget", name: "Widgets", category: "System experiences", source: "",
       summary: "Widgets show glanceable information on the Home Screen in small, medium and large sizes.",
       examples: [{ title: "Small and medium", desc: "", html: `<div class="ios-row" style="gap:20px;align-items:flex-start"><div class="ios-widget ios-widget--blue"><div class="ios-row" style="justify-content:space-between">${I("chart", 22)}<span class="ios-footnote" style="opacity:.8">Today</span></div><div><div style="font:700 34px/1 var(--ios-font-rounded)">1,284</div><div class="ios-footnote" style="opacity:.85">Open issues · ↑ 8%</div></div></div><div class="ios-widget ios-widget--medium"><div class="ios-row" style="justify-content:space-between"><b class="ios-headline">Up Next</b><span class="ios-footnote ios-secondary">3 events</span></div>${[["Design review", "10:00", "var(--ios-blue)"], ["Sprint planning", "13:30", "var(--ios-orange)"], ["1:1 with Leo", "16:00", "var(--ios-green)"]].map(([t, h, c]) => `<div class="ios-row" style="gap:10px"><span style="width:4px;height:32px;border-radius:2px;background:${c}"></span><div style="flex:1"><div class="ios-subheadline" style="font-weight:600">${t}</div><div class="ios-footnote ios-secondary">${h}</div></div></div>`).join("")}</div></div>` }],
       specs: [["Small", "170 × 170pt"], ["Medium", "364 × 170pt"], ["Radius", "26pt"], ["Padding", "16pt"]], dos: ["Show one clear piece of information."], donts: ["Don't make a widget a mini app with many buttons."], a11y: ["Support Dynamic Type and dark/tinted appearance."] },
 
-    { id: "live-activity", name: "Live Activities", category: "System experiences", source: HIG("live-activities"),
+    { id: "live-activity", name: "Live Activities", category: "System experiences", source: "",
       summary: "Live Activities show the progress of an ongoing event on the Lock Screen and in the Dynamic Island.",
       examples: [{ title: "Lock Screen activity", desc: "", html: stage(`<div class="ios-live"><div class="ios-live-row"><span class="ios-row" style="gap:8px"><span class="ios-icon-tile bg-green">${I("rocket", 18)}</span><b class="ios-headline">Deploying v2.4</b></span><span class="ios-subheadline" style="opacity:.7">2 min left</span></div><div class="ios-progress"><span style="width:68%"></span></div><div class="ios-live-row ios-footnote" style="opacity:.7"><span>Build · Test · <b style="color:#fff">Deploy</b></span><span>68%</span></div></div>`) }],
       specs: [["Radius", "26pt"], ["Padding", "16pt"], ["Background", "Dark, high contrast"]], dos: ["End the activity as soon as the event ends."], donts: ["Don't use for ads or static info."], a11y: ["Keep the key status readable at a glance."] },

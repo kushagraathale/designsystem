@@ -2,8 +2,8 @@
 
 One design system, two platforms:
 
-- **Web**: the [Atlassian Design System](https://atlassian.design)'s token structure with Sutra's own look (neutral greys, one blue accent, Inter Medium headings, soft corners, hairline borders), built for dense, data-heavy products and dashboards.
-- **Mobile (iOS)**: foundations from Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines), built for native-feeling iPhone apps.
+- **Web**: semantic tokens with Sutra's own look (neutral greys, one blue accent, Inter Medium headings, soft corners, hairline borders), built for dense, data-heavy products and dashboards.
+- **Mobile (iOS)**: system colours, Dynamic Type, materials and 44pt targets, built for native-feeling iPhone apps.
 
 Every component and pattern has live examples you can copy as **React**, **Angular**, **HTML**, the exact **CSS** it uses, or straight into **Figma** as editable layers.
 
@@ -40,7 +40,7 @@ import "designsystem/dist/sutra.js";      // interactions (menus, tabs, sliders,
 
 `sutra.js` has no dependencies. It wires up every component by event delegation, so it also works on markup that React, Angular or Vue render later, and it stops movement for people who prefer reduced motion.
 
-Web components use Inter (load it from Google Fonts). iOS components use the system font, which is San Francisco on Apple devices.
+Web components use Inter (load it from Google Fonts). iOS components use the system font.
 
 Dark mode follows `prefers-color-scheme`, or set `document.documentElement.dataset.theme = "dark" | "light"`.
 
@@ -59,13 +59,13 @@ packages/web/components.css    web component classes (prefix un-)
 packages/ios/components.css    iOS component classes (prefix ios-)
 packages/sutra.js              interaction runtime for web and iOS components
 dist/                          one CSS bundle per platform (tokens + components) and sutra.js
-scripts/build-tokens.mjs       regenerates tokens from @atlaskit/tokens and the HIG tables
+scripts/build-tokens.mjs       regenerates packages/tokens and dist/
 ```
 
 ## Develop
 
 ```bash
-npm install            # installs @atlaskit/tokens for the token build
+npm install            # installs the token build dependencies
 npm run build:tokens   # regenerates packages/tokens and dist/
 npm run dev            # serves the docs at http://localhost:4173
 ```
@@ -76,4 +76,4 @@ The site is static. In the repository's **Settings → Pages**, set the source t
 
 ## Credits
 
-Sutra is independent and is not affiliated with or endorsed by Atlassian or Apple. Web token names come from `@atlaskit/tokens` (Apache-2.0, © Atlassian) and colours are remapped onto Tailwind CSS ramps (MIT); see `NOTICE`. iOS colour and type values follow Apple's Human Interface Guidelines. Icons are original to this project. Atlassian Sans, San Francisco, SF Symbols and Atlassian's icons are not redistributed.
+Sutra is MIT licensed. Some web token values are used under the Apache License 2.0 and colours are remapped onto Tailwind CSS ramps (MIT); see `NOTICE`. Icons are original to this project. iPhone and iOS are trademarks of their owner.

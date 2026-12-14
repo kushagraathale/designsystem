@@ -1,7 +1,6 @@
-// Web components: foundations from the Atlassian Design System (atlassian.design).
+// Web components.
 (function () {
   const I = window.ic;
-  const ADS = (p) => `https://atlassian.design/components/${p}`;
   const spinner = (s = 16, color = "currentColor") => `<svg class="un-spin" width="${s}" height="${s}" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="${color}" stroke-opacity="0.25" stroke-width="2"/><path d="M14.5 8A6.5 6.5 0 0 0 8 1.5" stroke="${color}" stroke-width="2" stroke-linecap="round"/></svg>`;
   const field = (label, inner, helper = "", req = false) => `<div class="un-field"><label class="un-label">${label}${req ? '<span class="un-req" aria-hidden="true">*</span>' : ""}</label>${inner}${helper}</div>`;
   const days = (start, total, sel, today) => { let s = ""; for (let i = 0; i < start; i++) s += `<span class="un-cal-day un-cal-day--muted">${28 + i}</span>`; for (let d = 1; d <= total; d++) s += `<button class="un-cal-day${d === sel ? " un-cal-day--selected" : ""}${d === today ? " un-cal-day--today" : ""}"${d === sel ? ' aria-pressed="true"' : ""}>${d}</button>`; return s; };
@@ -10,7 +9,7 @@
   window.WEBH = { spinner, field, cal };
   window.REG_WEB = [
     // ---------------- Actions ----------------
-    { id: "button", name: "Button", category: "Actions", source: ADS("button"),
+    { id: "button", name: "Button", category: "Actions", source: "",
       summary: "Buttons trigger an action. Use one primary button per area, then default and subtle buttons for everything else.",
       examples: [
         { title: "Appearances", desc: "Default for most actions, primary for the main call to action, subtle inside dense UI, and warning or danger only when an action has consequences.", html: `<div class="un-row"><button class="un-btn un-btn--primary">Create issue</button><button class="un-btn un-btn--default">Default</button><button class="un-btn">Neutral</button><button class="un-btn un-btn--subtle">Subtle</button><button class="un-btn un-btn--warning">Warning</button><button class="un-btn un-btn--danger">Delete</button><button class="un-btn un-btn--discovery">Try it</button><a class="un-btn un-btn--link" href="#">Link button</a></div>` },
@@ -23,7 +22,7 @@
       donts: ["Don't disable a button without explaining why nearby.", "Don't use danger for actions that can be undone.", "Don't use a link button to submit a form."],
       a11y: ["Icon-only buttons need aria-label.", "Use aria-pressed for toggle buttons and aria-busy while loading.", "Focus ring: 2px color.border.focused with 2px offset."] },
 
-    { id: "dropdown-menu", name: "Dropdown menu", category: "Actions", source: ADS("dropdown-menu"),
+    { id: "dropdown-menu", name: "Dropdown menu", category: "Actions", source: "",
       summary: "A dropdown menu shows a list of actions or options behind a button, keeping the screen uncluttered.",
       examples: [
         { title: "Actions with sections", desc: "Group related items under headings, keep destructive actions last, and show the menu on the overlay surface.", html: `<div class="un-dropdown"><button class="un-btn un-btn--default" aria-haspopup="menu" aria-expanded="true">Actions${I("chevron-down")}</button><div class="un-menu" role="menu"><div class="un-menu-group"><div class="un-menu-heading">Edit</div><a class="un-menu-item" role="menuitem">${I("edit")}<span class="un-menu-text">Rename</span></a><a class="un-menu-item" role="menuitem">${I("copy")}<span class="un-menu-text">Duplicate</span></a><a class="un-menu-item" role="menuitem">${I("archive")}<span class="un-menu-text">Archive</span></a></div><div class="un-menu-group"><a class="un-menu-item un-menu-item--danger" role="menuitem">${I("trash")}<span class="un-menu-text">Delete</span></a></div></div></div>` },
@@ -33,7 +32,7 @@
       dos: ["Keep labels short and parallel.", "Use headings when a menu has more than 7 items."], donts: ["Don't nest menus more than one level.", "Don't hide the only way to do something important in a menu."],
       a11y: ["Trigger uses aria-haspopup and aria-expanded.", "Arrow keys move between items; Esc closes and returns focus to the trigger."] },
 
-    { id: "inline-edit", name: "Inline edit", category: "Actions", source: ADS("inline-edit"),
+    { id: "inline-edit", name: "Inline edit", category: "Actions", source: "",
       summary: "Inline edit shows a read view that turns into a field in place, so people can change a value without opening a form.",
       examples: [
         { title: "Read and edit views", desc: "The read view highlights on hover. The edit view adds confirm and cancel buttons that float below the field.", html: `<div class="un-stack-lg" style="width:320px">${field("Team name", '<span class="un-inline-read">Platform experience</span>')}${field("Team name", `<div><div class="un-input un-input--focus"><input value="Platform experience squad" aria-label="Team name"></div><div class="un-inline-actions"><button class="un-btn un-btn--icon un-btn--compact" aria-label="Confirm">${I("check")}</button><button class="un-btn un-btn--icon un-btn--compact" aria-label="Cancel">${I("close")}</button></div></div>`)}</div>` },
@@ -43,7 +42,7 @@
       a11y: ["The read view must be focusable and announce that it is editable.", "Enter confirms, Esc cancels."] },
 
     // ---------------- Forms ----------------
-    { id: "text-field", name: "Text field", category: "Forms and input", source: ADS("textfield"),
+    { id: "text-field", name: "Text field", category: "Forms and input", source: "",
       summary: "Text fields let people enter and edit a single line of text.",
       examples: [
         { title: "States", desc: "Default, focused, invalid and disabled. The label always stays visible; helper text explains the format.", html: `<div class="un-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px">${field("Email", '<div class="un-input"><input placeholder="name@company.com" aria-label="Email"></div>', '<span class="un-helper">We\'ll only use this for notifications.</span>', true)}${field("Project key", '<div class="un-input un-input--focus"><input value="DS" aria-label="Project key"></div>', '<span class="un-helper">2 to 10 capital letters.</span>')}${field("Password", '<div class="un-input un-input--invalid"><input type="password" value="hunter" aria-label="Password" aria-invalid="true"></div>', `<span class="un-helper un-helper--error">${I("error", 14)}Use at least 12 characters.</span>`)}${field("Workspace URL", '<div class="un-input un-input--disabled"><input value="team.sutra.design" disabled aria-label="Workspace URL"></div>')}</div>` },
@@ -53,13 +52,13 @@
       dos: ["Always show a visible label.", "Put format hints in helper text, not only in the placeholder."], donts: ["Don't use placeholder text as the label.", "Don't validate while someone is still typing."],
       a11y: ["Link helper and error text with aria-describedby.", "Set aria-invalid on fields with errors."] },
 
-    { id: "textarea", name: "Text area", category: "Forms and input", source: ADS("textarea"),
+    { id: "textarea", name: "Text area", category: "Forms and input", source: "",
       summary: "A text area holds multi-line text such as descriptions and comments.",
       examples: [{ title: "Default", desc: "Resizable vertically. Show a character count only when there's a limit.", html: `<div style="max-width:420px">${field("Description", '<div class="un-input un-input--area"><textarea aria-label="Description">The sidebar collapses below 1024px. Add a toggle that remembers the last state.</textarea></div>', '<span class="un-helper">Markdown is supported.</span>')}</div>` }],
       specs: [["Min height", "72px (about 3 lines)"], ["Padding", "space.075 vertical · space.100 horizontal"], ["Resize", "Vertical only"]],
       dos: ["Size it to the expected length of the answer."], donts: ["Don't use for single-line values."], a11y: ["Keep the visible label linked with for/id."] },
 
-    { id: "select", name: "Select", category: "Forms and input", source: ADS("select"),
+    { id: "select", name: "Select", category: "Forms and input", source: "",
       summary: "Select lets people choose one option from a list. Use radio buttons instead when there are five options or fewer.",
       examples: [
         { title: "Closed and open", desc: "The open list uses the menu styles. Show the current value in the trigger.", html: `<div class="un-row" style="align-items:flex-start;gap:24px"><div style="width:240px">${field("Assignee", `<div class="un-input"><select aria-label="Assignee"><option>Priya Shah</option><option>Leo Martin</option></select><span>${I("chevron-down")}</span></div>`)}</div><div style="width:240px" class="un-stack">${field("Priority", `<div class="un-input un-input--focus"><span class="un-select-value">High</span><span>${I("chevron-up")}</span></div>`)}<div class="un-menu" role="listbox"><a class="un-menu-item" role="option">${I("arrow-up")}<span class="un-menu-text">Highest</span></a><a class="un-menu-item un-menu-item--selected" role="option" aria-selected="true">${I("arrow-up")}<span class="un-menu-text">High</span></a><a class="un-menu-item" role="option">${I("minus")}<span class="un-menu-text">Medium</span></a><a class="un-menu-item" role="option">${I("arrow-down")}<span class="un-menu-text">Low</span></a></div></div></div>` },
@@ -67,50 +66,50 @@
       specs: [["Trigger", "Same as text field: 40px, radius.medium"], ["Option height", "40px"], ["List surface", "elevation.surface.overlay"]],
       dos: ["Order options logically: alphabetically, by frequency or by severity."], donts: ["Don't use for fewer than 3 options."], a11y: ["Prefer the native select, or role=listbox with aria-activedescendant for custom ones."] },
 
-    { id: "checkbox", name: "Checkbox", category: "Forms and input", source: ADS("checkbox"),
+    { id: "checkbox", name: "Checkbox", category: "Forms and input", source: "",
       summary: "Checkboxes let people choose any number of options, or turn one option on or off inside a form.",
       examples: [{ title: "States", desc: "Unchecked, checked, invalid and disabled. The whole label is the hit area.", html: `<div class="un-stack"><label class="un-check"><input type="checkbox"><span class="un-box">${I("check", 12, ' stroke-width="3"')}</span>Email me about mentions</label><label class="un-check"><input type="checkbox" checked><span class="un-box">${I("check", 12, ' stroke-width="3"')}</span>Watch this issue</label><label class="un-check un-check--invalid"><input type="checkbox" aria-invalid="true"><span class="un-box">${I("check", 12, ' stroke-width="3"')}</span>I agree to the terms</label><label class="un-check un-check--disabled"><input type="checkbox" disabled><span class="un-box">${I("check", 12, ' stroke-width="3"')}</span>Managed by your admin</label></div>` }],
       specs: [["Box", "16px, 1px color.border.input, radius.xsmall (2px)"], ["Checked", "color.background.selected.bold"], ["Label gap", "space.100 (8px)"]],
       dos: ["Phrase labels positively: “Send notifications”."], donts: ["Don't use a checkbox to trigger an instant action; use a toggle."], a11y: ["Use a native input type=checkbox, visually hidden, inside the label."] },
 
-    { id: "radio", name: "Radio", category: "Forms and input", source: ADS("radio"),
+    { id: "radio", name: "Radio", category: "Forms and input", source: "",
       summary: "Radio buttons let people choose exactly one option from a short visible list.",
       examples: [{ title: "Radio group", desc: "Always preselect a sensible default.", html: `<fieldset style="border:0;padding:0;margin:0" class="un-stack"><legend class="un-label" style="margin-bottom:8px">Visibility</legend><label class="un-check"><input type="radio" name="vis" checked><span class="un-dot"><span></span></span>Everyone in the workspace</label><label class="un-check"><input type="radio" name="vis"><span class="un-dot"><span></span></span>Only project members</label><label class="un-check"><input type="radio" name="vis"><span class="un-dot"><span></span></span>Only me</label></fieldset>` }],
       specs: [["Control", "16px circle, 6px inner dot"], ["Spacing", "space.100 between options"]],
       dos: ["List options vertically."], donts: ["Don't use radio buttons for more than about 6 options."], a11y: ["Wrap the group in a fieldset with a legend."] },
 
-    { id: "toggle", name: "Toggle", category: "Forms and input", source: ADS("toggle"),
+    { id: "toggle", name: "Toggle", category: "Forms and input", source: "",
       summary: "A toggle turns a setting on or off immediately, without a save button.",
       examples: [{ title: "Regular and large", desc: "Green when on. Regular is 32×16; large is 40×20.", html: `<div class="un-stack"><label class="un-check"><span class="un-toggle"><input type="checkbox" role="switch" checked><span class="un-toggle-track"><span class="un-toggle-thumb"></span></span></span>Allow guest access</label><label class="un-check"><span class="un-toggle"><input type="checkbox" role="switch"><span class="un-toggle-track"><span class="un-toggle-thumb"></span></span></span>Weekly digest</label><label class="un-check"><span class="un-toggle un-toggle--large"><input type="checkbox" role="switch" checked><span class="un-toggle-track"><span class="un-toggle-thumb"></span></span></span>Large toggle</label></div>` }],
       specs: [["Regular", "32×16px track, 12px thumb"], ["Large", "40×20px track, 16px thumb"], ["On", "color.background.success.bold"], ["Off", "color.background.neutral.bold"]],
       dos: ["Use when the change applies instantly."], donts: ["Don't use inside forms that need a submit."], a11y: ["Use role=switch so screen readers announce on/off."] },
 
-    { id: "range", name: "Range", category: "Forms and input", source: ADS("range"),
+    { id: "range", name: "Range", category: "Forms and input", source: "",
       summary: "A range slider picks a value from a continuous or stepped range.",
       examples: [{ title: "Range", desc: "Show the current value next to the label.", html: `<div style="max-width:360px" class="un-stack"><div class="un-kpi-label"><span class="un-label">Story points</span><b>13</b></div><div class="un-range-track"><span class="un-range-fill" style="width:62%"></span><span class="un-range-thumb" style="left:62%"></span></div><input class="un-range" type="range" min="0" max="21" value="13" aria-label="Story points"></div>` }],
       specs: [["Track", "4px, color.background.neutral"], ["Thumb", "16px, raised surface, 2px brand border"]],
       dos: ["Use when an approximate value is fine."], donts: ["Don't use when people need an exact number; use a text field."], a11y: ["Native input type=range gives keyboard support for free."] },
 
-    { id: "calendar", name: "Calendar", category: "Forms and input", source: ADS("calendar"),
+    { id: "calendar", name: "Calendar", category: "Forms and input", source: "",
       summary: "A calendar shows a month so people can pick a date. Today is underlined; the selected date is filled.",
       examples: [{ title: "Month view", desc: "", html: cal }],
       specs: [["Day cell", "32px, radius.small"], ["Selected", "color.background.selected.bold"], ["Today", "color.text.selected, bold, underlined"]],
       dos: ["Start the week on the locale's first day."], donts: ["Don't use a calendar for dates far in the past, like birthdays; use a text field."], a11y: ["Arrow keys move by day, Page Up/Down by month."] },
 
-    { id: "datetime-picker", name: "Date time picker", category: "Forms and input", source: ADS("datetime-picker"),
+    { id: "datetime-picker", name: "Date time picker", category: "Forms and input", source: "",
       summary: "A date time picker combines a typed field with a calendar and a time list.",
       examples: [{ title: "Date and time", desc: "People can type the date or pick it from the calendar.", html: `<div class="un-row" style="align-items:flex-start;gap:16px"><div class="un-stack" style="width:280px">${field("Due date", `<div class="un-input un-input--focus"><input value="18/12/2026" aria-label="Due date"><span>${I("calendar")}</span></div>`)}${cal}</div><div style="width:160px">${field("Time", `<div class="un-input"><input value="2:30 PM" aria-label="Time"><span>${I("clock")}</span></div>`)}</div></div>` }],
       specs: [["Field", "Text field, 40px, trailing calendar icon"], ["Popup", "Calendar on overlay surface, 4px gap below field"]],
       dos: ["Show the expected format in helper text."], donts: ["Don't force picking from the calendar; allow typing."], a11y: ["The calendar popup must be reachable by keyboard and closable with Esc."] },
 
-    { id: "form", name: "Form", category: "Forms and input", source: ADS("form"),
-      summary: "Forms collect related fields. Atlassian forms are single-column, label-on-top, with buttons aligned right.",
+    { id: "form", name: "Form", category: "Forms and input", source: "",
+      summary: "Forms collect related fields. Sutra forms are single-column, label-on-top, with buttons aligned right.",
       examples: [{ title: "Create project", desc: "Required fields are marked with an asterisk and explained once at the top.", html: `<form class="un-stack-lg" style="max-width:420px" onsubmit="return false"><div><h3 class="un-h-m">Create project</h3><p class="un-text-subtlest" style="margin:4px 0 0">Required fields are marked with an asterisk <span class="un-req">*</span></p></div>${field("Name", '<div class="un-input"><input value="Mobile app" aria-label="Name"></div>', "", true)}${field("Key", '<div class="un-input un-input--invalid"><input value="mobile app" aria-label="Key" aria-invalid="true"></div>', `<span class="un-helper un-helper--error">${I("error", 14)}Use capital letters only, no spaces.</span>`, true)}${field("Template", `<div class="un-input"><span class="un-select-value">Kanban</span><span>${I("chevron-down")}</span></div>`)}<label class="un-check"><input type="checkbox" checked><span class="un-box">${I("check", 12, ' stroke-width="3"')}</span>Share with my team</label><div class="un-row" style="justify-content:flex-end"><button class="un-btn un-btn--subtle" type="button">Cancel</button><button class="un-btn un-btn--primary" type="submit">Create</button></div></form>` }],
       specs: [["Width", "Single column, up to 464px for short forms"], ["Field gap", "space.200 (16px)"], ["Footer", "Buttons right-aligned, primary last"]],
       dos: ["Validate on blur and on submit.", "Keep the submit button enabled; show errors on submit."], donts: ["Don't split short forms into multiple columns."], a11y: ["Move focus to the first invalid field on submit."] },
 
     // ---------------- Images & icons ----------------
-    { id: "avatar", name: "Avatar", category: "Images and icons", source: ADS("avatar"),
+    { id: "avatar", name: "Avatar", category: "Images and icons", source: "",
       summary: "Avatars represent a person (circle) or a project, team or app (square).",
       examples: [
         { title: "Sizes", desc: "16, 24, 32, 40 and 96px. Initials appear when there is no photo.", html: `<div class="un-row" style="gap:16px"><span class="un-avatar un-avatar--xs" aria-label="Priya Shah">P</span><span class="un-avatar un-avatar--s un-avatar--purple">LM</span><span class="un-avatar un-avatar--green">AK</span><span class="un-avatar un-avatar--l un-avatar--orange">JR</span><span class="un-avatar un-avatar--xl un-avatar--teal">MO</span></div>` },
@@ -119,202 +118,202 @@
       specs: [["Sizes", "xsmall 16 · small 24 · medium 32 · large 40 · xlarge 96"], ["Ring", "2px elevation.surface"], ["Square radius", "radius.medium (6px)"]],
       dos: ["Use circle for people, square for everything else."], donts: ["Don't rely on presence colour alone; add a tooltip."], a11y: ["Give the avatar the person's name as its accessible name."] },
 
-    { id: "avatar-group", name: "Avatar group", category: "Images and icons", source: ADS("avatar-group"),
+    { id: "avatar-group", name: "Avatar group", category: "Images and icons", source: "",
       summary: "An avatar group shows several people in a small space, with an overflow count.",
       examples: [{ title: "Stack", desc: "Overlap by 6px; collapse extra people into a +N button that opens the full list.", html: `<div class="un-row" style="gap:24px"><div class="un-avatar-group"><span class="un-avatar">PS</span><span class="un-avatar un-avatar--purple">LM</span><span class="un-avatar un-avatar--green">AK</span><span class="un-avatar un-avatar--orange">JR</span><span class="un-avatar un-avatar--neutral">+5</span></div><div class="un-avatar-group"><span class="un-avatar un-avatar--s">PS</span><span class="un-avatar un-avatar--s un-avatar--purple">LM</span><span class="un-avatar un-avatar--s un-avatar--neutral">+2</span></div></div>` }],
       specs: [["Overlap", "-6px"], ["Max shown", "5 before the +N overflow"]],
       dos: ["Order by relevance: owner first."], donts: ["Don't stack square and circle avatars together."], a11y: ["The +N control should be a button listing everyone."] },
 
-    { id: "icon", name: "Icon", category: "Images and icons", source: ADS("icon"),
+    { id: "icon", name: "Icon", category: "Images and icons", source: "",
       summary: "Icons support labels and save space in dense UI. Sutra ships an original 24px outline set, drawn at 16 or 24px.",
       examples: [{ title: "Icon colours", desc: "Icons use icon tokens: default, subtle, brand and the status colours.", html: `<div class="un-row" style="gap:16px"><span class="un-icon-subtle">${I("home", 24)}</span><span>${I("search", 24)}</span><span class="un-icon-brand">${I("star", 24)}</span><span class="un-icon-success">${I("success", 24)}</span><span class="un-icon-warning">${I("warning", 24)}</span><span class="un-icon-danger">${I("error", 24)}</span><span class="un-icon-info">${I("info", 24)}</span><span class="un-icon-discovery">${I("discovery", 24)}</span></div>` }],
       specs: [["Sizes", "16px (inline with text) · 24px (standalone)"], ["Stroke", "1.75px, round caps"], ["Colour", "color.icon.* tokens"]],
       dos: ["Pair icons with text whenever possible."], donts: ["Don't mix icon sets."], a11y: ["Decorative icons get aria-hidden; standalone icons need a label."] },
 
-    { id: "image", name: "Image", category: "Images and icons", source: ADS("image"),
+    { id: "image", name: "Image", category: "Images and icons", source: "",
       summary: "Images fill their container, keep their aspect ratio and use rounded corners on raised surfaces.",
       examples: [{ title: "Image", desc: "Use radius.large inside cards. Always add alt text.", html: `<div style="max-width:360px"><svg class="un-image" viewBox="0 0 360 200" role="img" aria-label="Abstract landscape"><rect width="360" height="200" fill="var(--ds-background-accent-blue-subtler)"/><circle cx="290" cy="50" r="22" fill="var(--ds-background-accent-yellow-subtle)"/><path d="M0 150 90 80 170 140 240 95 360 160V200H0Z" fill="var(--ds-background-accent-blue-subtle)"/><path d="M0 175 120 120 220 170 300 135 360 165V200H0Z" fill="var(--ds-background-accent-blue-bolder)"/></svg></div>` }],
       specs: [["Radius", "radius.large (8px) in cards"], ["Placeholder", "color.background.neutral while loading"]],
       dos: ["Set width and height to avoid layout shift."], donts: ["Don't put text in images."], a11y: ["Alt text describes the content; empty alt for decoration."] },
 
-    { id: "tile", name: "Tile", category: "Images and icons", source: ADS("tile"),
+    { id: "tile", name: "Tile", category: "Images and icons", source: "",
       summary: "Tiles are coloured squares with an icon that identify object types, such as a task, bug or story.",
       examples: [{ title: "Object tiles", desc: "", html: `<div class="un-row" style="gap:16px"><span class="un-tile un-tile--blue un-tile--s">${I("check", 14)}</span><span class="un-tile un-tile--red un-tile--s">${I("bolt", 14)}</span><span class="un-tile un-tile--green un-tile--s">${I("bookmark", 14)}</span><span class="un-tile un-tile--purple">${I("layers", 18)}</span><span class="un-tile un-tile--orange">${I("flag", 18)}</span><span class="un-tile un-tile--teal un-tile--l">${I("board", 22)}</span><span class="un-tile un-tile--subtle un-tile--l">${I("chart", 22)}</span></div>` }],
       specs: [["Sizes", "24 · 32 · 40px"], ["Radius", "radius.small, medium, large by size"], ["Fill", "color.background.accent.*.bolder"]],
       dos: ["Keep one colour per object type across the product."], donts: ["Don't use tiles as buttons."], a11y: ["Name the object type for screen readers."] },
 
     // ---------------- Status ----------------
-    { id: "badge", name: "Badge", category: "Status and labels", source: ADS("badge"),
+    { id: "badge", name: "Badge", category: "Status and labels", source: "",
       summary: "A badge shows a count or small number, such as unread items.",
       examples: [{ title: "Appearances", desc: "", html: `<div class="un-row" style="gap:16px"><span class="un-badge">8</span><span class="un-badge un-badge--primary">24</span><span class="un-badge un-badge--important">99+</span><span class="un-badge un-badge--added">+120</span><span class="un-badge un-badge--removed">-48</span><a class="un-navitem" style="width:200px">${I("inbox")}Inbox<span class="un-badge un-badge--primary">12</span></a></div>` }],
       specs: [["Height", "16px, pill (radius.full)"], ["Text", "font.body.small"], ["Max", "99+ for larger counts"]],
       dos: ["Use for numbers only."], donts: ["Don't use a badge for status words; use a lozenge."], a11y: ["Pair with text such as “12 unread”."] },
 
-    { id: "lozenge", name: "Lozenge", category: "Status and labels", source: ADS("lozenge"),
+    { id: "lozenge", name: "Lozenge", category: "Status and labels", source: "",
       summary: "A lozenge shows the status of an object: to do, in progress, done. Six appearances, subtle or bold.",
       examples: [{ title: "Subtle and bold", desc: "Use bold for the most important status on a page; subtle everywhere else.", html: `<div class="un-stack"><div class="un-row"><span class="un-lozenge">Default</span><span class="un-lozenge un-lozenge--inprogress">In progress</span><span class="un-lozenge un-lozenge--success">Done</span><span class="un-lozenge un-lozenge--removed">Blocked</span><span class="un-lozenge un-lozenge--new">New</span><span class="un-lozenge un-lozenge--moved">Moved</span></div><div class="un-row"><span class="un-lozenge un-lozenge--bold">Default</span><span class="un-lozenge un-lozenge--inprogress un-lozenge--bold">In progress</span><span class="un-lozenge un-lozenge--success un-lozenge--bold">Done</span><span class="un-lozenge un-lozenge--removed un-lozenge--bold">Blocked</span><span class="un-lozenge un-lozenge--new un-lozenge--bold">New</span><span class="un-lozenge un-lozenge--moved un-lozenge--bold">Moved</span></div></div>` }],
       specs: [["Height", "16px"], ["Text", "11px bold, uppercase"], ["Radius", "radius.xsmall (2px)"], ["Meaning", "success · removed · inprogress · new · moved · default"]],
       dos: ["Keep text to one or two words."], donts: ["Don't use status colours for decoration."], a11y: ["The text carries the meaning, so colour is never the only cue."] },
 
-    { id: "tag", name: "Tag", category: "Status and labels", source: ADS("tag"),
+    { id: "tag", name: "Tag", category: "Status and labels", source: "",
       summary: "Tags label, categorise and organise items with keywords. They can be removable or link somewhere.",
       examples: [{ title: "Tags and tag group", desc: "A tag group wraps tags with 4px gaps.", html: `<div class="un-row" style="gap:4px"><span class="un-tag">frontend<button aria-label="Remove frontend">${I("close", 12)}</button></span><span class="un-tag"><span class="un-tag-swatch" style="background:var(--ds-background-accent-purple-bolder)"></span>design-system<button aria-label="Remove design-system">${I("close", 12)}</button></span><span class="un-tag un-tag--plain"><a href="#">release-12</a></span><span class="un-tag un-tag--plain un-tag--rounded">Rounded</span><span class="un-tag un-tag--plain" style="background:var(--ds-background-accent-green-subtlest)">accessibility</span></div>` }],
       specs: [["Height", "20px"], ["Radius", "radius.small · radius.full for rounded"], ["Gap in group", "space.050 (4px)"]],
       dos: ["Use lowercase, short keywords."], donts: ["Don't use tags for status."], a11y: ["Remove buttons need a label naming the tag."] },
 
     // ---------------- Messaging ----------------
-    { id: "banner", name: "Banner", category: "Messaging", source: ADS("banner"),
+    { id: "banner", name: "Banner", category: "Messaging", source: "",
       summary: "A banner shows a prominent, system-level message at the top of the screen.",
       examples: [{ title: "Appearances", desc: "Warning, error and announcement. Only one banner at a time.", html: `<div class="un-stack" style="width:100%"><div class="un-banner un-banner--warning" role="alert">${I("warning")}Your trial ends in 3 days. <a href="#">Upgrade now</a></div><div class="un-banner un-banner--error" role="alert">${I("error")}We can't sync right now. Changes are saved locally.</div><div class="un-banner un-banner--announcement">${I("info")}Scheduled maintenance on Sunday, 02:00 to 04:00 UTC.</div></div>` }],
       specs: [["Height", "48px minimum"], ["Fill", "warning.bold · danger.bold · neutral.bold"], ["Width", "Full width of the app"]],
       dos: ["Say what happened and what to do next."], donts: ["Don't stack banners."], a11y: ["Use role=alert for urgent messages."] },
 
-    { id: "flag", name: "Flag", category: "Messaging", source: ADS("flag"),
+    { id: "flag", name: "Flag", category: "Messaging", source: "",
       summary: "Flags are floating confirmations and alerts that appear in the bottom-left corner after an action.",
       examples: [{ title: "Default and bold", desc: "Default flags dismiss automatically after about 8 seconds; bold flags stay until closed.", html: `<div class="un-stack-lg"><div class="un-flag" role="status"><span class="un-icon-success">${I("success", 24)}</span><div class="un-flag-body"><div class="un-flag-title">Issue DS-218 created<button aria-label="Dismiss">${I("close")}</button></div><span class="un-text-subtle">It's been added to the current sprint.</span><div class="un-flag-actions"><a href="#">View issue</a><a href="#">Undo</a></div></div></div><div class="un-flag un-flag--bold-error" role="alert"><span>${I("error", 24)}</span><div class="un-flag-body"><div class="un-flag-title">Couldn't save changes<button aria-label="Dismiss">${I("close")}</button></div><span>Check your connection and try again.</span><div class="un-flag-actions"><a href="#">Try again</a></div></div></div></div>` }],
       specs: [["Width", "400px"], ["Padding", "space.200 (16px)"], ["Surface", "elevation.surface.overlay + shadow.overlay"], ["Radius", "radius.large (8px)"], ["Position", "Bottom-left, 24px from edges, stacked"]],
       dos: ["Confirm an action that just happened."], donts: ["Don't put critical errors only in an auto-dismissing flag."], a11y: ["Use role=status for success and role=alert for errors."] },
 
-    { id: "section-message", name: "Section message", category: "Messaging", source: ADS("section-message"),
+    { id: "section-message", name: "Section message", category: "Messaging", source: "",
       summary: "A section message is a persistent message inside a page section, linked to the content around it.",
       examples: [{ title: "Appearances", desc: "Information, warning, error, success and discovery.", html: `<div class="un-stack" style="max-width:560px"><div class="un-section-msg">${I("info", 24)}<div class="un-section-msg-body"><h4>Editing is restricted</h4><p>Only space admins can edit this page.</p><div class="un-section-msg-actions"><a href="#">Request access</a></div></div></div><div class="un-section-msg un-section-msg--warning">${I("warning", 24)}<div class="un-section-msg-body"><h4>Storage almost full</h4><p>You've used 92% of your 10 GB.</p></div></div><div class="un-section-msg un-section-msg--error">${I("error", 24)}<div class="un-section-msg-body"><h4>Import failed</h4><p>Row 14 has an invalid date.</p></div></div><div class="un-section-msg un-section-msg--success">${I("success", 24)}<div class="un-section-msg-body"><h4>Domain verified</h4></div></div><div class="un-section-msg un-section-msg--discovery">${I("discovery", 24)}<div class="un-section-msg-body"><h4>New: automation rules</h4><p>Automate repetitive work with triggers.</p></div></div></div>` }],
       specs: [["Padding", "space.200"], ["Radius", "radius.medium (6px)"], ["Fill", "color.background.{information|warning|danger|success|discovery}"]],
       dos: ["Keep the title to one line."], donts: ["Don't use for transient confirmations; use a flag."], a11y: ["Icon is decorative; the title carries meaning."] },
 
-    { id: "inline-message", name: "Inline message", category: "Messaging", source: ADS("inline-message"),
+    { id: "inline-message", name: "Inline message", category: "Messaging", source: "",
       summary: "An inline message is a small icon and text that opens more detail in a popup.",
       examples: [{ title: "Inline message", desc: "", html: `<div class="un-stack"><span class="un-inline-msg"><span class="un-icon-warning">${I("warning")}</span><b>3 fields</b> need review</span><span class="un-inline-msg"><span class="un-icon-info">${I("info")}</span><b>Synced</b> 2 minutes ago</span><span class="un-inline-msg"><span class="un-icon-danger">${I("error")}</span><b>Build failed</b> on main</span></div>` }],
       specs: [["Icon", "16px status icon"], ["Title", "medium weight, then subtle text"]],
       dos: ["Use near the content it describes."], donts: ["Don't use for long explanations without a popup."], a11y: ["The trigger must be a button with expanded state."] },
 
-    { id: "empty-state", name: "Empty state", category: "Messaging", source: ADS("empty-state"),
+    { id: "empty-state", name: "Empty state", category: "Messaging", source: "",
       summary: "Empty states appear when there's nothing to show yet. They explain why and offer the next step.",
       examples: [{ title: "Empty state", desc: "", html: `<div class="un-empty"><svg width="120" height="96" viewBox="0 0 120 96" aria-hidden="true"><rect x="10" y="18" width="100" height="70" rx="10" fill="var(--ds-background-accent-blue-subtlest)"/><rect x="24" y="32" width="48" height="8" rx="4" fill="var(--ds-background-accent-blue-subtler)"/><rect x="24" y="48" width="72" height="8" rx="4" fill="var(--ds-background-accent-blue-subtler)"/><rect x="24" y="64" width="36" height="8" rx="4" fill="var(--ds-background-accent-blue-subtler)"/><circle cx="92" cy="20" r="14" fill="var(--ds-background-brand-bold)"/><path d="M92 13v14M85 20h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3>No dashboards yet</h3><p>Dashboards bring your team's metrics into one place. Start from a template or a blank canvas.</p><div class="un-row"><button class="un-btn un-btn--primary">Create dashboard</button><button class="un-btn un-btn--subtle">Browse templates</button></div></div>` }],
       specs: [["Max width", "464px, centred"], ["Gap", "space.200"], ["Heading", "font.heading.medium"]],
       dos: ["Explain the value, then give one clear action."], donts: ["Don't blame the person for the empty view."], a11y: ["Illustrations are decorative."] },
 
-    { id: "modal-dialog", name: "Modal dialog", category: "Messaging", source: ADS("modal-dialog"),
+    { id: "modal-dialog", name: "Modal dialog", category: "Messaging", source: "",
       summary: "A modal dialog focuses attention on one task or decision by blocking the page behind it.",
       examples: [{ title: "Confirmation", desc: "Small (400px) for confirmations, medium (600px) for forms, large (800px) for complex content.", html: `<div class="un-blanket"><div class="un-modal" role="dialog" aria-modal="true" aria-labelledby="mdl-t"><div class="un-modal-header"><span class="un-icon-danger">${I("error", 24)}</span><h3 id="mdl-t">Delete this board?</h3></div><div class="un-modal-body"><p>All 42 issues stay in the project, but the board layout and filters will be removed. You can't undo this.</p></div><div class="un-modal-footer"><button class="un-btn un-btn--subtle">Cancel</button><button class="un-btn un-btn--danger">Delete board</button></div></div></div>` }],
       specs: [["Widths", "400 · 600 · 800 · 968px"], ["Padding", "space.300 (24px)"], ["Radius", "radius.xlarge (12px)"], ["Blanket", "color.blanket"], ["Title", "font.heading.medium"]],
       dos: ["Name the action in the confirm button: “Delete board”, not “OK”."], donts: ["Don't open a modal from another modal."], a11y: ["Trap focus inside; Esc closes; return focus to the trigger."] },
 
-    { id: "spotlight", name: "Spotlight", category: "Messaging", source: ADS("onboarding"),
+    { id: "spotlight", name: "Spotlight", category: "Messaging", source: "",
       summary: "Spotlight introduces a new feature by pointing at it, one step at a time.",
       examples: [{ title: "Onboarding step", desc: "Highlight the target with a discovery ring.", html: `<div class="un-row" style="gap:32px;align-items:flex-start"><button class="un-btn un-btn--default un-target">${I("sparkle")}Automation</button><div class="un-spotlight" role="dialog" aria-label="New feature"><div class="un-spotlight-art">${I("bolt", 48)}</div><div class="un-spotlight-body"><h4>Automate busywork</h4><p>Create rules that move issues, notify teammates and update fields for you.</p></div><div class="un-spotlight-foot"><span class="un-body-s">2 of 3</span><div class="un-row"><button class="un-btn un-btn--subtle">Skip</button><button class="un-btn">Next</button></div></div></div></div>` }],
       specs: [["Width", "320px"], ["Fill", "color.background.discovery.bold"], ["Target ring", "2px border.discovery + 4px background.discovery"]],
       dos: ["Keep tours to 3 steps or fewer."], donts: ["Don't show a tour on first load before people can orient themselves."], a11y: ["Let people skip at every step."] },
 
     // ---------------- Overlays ----------------
-    { id: "popup", name: "Popup", category: "Overlays", source: ADS("popup"),
+    { id: "popup", name: "Popup", category: "Overlays", source: "",
       summary: "A popup shows extra content or controls anchored to a trigger, without blocking the page.",
       examples: [{ title: "Popup", desc: "", html: `<div class="un-stack" style="align-items:flex-start"><button class="un-btn un-btn--default" aria-expanded="true">${I("users")}Share</button><div class="un-popup"><b>Share this page</b>${field("Invite", '<div class="un-input un-input--compact"><input placeholder="Name or email" aria-label="Invite"></div>')}<div class="un-avatar-item"><span class="un-avatar un-avatar--s">PS</span><span style="flex:1">Priya Shah</span><span class="un-text-subtlest">Owner</span></div><div class="un-row" style="justify-content:flex-end"><button class="un-btn un-btn--subtle un-btn--compact">${I("link", 14)}Copy link</button></div></div></div>` }],
       specs: [["Surface", "elevation.surface.overlay + shadow.overlay"], ["Radius", "radius.large"], ["Padding", "space.200"]],
       dos: ["Close on outside click and Esc."], donts: ["Don't put a whole form flow in a popup."], a11y: ["Move focus into the popup when it opens."] },
 
-    { id: "tooltip", name: "Tooltip", category: "Overlays", source: ADS("tooltip"),
+    { id: "tooltip", name: "Tooltip", category: "Overlays", source: "",
       summary: "Tooltips show a short label on hover or focus, mostly for icon buttons.",
       examples: [{ title: "Tooltip", desc: "", html: `<div class="un-row" style="gap:40px"><div class="un-tooltip-wrap"><span class="un-tooltip" role="tooltip">Star this board</span><button class="un-btn un-btn--subtle un-btn--icon" aria-label="Star this board">${I("star")}</button></div><div class="un-tooltip-wrap"><span class="un-tooltip" role="tooltip">Copy link · ⌘L</span><button class="un-btn un-btn--subtle un-btn--icon" aria-label="Copy link">${I("link")}</button></div></div>` }],
       specs: [["Fill", "color.background.neutral.bold"], ["Text", "font.body.small, inverse"], ["Padding", "space.025 × space.075"], ["Delay", "300ms before showing"]],
       dos: ["Keep it to a few words."], donts: ["Don't put links or actions inside a tooltip."], a11y: ["Show on focus as well as hover; link with aria-describedby."] },
 
-    { id: "drawer", name: "Drawer", category: "Overlays", source: ADS("drawer"),
+    { id: "drawer", name: "Drawer", category: "Overlays", source: "",
       summary: "A drawer slides in from the left for secondary navigation or a supporting task.",
       examples: [{ title: "Drawer", desc: "", html: `<div class="un-drawer-frame"><div class="un-drawer"><div class="un-drawer-head"><b class="un-h-s">Filters</b><button class="un-btn un-btn--subtle un-btn--icon" aria-label="Close">${I("close")}</button></div><label class="un-check"><input type="checkbox" checked><span class="un-box">${I("check", 12, ' stroke-width="3"')}</span>Assigned to me</label><label class="un-check"><input type="checkbox"><span class="un-box">${I("check", 12, ' stroke-width="3"')}</span>Updated this week</label><label class="un-check"><input type="checkbox"><span class="un-box">${I("check", 12, ' stroke-width="3"')}</span>Has attachments</label></div></div>` }],
       specs: [["Widths", "narrow 360 · medium 480 · wide 600 · extended full"], ["Surface", "elevation.surface.overlay"]],
       dos: ["Use for tasks that relate to the current page."], donts: ["Don't use for primary navigation on wide screens."], a11y: ["Behaves like a modal: trap focus, Esc closes."] },
 
-    { id: "blanket", name: "Blanket", category: "Overlays", source: ADS("blanket"),
+    { id: "blanket", name: "Blanket", category: "Overlays", source: "",
       summary: "A blanket dims the page behind modals and drawers to focus attention.",
       examples: [{ title: "Blanket", desc: "", html: `<div class="un-blanket" style="height:160px"><span class="un-body" style="color:var(--ds-text-inverse)">color.blanket</span></div>` }],
       specs: [["Fill", "color.blanket (#050C1F75 light)"]], dos: ["Use only behind modal layers."], donts: ["Don't use a blanket without content on top."], a11y: ["Clicking it should close non-critical modals."] },
 
     // ---------------- Navigation ----------------
-    { id: "breadcrumbs", name: "Breadcrumbs", category: "Navigation", source: ADS("breadcrumbs"),
+    { id: "breadcrumbs", name: "Breadcrumbs", category: "Navigation", source: "",
       summary: "Breadcrumbs show where a page sits in the hierarchy and link back up.",
       examples: [{ title: "Breadcrumbs", desc: "", html: `<nav aria-label="Breadcrumb"><ol class="un-breadcrumbs"><li><a href="#">Projects</a></li><li class="un-sep" aria-hidden="true">/</li><li><a href="#">Design system</a></li><li class="un-sep" aria-hidden="true">/</li><li><a href="#">Board</a></li><li class="un-sep" aria-hidden="true">/</li><li aria-current="page">DS-218</li></ol></nav>` }],
       specs: [["Separator", "/ in color.text.subtlest"], ["Gap", "space.050"]], dos: ["Collapse middle items with … beyond 4 levels."], donts: ["Don't use as the main navigation."], a11y: ["Use nav with aria-label and aria-current on the last item."] },
 
-    { id: "link", name: "Link", category: "Navigation", source: ADS("link"),
+    { id: "link", name: "Link", category: "Navigation", source: "",
       summary: "Links take people to another page or place. They're underlined so colour isn't the only cue.",
       examples: [{ title: "Link", desc: "", html: `<p class="un-body" style="max-width:420px">Read the <a class="un-link" href="#">contribution guidelines</a> before opening a pull request, or browse <a class="un-link un-link--subtle" href="#">past releases</a>. External links open in a new tab <a class="un-link" href="#" style="display:inline-flex;align-items:center;gap:2px">status page${I("external", 12)}</a>.</p>` }],
       specs: [["Colour", "color.link · color.link.pressed · color.link.visited"], ["Underline", "Always, offset 2px"]], dos: ["Use descriptive link text."], donts: ["Don't write “click here”."], a11y: ["Tell people when a link opens a new tab."] },
 
-    { id: "menu", name: "Menu", category: "Navigation", source: ADS("menu"),
+    { id: "menu", name: "Menu", category: "Navigation", source: "",
       summary: "Menu primitives (sections, headings, items) build dropdowns, side navigation and pickers.",
       examples: [{ title: "Menu with descriptions", desc: "", html: `<div class="un-menu" style="width:300px"><div class="un-menu-heading">Switch to</div><a class="un-menu-item"><span class="un-tile un-tile--blue un-tile--s">${I("board", 14)}</span><span class="un-menu-text">Mobile app<small>Software project</small></span></a><a class="un-menu-item un-menu-item--selected"><span class="un-tile un-tile--purple un-tile--s">${I("layers", 14)}</span><span class="un-menu-text">Design system<small>Team-managed</small></span></a><a class="un-menu-item"><span class="un-tile un-tile--green un-tile--s">${I("chart", 14)}</span><span class="un-menu-text">Growth<small>Business project</small></span></a></div>` }],
       specs: [["Item", "40px min, space.100 × space.200"], ["Description", "font.body.small, color.text.subtlest"]], dos: ["Use descriptions to tell similar items apart."], donts: ["Don't mix navigation and actions in one section."], a11y: ["Use role=menu only for action menus; navigation lists use nav/ul."] },
 
-    { id: "pagination", name: "Pagination", category: "Navigation", source: ADS("pagination"),
+    { id: "pagination", name: "Pagination", category: "Navigation", source: "",
       summary: "Pagination splits long lists across pages.",
       examples: [{ title: "Pagination", desc: "", html: `<nav aria-label="Pagination" class="un-pagination"><button class="un-page" disabled aria-label="Previous">${I("chevron-left")}</button><button class="un-page" aria-current="page">1</button><button class="un-page">2</button><button class="un-page">3</button><span class="un-page" aria-hidden="true">…</span><button class="un-page">12</button><button class="un-page" aria-label="Next">${I("chevron-right")}</button></nav>` }],
       specs: [["Page button", "32px, radius.small"], ["Current", "color.background.selected, bold"]], dos: ["Show first, last and neighbours of the current page."], donts: ["Don't paginate fewer than ~25 rows."], a11y: ["aria-current=page on the current page."] },
 
-    { id: "tabs", name: "Tabs", category: "Navigation", source: ADS("tabs"),
+    { id: "tabs", name: "Tabs", category: "Navigation", source: "",
       summary: "Tabs switch between related views at the same level.",
       examples: [{ title: "Tabs", desc: "The selected tab has a 2px brand underline.", html: `<div style="max-width:520px" data-tabs><div class="un-tabs" role="tablist"><button class="un-tab" role="tab" aria-selected="true">Overview</button><button class="un-tab" role="tab" aria-selected="false">Issues</button><button class="un-tab" role="tab" aria-selected="false">Releases</button><button class="un-tab" role="tab" aria-selected="false">Settings</button></div><div class="un-tabpanel un-text-subtle" role="tabpanel">Project summary, recent activity and team members.</div></div>` }],
       specs: [["Gap", "space.200"], ["Text", "font.body, medium"], ["Indicator", "2px color.border.selected"]], dos: ["Keep labels to one or two words."], donts: ["Don't use tabs for sequential steps; use a progress tracker."], a11y: ["Arrow keys move between tabs; use role=tablist/tab/tabpanel."] },
 
-    { id: "side-navigation", name: "Side navigation", category: "Navigation", source: ADS("side-navigation"),
+    { id: "side-navigation", name: "Side navigation", category: "Navigation", source: "",
       summary: "Side navigation is the main way to move around a product's spaces and pages.",
       examples: [{ title: "Sidebar", desc: "Inline from 1024px wide; becomes a drawer below that.", html: `<nav class="un-sidenav" aria-label="Project"><div class="un-sidenav-header"><span class="un-tile un-tile--purple">${I("layers", 18)}</span><div><b>Design system</b><small>Software project</small></div></div><a class="un-navitem">${I("home")}Summary</a><a class="un-navitem un-navitem--selected" aria-current="page">${I("board")}Board</a><a class="un-navitem">${I("list")}Backlog</a><a class="un-navitem">${I("calendar")}Timeline</a><div class="un-sidenav-section">Development</div><a class="un-navitem">${I("code")}Code<span class="un-badge">3</span></a><a class="un-navitem">${I("rocket")}Releases</a><a class="un-navitem">${I("settings")}Project settings</a></nav>` }],
       specs: [["Width", "240px default, resizable"], ["Item height", "32px"], ["Selected", "color.background.selected + color.text.selected"], ["Section heading", "font.heading.xxsmall, color.text.subtlest"]],
       dos: ["Keep top-level items under 10."], donts: ["Don't nest more than two levels."], a11y: ["aria-current=page on the active item."] },
 
-    { id: "top-navigation", name: "Top navigation", category: "Navigation", source: ADS("atlassian-navigation"),
+    { id: "top-navigation", name: "Top navigation", category: "Navigation", source: "",
       summary: "The top bar holds the app switcher, product name, search, the create button and personal settings.",
       examples: [{ title: "Top bar", desc: "48px tall, search centred, create button next to search.", wide: true, html: `<header class="un-topnav" style="width:100%"><button class="un-btn un-btn--subtle un-btn--icon" aria-label="App switcher">${I("grid-dots")}</button><div class="un-topnav-logo"><span class="un-logo-mark">${I("sutra", 16)}</span>Sutra</div><div class="un-topnav-search"><div class="un-input"><span>${I("search")}</span><input placeholder="Search" aria-label="Search"></div></div><button class="un-btn un-btn--primary">${I("plus")}Create</button><div class="un-topnav-right"><button class="un-btn un-btn--subtle un-btn--icon" aria-label="Notifications">${I("bell")}</button><button class="un-btn un-btn--subtle un-btn--icon" aria-label="Help">${I("help")}</button><button class="un-btn un-btn--subtle un-btn--icon" aria-label="Settings">${I("settings")}</button><span class="un-avatar un-avatar--s">PS</span></div></header>` }],
       specs: [["Height", "48px"], ["Surface", "elevation.surface + 1px color.border bottom"], ["Create", "Primary button"]], dos: ["Keep it identical on every page."], donts: ["Don't add more than 4 icon buttons on the right."], a11y: ["Use header with landmark roles; icon buttons need labels."] },
 
     // ---------------- Loading ----------------
-    { id: "progress-bar", name: "Progress bar", category: "Loading and progress", source: ADS("progress-bar"),
+    { id: "progress-bar", name: "Progress bar", category: "Loading and progress", source: "",
       summary: "A progress bar shows how much of a task is done, or that work is happening when the amount is unknown.",
       examples: [{ title: "Determinate, success and indeterminate", desc: "", html: `<div class="un-stack-lg" style="max-width:420px"><div class="un-progress un-progress--brand" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="un-progress-bar" style="width:40%"></div></div><div class="un-progress un-progress--success" role="progressbar" aria-valuenow="100"><div class="un-progress-bar" style="width:100%"></div></div><div class="un-progress un-progress--indeterminate" role="progressbar" aria-label="Loading"><div class="un-progress-bar"></div></div></div>` }],
       specs: [["Height", "6px"], ["Track", "color.background.neutral"], ["Fill", "neutral.bold · brand.bold · success.bold"]], dos: ["Use for tasks longer than about 2 seconds."], donts: ["Don't show a bar that jumps backwards."], a11y: ["Set aria-valuenow, or omit it for indeterminate bars."] },
 
-    { id: "progress-indicator", name: "Progress indicator", category: "Loading and progress", source: ADS("progress-indicator"),
+    { id: "progress-indicator", name: "Progress indicator", category: "Loading and progress", source: "",
       summary: "Dots show where someone is in a short sequence, such as an onboarding carousel.",
       examples: [{ title: "Dots", desc: "", html: `<div class="un-dots" role="tablist"><span role="tab"></span><span role="tab" aria-current="step"></span><span role="tab"></span><span role="tab"></span></div>` }],
       specs: [["Dot", "8px, space.100 gap"], ["Current", "color.icon.brand"]], dos: ["Use for 2 to 6 steps."], donts: ["Don't use for long flows."], a11y: ["Pair with text such as “Step 2 of 4”."] },
 
-    { id: "progress-tracker", name: "Progress tracker", category: "Loading and progress", source: ADS("progress-tracker"),
+    { id: "progress-tracker", name: "Progress tracker", category: "Loading and progress", source: "",
       summary: "A progress tracker shows the steps of a multi-page flow and which ones are done.",
       examples: [{ title: "Tracker", desc: "", wide: true, html: `<ol class="un-tracker" style="list-style:none;margin:0;padding:0"><li class="un-step un-step--done"><div class="un-step-line"><span></span><i></i></div>Details</li><li class="un-step un-step--done"><div class="un-step-line"><span></span><i></i></div>Team</li><li class="un-step un-step--current" aria-current="step"><div class="un-step-line"><span></span><i></i></div>Permissions</li><li class="un-step"><div class="un-step-line"><span></span><i></i></div>Review</li></ol>` }],
       specs: [["Line", "4px"], ["Marker", "12px"], ["Done", "color.background.brand.bold"]], dos: ["Let people go back to finished steps."], donts: ["Don't use for more than about 6 steps."], a11y: ["Use an ordered list with aria-current=step."] },
 
-    { id: "spinner", name: "Spinner", category: "Loading and progress", source: ADS("spinner"),
+    { id: "spinner", name: "Spinner", category: "Loading and progress", source: "",
       summary: "A spinner shows that content is loading when the wait is short and the amount is unknown.",
       examples: [{ title: "Sizes", desc: "", html: `<div class="un-row" style="gap:24px;color:var(--ds-icon-subtle)">${spinner(12)}${spinner(16)}${spinner(24)}${spinner(48)}<span style="color:var(--ds-icon-brand)">${spinner(24)}</span></div>` }],
       specs: [["Sizes", "xsmall 8 · small 12 · medium 16 · large 24 · xlarge 48"], ["Speed", "0.86s per turn"]], dos: ["Show after a 200ms delay to avoid flashes."], donts: ["Don't use for page-level loading; use skeletons."], a11y: ["Add a visually hidden “Loading” label."] },
 
-    { id: "skeleton", name: "Skeleton", category: "Loading and progress", source: ADS("skeleton"),
+    { id: "skeleton", name: "Skeleton", category: "Loading and progress", source: "",
       summary: "Skeletons are grey placeholders shaped like the content that's loading.",
       examples: [{ title: "Card skeleton", desc: "", html: `<div class="un-card un-card--flat" style="max-width:360px"><div class="un-row"><span class="un-skeleton" style="width:40px;height:40px;border-radius:50%"></span><div class="un-stack" style="flex:1"><span class="un-skeleton" style="height:12px;width:60%"></span><span class="un-skeleton" style="height:12px;width:35%"></span></div></div><span class="un-skeleton" style="height:96px"></span><span class="un-skeleton" style="height:12px;width:80%"></span></div>` }],
       specs: [["Fill", "color.skeleton → color.skeleton.subtle"], ["Animation", "1.5s pulse"]], dos: ["Match the real layout closely."], donts: ["Don't animate when reduced motion is on."], a11y: ["Mark the region aria-busy=true while loading."] },
 
     // ---------------- Content & data ----------------
-    { id: "heading", name: "Heading", category: "Content and data", source: ADS("heading"),
+    { id: "heading", name: "Heading", category: "Content and data", source: "",
       summary: "Headings create hierarchy. Seven sizes, all at weight 653 for a confident but not heavy look.",
       examples: [{ title: "Heading scale", desc: "", html: `<div class="un-stack"><h1 class="un-h-xxl">Heading xxlarge · 32</h1><h2 class="un-h-xl">Heading xlarge · 28</h2><h3 class="un-h-l">Heading large · 24</h3><h4 class="un-h-m">Heading medium · 20</h4><h5 class="un-h-s">Heading small · 16</h5><h6 class="un-h-xs">Heading xsmall · 14</h6><h6 class="un-h-xxs">Heading xxsmall · 12</h6></div>` }],
       specs: [["Sizes", "32/36 · 28/32 · 24/28 · 20/24 · 16/20 · 14/20 · 12/16"], ["Weight", "653"]], dos: ["Use one xxlarge or xlarge heading per page."], donts: ["Don't skip heading levels."], a11y: ["Visual size and HTML level can differ; keep levels in order."] },
 
-    { id: "card", name: "Card (Box + elevation)", category: "Content and data", source: "https://atlassian.design/foundations/elevation",
-      summary: "Atlassian has no card component; cards are Box primitives on raised surfaces. These are the dashboard building blocks.",
+    { id: "card", name: "Card (Box + elevation)", category: "Content and data", source: "",
+      summary: "Cards are Box primitives on raised surfaces. These are the dashboard building blocks.",
       examples: [{ title: "KPI cards", desc: "Raised cards are for content people can move; use flat cards for static content.", wide: true, html: `<div class="un-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));width:100%"><div class="un-card"><div class="un-kpi-label">Open issues${I("more")}</div><div class="un-kpi-value">1,284</div><span class="un-kpi-delta">${I("arrow-up", 12)}8.2% vs last week</span></div><div class="un-card"><div class="un-kpi-label">Cycle time</div><div class="un-kpi-value">3.4d</div><span class="un-kpi-delta">${I("arrow-down", 12)}0.6d faster</span></div><div class="un-card un-card--flat"><div class="un-kpi-label">Failed builds</div><div class="un-kpi-value">17</div><span class="un-kpi-delta un-kpi-delta--down">${I("arrow-up", 12)}5 more</span></div></div>` }],
       specs: [["Surface", "elevation.surface.raised + shadow.raised"], ["Padding", "space.200"], ["Radius", "radius.large (8px)"], ["Value", "font.metric.large"]],
       dos: ["Use raised cards only for movable content."], donts: ["Don't nest raised cards."], a11y: ["Give each card a heading."] },
 
-    { id: "panel", name: "Panel", category: "Content and data", source: "https://atlassian.design/components/panel",
+    { id: "panel", name: "Panel", category: "Content and data", source: "",
       summary: "A collapsible panel hides secondary details until needed.",
       examples: [{ title: "Expandable panel", desc: "", html: `<div class="un-stack" style="max-width:480px"><details class="un-panel" open><summary>${I("chevron-right")}Environment details</summary><div class="un-panel-body">Node 22 · Postgres 16 · Deployed to eu-west-1</div></details><details class="un-panel"><summary>${I("chevron-right")}Linked issues</summary><div class="un-panel-body">DS-201, DS-214</div></details></div>` }],
       specs: [["Header", "font.heading.xsmall, space.150 × space.200"], ["Border", "1px color.border, radius.medium"]], dos: ["Default to open when the content matters most."], donts: ["Don't hide required fields."], a11y: ["Native details/summary handles keyboard and state."] },
 
-    { id: "comment", name: "Comment", category: "Content and data", source: ADS("comment"),
+    { id: "comment", name: "Comment", category: "Content and data", source: "",
       summary: "Comments show a discussion: author, time, content and actions, with threaded replies.",
       examples: [{ title: "Thread", desc: "", html: `<div class="un-comment" style="max-width:520px"><span class="un-avatar">PS</span><div class="un-comment-body"><div class="un-comment-head"><b>Priya Shah</b><time>2 hours ago</time><span class="un-lozenge">Author</span></div><p class="un-body" style="margin:0">Can we move the filter bar above the KPI row? It's what people touch first.</p><div class="un-comment-actions"><span>Reply</span><span>Edit</span><span>Like</span></div><div class="un-comment un-comment-replies"><span class="un-avatar un-avatar--s un-avatar--purple">LM</span><div class="un-comment-body"><div class="un-comment-head"><b>Leo Martin</b><time>1 hour ago</time></div><p class="un-body" style="margin:0">Agreed. Date range first, then team and status.</p><div class="un-comment-actions"><span>Reply</span><span>Like</span></div></div></div></div></div>` }],
       specs: [["Avatar", "32px, 24px for replies"], ["Actions", "font.body.small, medium, color.text.subtle"]], dos: ["Show relative time with an absolute tooltip."], donts: ["Don't nest replies more than 2 levels."], a11y: ["Use article elements for each comment."] },
 
-    { id: "code", name: "Code", category: "Content and data", source: ADS("code"),
+    { id: "code", name: "Code", category: "Content and data", source: "",
       summary: "Inline code and code blocks with syntax colours from the code tokens.",
       examples: [{ title: "Inline and block", desc: "", html: `<div class="un-stack-lg" style="max-width:520px"><p class="un-body" style="margin:0">Install with <code class="un-code">npm install designsystem</code> and import the stylesheet.</p><pre class="un-codeblock"><span class="un-codeblock-gutter">1<br>2<br>3<br>4</span><code><span class="un-c-kw">import</span> <span class="un-c-str">"designsystem/dist/sutra-web.css"</span>;
 <span class="un-c-cm">// Primary call to action</span>
@@ -322,35 +321,35 @@
 <span class="un-c-kw">const</span> retries = <span class="un-c-num">3</span>;</code></pre></div>` }],
       specs: [["Font", "font.code (monospace 12/20)"], ["Block fill", "elevation.surface.sunken"], ["Syntax", "color.text.code.* tokens"]], dos: ["Show line numbers for blocks over 5 lines."], donts: ["Don't wrap long lines; scroll instead."], a11y: ["Keep code selectable; gutter is user-select: none."] },
 
-    { id: "dynamic-table", name: "Dynamic table", category: "Content and data", source: ADS("dynamic-table"),
+    { id: "dynamic-table", name: "Dynamic table", category: "Content and data", source: "",
       summary: "A data table with sortable columns, row hover, selection and pagination: the core of any dashboard.",
       examples: [{ title: "Sortable table with pagination", desc: "34px header, 48px rows. Numbers right-aligned with tabular figures.", wide: true, html: `<div style="width:100%"><table class="un-table"><thead><tr><th><button aria-sort="none">Key</button></th><th><button aria-sort="ascending">Summary${I("arrow-down", 12)}</button></th><th>Status</th><th>Assignee</th><th class="un-num"><button>Points</button></th></tr></thead><tbody><tr><td><a class="un-link" href="#">DS-218</a></td><td>Filter bar above KPI row</td><td><span class="un-lozenge un-lozenge--inprogress">In progress</span></td><td><div class="un-avatar-item"><span class="un-avatar un-avatar--s">PS</span>Priya</div></td><td class="un-num">5</td></tr><tr aria-selected="true"><td><a class="un-link" href="#">DS-214</a></td><td>Dark mode chart palette</td><td><span class="un-lozenge un-lozenge--success">Done</span></td><td><div class="un-avatar-item"><span class="un-avatar un-avatar--s un-avatar--purple">LM</span>Leo</div></td><td class="un-num">8</td></tr><tr><td><a class="un-link" href="#">DS-201</a></td><td>Table keyboard navigation</td><td><span class="un-lozenge un-lozenge--removed">Blocked</span></td><td><div class="un-avatar-item"><span class="un-avatar un-avatar--s un-avatar--green">AK</span>Amara</div></td><td class="un-num">3</td></tr><tr><td><a class="un-link" href="#">DS-197</a></td><td>Empty states for reports</td><td><span class="un-lozenge">To do</span></td><td><span class="un-text-subtlest">Unassigned</span></td><td class="un-num">2</td></tr></tbody></table><div class="un-table-foot"><nav class="un-pagination" aria-label="Pagination"><button class="un-page" disabled aria-label="Previous">${I("chevron-left")}</button><button class="un-page" aria-current="page">1</button><button class="un-page">2</button><button class="un-page">3</button><button class="un-page" aria-label="Next">${I("chevron-right")}</button></nav></div></div>` }],
       specs: [["Header", "34px, font.heading.xxsmall, 2px bottom border"], ["Row", "48px, 1px color.border"], ["Hover", "color.background.neutral.subtle.hovered"], ["Selected", "color.background.selected"]],
       dos: ["Make the first column the identifier.", "Right-align numbers."], donts: ["Don't sort by more than one column at a time without showing it."], a11y: ["Sortable headers are buttons with aria-sort on the th."] },
 
-    { id: "table-tree", name: "Table tree", category: "Content and data", source: ADS("table-tree"),
+    { id: "table-tree", name: "Table tree", category: "Content and data", source: "",
       summary: "A table tree shows nested rows that expand and collapse, such as epics and their stories.",
       examples: [{ title: "Nested rows", desc: "", wide: true, html: `<table class="un-table" role="treegrid" style="width:100%"><thead><tr><th>Title</th><th>Status</th><th class="un-num">Points</th></tr></thead><tbody><tr aria-expanded="true"><td><div class="un-tree-cell"><button class="un-tree-toggle" aria-label="Collapse">${I("chevron-down")}</button><span class="un-tile un-tile--purple un-tile--s">${I("bolt", 14)}</span>Dashboard v2</div></td><td><span class="un-lozenge un-lozenge--inprogress">In progress</span></td><td class="un-num">21</td></tr><tr><td><div class="un-tree-cell" style="padding-left:32px"><span class="un-tree-toggle"></span><span class="un-tile un-tile--green un-tile--s">${I("bookmark", 14)}</span>KPI cards</div></td><td><span class="un-lozenge un-lozenge--success">Done</span></td><td class="un-num">8</td></tr><tr><td><div class="un-tree-cell" style="padding-left:32px"><button class="un-tree-toggle" aria-label="Expand">${I("chevron-right")}</button><span class="un-tile un-tile--green un-tile--s">${I("bookmark", 14)}</span>Filter bar</div></td><td><span class="un-lozenge un-lozenge--inprogress">In progress</span></td><td class="un-num">13</td></tr></tbody></table>` }],
       specs: [["Indent", "32px per level"], ["Toggle", "24px chevron"]], dos: ["Show child counts on collapsed rows."], donts: ["Don't nest deeper than 3 levels."], a11y: ["Use role=treegrid and aria-expanded."] },
 
-    { id: "page-header", name: "Page header", category: "Content and data", source: ADS("page-header"),
+    { id: "page-header", name: "Page header", category: "Content and data", source: "",
       summary: "The page header holds breadcrumbs, the page title, page actions and an optional filter bar.",
       examples: [{ title: "With filter bar", desc: "Filters sit in one row under the title, date range first.", wide: true, html: `<div class="un-pageheader" style="width:100%"><nav aria-label="Breadcrumb"><ol class="un-breadcrumbs"><li><a href="#">Projects</a></li><li class="un-sep">/</li><li><a href="#">Design system</a></li></ol></nav><div class="un-pageheader-main"><h1>Sprint dashboard</h1><div class="un-row"><button class="un-btn un-btn--default">${I("share")}Share</button><button class="un-btn un-btn--primary">${I("plus")}Add widget</button><button class="un-btn un-btn--subtle un-btn--icon" aria-label="More">${I("more")}</button></div></div><div class="un-pageheader-bar"><button class="un-btn un-btn--default">${I("calendar")}Last 14 days${I("chevron-down")}</button><div class="un-input un-input--compact" style="width:200px"><span>${I("search")}</span><input placeholder="Filter issues" aria-label="Filter issues"></div><button class="un-btn un-btn--default">Team${I("chevron-down")}</button><button class="un-btn un-btn--selected">Status: Open${I("chevron-down")}</button></div></div>` }],
       specs: [["Title", "font.heading.large"], ["Gap", "space.100"], ["Bar", "Compact controls, one row"]], dos: ["Keep page actions to 2 buttons plus an overflow."], donts: ["Don't repeat the product name in the title."], a11y: ["The title is the page's h1."] },
 
     // ---------------- Layout ----------------
-    { id: "primitives", name: "Box, Stack and Inline", category: "Layout", source: "https://atlassian.design/components/primitives",
+    { id: "primitives", name: "Box, Stack and Inline", category: "Layout", source: "",
       summary: "Layout primitives apply spacing tokens: Box adds padding and surface, Stack spaces vertically, Inline spaces horizontally.",
       examples: [{ title: "Primitives", desc: "Every gap and padding is a space token.", html: `<div class="un-row" style="gap:24px;align-items:flex-start"><div class="un-stack" style="gap:var(--ds-space-100)"><div class="un-box-demo">Stack · space.100</div><div class="un-box-demo">Item</div><div class="un-box-demo">Item</div></div><div class="un-row" style="gap:var(--ds-space-200)"><div class="un-box-demo">Inline</div><div class="un-box-demo">space.200</div><div class="un-box-demo">Item</div></div><div class="un-box-demo" style="padding:var(--ds-space-300)">Box · padding space.300</div></div>` }],
       specs: [["Gap tokens", "space.050 to space.400 for UI, larger for layout"]], dos: ["Use tokens, never raw pixel values."], donts: ["Don't add margins to components; let primitives space them."], a11y: ["Layout order should match reading order."] },
 
-    { id: "grid", name: "Grid", category: "Layout", source: ADS("grid"),
+    { id: "grid", name: "Grid", category: "Layout", source: "",
       summary: "A 12-column grid with 16px gutters lays out dashboards and pages.",
       examples: [{ title: "12 columns", desc: "", wide: true, html: `<div class="un-grid" style="width:100%"><div class="un-box-demo un-col-12">12</div><div class="un-box-demo un-col-8">8</div><div class="un-box-demo un-col-4">4</div><div class="un-box-demo un-col-6">6</div><div class="un-box-demo un-col-6">6</div><div class="un-box-demo un-col-3">3</div><div class="un-box-demo un-col-3">3</div><div class="un-box-demo un-col-3">3</div><div class="un-box-demo un-col-3">3</div></div>` }],
       specs: [["Columns", "12"], ["Gutter", "space.200 (16px)"], ["Breakpoints", "320 · 480 · 768 · 1024 · 1440 · 1768"]], dos: ["Stack to one column below 768px."], donts: ["Don't break the grid for one-off alignments."], a11y: ["Don't reorder content visually away from DOM order."] },
 
-    { id: "chart", name: "Chart", category: "Content and data", source: "https://atlassian.design/foundations/color",
-      summary: "Atlassian has no chart component, but it publishes chart colour tokens. This bar chart uses them with direct labels and a legend.",
+    { id: "chart", name: "Chart", category: "Content and data", source: "",
+      summary: "This bar chart uses the chart colour tokens, with direct labels and a legend.",
       examples: [{ title: "Stacked bar chart", desc: "Categorical tokens in fixed order, 2px gaps between segments, 4px rounded tops.", html: `<figure class="un-card un-chart" style="margin:0;max-width:460px"><figcaption class="un-kpi-label"><b class="un-h-xs">Issues closed per week</b></figcaption><div class="un-bars" role="img" aria-label="Issues closed per week, six weeks"><div class="un-bar"><i class="c3" style="height:18px"></i><i class="c2" style="height:30px"></i><i style="height:42px"></i></div><div class="un-bar"><i class="c3" style="height:22px"></i><i class="c2" style="height:26px"></i><i style="height:52px"></i></div><div class="un-bar"><i class="c3" style="height:14px"></i><i class="c2" style="height:34px"></i><i style="height:60px"></i></div><div class="un-bar"><i class="c3" style="height:20px"></i><i class="c2" style="height:28px"></i><i style="height:48px"></i></div><div class="un-bar"><i class="c3" style="height:26px"></i><i class="c2" style="height:36px"></i><i style="height:64px"></i></div><div class="un-bar"><i class="c3" style="height:16px"></i><i class="c2" style="height:40px"></i><i style="height:70px"></i></div></div><div class="un-axis"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span></div><div class="un-legend"><span><i></i>Stories</span><span><i class="c2"></i>Bugs</span><span><i class="c3"></i>Tasks</span></div></figure>` }],
       specs: [["Series colours", "color.chart.categorical.1 to .8, in order"], ["Gap", "2px between stacked segments"], ["Axis text", "font.body.small, color.text.subtlest"]],
       dos: ["Label series directly or with a legend, never colour alone."], donts: ["Don't use status colours for series."], a11y: ["Provide a table view of the same data."] },

@@ -1,5 +1,5 @@
 // Chart helpers and chart components. Every chart is plain SVG or HTML built from data,
-// coloured by --un-series-1..4 (Atlassian chart tokens, validated for colour-blind separation).
+// coloured by --un-series-1..4 (Sutra chart tokens, validated for colour-blind separation).
 // Rules: one value axis, 2px lines, rounded data-ends, 2px gaps between stacked fills,
 // a legend for two or more series, a native hover title per column and a data table.
 (function () {
@@ -134,7 +134,7 @@
   window.CH = { line, bars, sparkline, radial, rings, radar, scatter, sankey, heatmap, scaleLegend, contributions, barList, funnel, stageBar, meter, legend, dataTable, card, k, money, pct };
 
   // ---------------- Chart components ----------------
-  const SRC = "https://atlassian.design/foundations/color";
+  const SRC = "";
   const weeks = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12"];
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];

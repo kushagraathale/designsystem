@@ -114,7 +114,7 @@
       [["Size", "96px"], ["Arc", "270°, starts at 7:30"], ["Step", "1 per arrow key, 10 with Shift"]],
       ["Show the number as well as the angle.", "Support keyboard and scroll input."], ["Don't use a knob where precision matters; use a number field."],
       ["role=slider with aria-valuenow, aria-valuemin and aria-valuemax.", "Home and End jump to the limits."]),
-    C("password-field", "Password field", "Forms and input", "https://atlassian.design/components/textfield",
+    C("password-field", "Password field", "Forms and input", "",
       "A password field hides what's typed, lets people reveal it, and checks strength as they go.",
       [ex("With strength meter", "Type to see strength and rules update. The eye button shows or hides the password.",
         `<div style="width:320px" class="un-pw"><div class="un-field"><label class="un-label">New password</label><div class="un-input"><input type="password" value="sutra" aria-label="New password" aria-describedby="pw-rules"><button class="un-btn un-btn--subtle un-btn--icon un-btn--compact un-pw-toggle" aria-label="Show password" aria-pressed="false">${I("eye")}</button></div></div><div class="un-strength" data-level="1"><span></span><span></span><span></span><span></span><b class="un-strength-label">Weak</b></div><ul class="un-pw-rules" id="pw-rules"><li data-rule="len">At least 12 characters</li><li data-rule="num">A number</li><li data-rule="case">Upper and lower case</li><li data-rule="sym">A symbol</li></ul></div>`)],

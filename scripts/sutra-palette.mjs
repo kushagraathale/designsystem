@@ -1,6 +1,6 @@
-// Sutra web palette: maps each Atlassian palette step to the BoardUI-style ramp of the same hue
+// Sutra web palette: maps each upstream palette step to the BoardUI-style ramp of the same hue
 // (Tailwind CSS v4 colours, MIT; neutral uses BoardUI's #f7f7f7 / #ebebeb / #121212 steps), by nearest OKLab lightness. Neutral steps are set by hand from BoardUI's measured greys.
-// Generated once from tailwindcss/theme.css and @atlaskit/tokens palette.js; edit by hand to tune.
+// Generated once from tailwindcss/theme.css and the upstream token palette; edit by hand to tune.
 export const PALETTE = {
   "Lime100": "#f7fee7",
   "Lime200": "#d8f999",

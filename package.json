@@ -1,7 +1,7 @@
 {
   "name": "designsystem",
   "version": "1.0.0",
-  "description": "Sutra Design System: web components on Atlassian foundations and iOS components on Apple HIG foundations, with React, Angular and Figma output.",
+  "description": "Sutra Design System: web and iOS components with React, Angular and Figma output.",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/kushagraathale/designsystem.git" },
   "homepage": "https://kushagraathale.github.io/designsystem/",

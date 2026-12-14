@@ -71,7 +71,7 @@ a.sr-only:focus { position: fixed; z-index: 1000; top: 10px; left: 10px; width: 
 .main { min-width: 0; }
 .doc { max-width: 1040px; margin: 0 auto; padding: 56px 48px 120px; }
 
-/* ---------- Typography (HIG-like) ---------- */
+/* ---------- Typography ---------- */
 .eyebrow { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text2); letter-spacing: -0.01em; margin-bottom: 10px; }
 .eyebrow .chip { color: var(--text); }
 .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--bg2); font-size: 12px; font-weight: 600; color: var(--text2); letter-spacing: 0; }
