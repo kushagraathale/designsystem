@@ -39,8 +39,8 @@ a.sr-only:focus { position: fixed; z-index: 1000; top: 10px; left: 10px; width: 
 .gnav { position: sticky; top: 0; z-index: 50; height: var(--nav-h); display: flex; align-items: center; gap: 28px; padding: 0 24px; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 600 17px/1 var(--font-display); letter-spacing: -0.02em; }
 .brand:hover { text-decoration: none; }
-.brand-mark { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--bg); background: var(--text); }
-.brand-mark svg { width: 16px; height: 16px; }
+.brand-mark { width: 26px; height: 26px; border-radius: 7px; overflow: hidden; display: block; flex: none; color: var(--bg); background: var(--text); }
+.brand-mark svg { display: block; width: 100%; height: 100%; }
 .gnav-links { display: flex; gap: 24px; font-size: 14px; }
 .gnav-links a { color: var(--text2); display: inline-flex; align-items: center; min-height: 32px; padding: 0 2px; }
 .gnav-links a[aria-current="page"], .gnav-links a:hover { color: var(--text); text-decoration: none; }
