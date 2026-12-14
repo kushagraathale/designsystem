@@ -9,6 +9,7 @@
   "exports": {
     "./dist/sutra-web.css": "./dist/sutra-web.css",
     "./dist/sutra-ios.css": "./dist/sutra-ios.css",
+    "./dist/sutra.js": "./dist/sutra.js",
     "./packages/*": "./packages/*",
     "./icons": "./assets/js/icons.js"
   },

@@ -29,12 +29,16 @@ npm install github:kushagraathale/designsystem
 // React
 import "designsystem/dist/sutra-web.css"; // web components + tokens
 import "designsystem/dist/sutra-ios.css"; // iOS components + tokens
+import "designsystem/dist/sutra.js";      // interactions (menus, tabs, sliders, motion)
 ```
 
 ```jsonc
 // Angular: angular.json → build → options
-"styles": ["node_modules/designsystem/dist/sutra-web.css", "src/styles.css"]
+"styles": ["node_modules/designsystem/dist/sutra-web.css", "src/styles.css"],
+"scripts": ["node_modules/designsystem/dist/sutra.js"]
 ```
+
+`sutra.js` has no dependencies. It wires up every component by event delegation, so it also works on markup that React, Angular or Vue render later, and it stops movement for people who prefer reduced motion.
 
 Web components use Inter (load it from Google Fonts). iOS components use the system font, which is San Francisco on Apple devices.
 
@@ -53,7 +57,8 @@ assets/                        docs site scripts, registries and styles
 packages/tokens/               web.css, ios.css, tokens.json (W3C), figma-tokens-studio.json
 packages/web/components.css    web component classes (prefix un-)
 packages/ios/components.css    iOS component classes (prefix ios-)
-dist/                          one bundle per platform (tokens + components)
+packages/sutra.js              interaction runtime for web and iOS components
+dist/                          one CSS bundle per platform (tokens + components) and sutra.js
 scripts/build-tokens.mjs       regenerates tokens from @atlaskit/tokens and the HIG tables
 ```
 

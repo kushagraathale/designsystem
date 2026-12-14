@@ -106,14 +106,14 @@
   function genReact(p, comp, ex) {
     const name = pascal(`${comp.name} ${ex.title}`).replace(/^(\d)/, "X$1");
     const body = printNodes(parse(wrap(p, ex.html)).childNodes, 2, "jsx").join("\n");
-    return `import "${PKG}/${p.bundle}"; // once, in your app entry\n\nexport function ${name}() {\n  return (\n${body}\n  );\n}\n`;
+    return `import "${PKG}/${p.bundle}"; // once, in your app entry\nimport "${PKG}/dist/sutra.js";   // interactions, once\n\nexport function ${name}() {\n  return (\n${body}\n  );\n}\n`;
   }
   function genAngular(p, comp, ex) {
     const name = pascal(`${comp.name} ${ex.title}`).replace(/^(\d)/, "X$1");
     const body = printNodes(parse(wrap(p, ex.html)).childNodes, 2, "ng").join("\n").replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${");
-    return `// angular.json → "styles": ["node_modules/${PKG}/${p.bundle}"]\nimport { Component } from "@angular/core";\n\n@Component({\n  selector: "${p.prefix}-${kebab(comp.id + " " + ex.title)}",\n  standalone: true,\n  template: \`\n${body}\n  \`,\n})\nexport class ${name}Component {}\n`;
+    return `// angular.json → "styles": ["node_modules/${PKG}/${p.bundle}"]\n//                "scripts": ["node_modules/${PKG}/dist/sutra.js"]\nimport { Component } from "@angular/core";\n\n@Component({\n  selector: "${p.prefix}-${kebab(comp.id + " " + ex.title)}",\n  standalone: true,\n  template: \`\n${body}\n  \`,\n})\nexport class ${name}Component {}\n`;
   }
-  const genHTML = (p, ex) => `<link rel="stylesheet" href="${PKG}/${p.bundle}">\n\n` + printNodes(parse(wrap(p, ex.html)).childNodes, 0, "html").join("\n") + "\n";
+  const genHTML = (p, ex) => `<link rel="stylesheet" href="${PKG}/${p.bundle}">\n<script src="${PKG}/dist/sutra.js" defer></script>\n\n` + printNodes(parse(wrap(p, ex.html)).childNodes, 0, "html").join("\n") + "\n";
   function genCSS(p, ex) {
     const classes = new Set([p.root]);
     parse(ex.html).querySelectorAll("[class]").forEach((el) => el.classList.forEach((c) => classes.add(c)));
@@ -290,6 +290,8 @@
   window.SutraExportSVG = exportSVG;
 
   // ================================================================ RENDERING HELPERS
+  // Components added from the Easy UI, PaceUI and Skiper UI gap review link to the pattern they're modelled on.
+  const srcLabel = (u, p) => /easyui\.site/.test(u) ? "Pattern reference: Easy UI" : /paceui\.com/.test(u) ? "Pattern reference: PaceUI" : /skiper-ui\.com/.test(u) ? "Pattern reference: Skiper UI" : `Guidance: ${p.basis}`;
   const findComp = (pk, id) => P[pk].reg.find((c) => c.id === id);
   const STORE = new Map();
   let exampleSeq = 0;
@@ -297,7 +299,7 @@
     const key = `ex${++exampleSeq}`; STORE.set(key, { p, comp, ex });
     return `<div class="stage" data-view="preview" data-key="${key}">
       <div class="stage-bar"><div class="tabs" role="tablist">${["Preview", "React", "Angular", "HTML", "CSS"].map((t, i) => `<button role="tab" data-view="${t.toLowerCase()}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t}</button>`).join("")}</div>
-      <div class="stage-actions"><button class="act" data-act="figma" title="Copy as editable layers, then paste in Figma">${I("figma", 16)}<span>Copy to Figma</span></button><button class="act" data-act="svg" title="Download SVG">${I("download", 16)}</button><button class="act act--primary" data-act="code">${I("copy", 15)}<span>Copy code</span></button></div></div>
+      <div class="stage-actions"><button class="act" data-act="reset" title="Reset example" aria-label="Reset example">${I("refresh", 16)}</button><button class="act" data-act="figma" title="Copy as editable layers, then paste in Figma">${I("figma", 16)}<span>Copy to Figma</span></button><button class="act" data-act="svg" title="Download SVG">${I("download", 16)}</button><button class="act act--primary" data-act="code">${I("copy", 15)}<span>Copy code</span></button></div></div>
       <div class="canvas ${p.canvas}${ex.wide || opts.wide ? " canvas--wide" : ""}"><div class="export-root ${p.root}">${ex.html}</div></div>
       <div class="code"><pre><code></code></pre></div></div>`;
   }
@@ -390,7 +392,7 @@
     const p = P[pk], c = findComp(pk, id); if (!c) return notFound();
     const i = p.reg.indexOf(c), prev = p.reg[i - 1], next = p.reg[i + 1];
     return `<div class="doc"><div class="eyebrow"><span class="chip ${p.chip}">${p.long}</span>${c.category}</div><h1>${c.name}</h1><p class="lede">${c.summary}</p>
-      <div class="meta-row"><a href="${c.source}" target="_blank" rel="noopener">Guidance: ${p.basis} ${I("external", 12)}</a><span>${c.examples.length} example${c.examples.length > 1 ? "s" : ""}</span></div>
+      <div class="meta-row"><a href="${c.source}" target="_blank" rel="noopener">${srcLabel(c.source, p)} ${I("external", 12)}</a><span>${c.examples.length} example${c.examples.length > 1 ? "s" : ""}</span></div>
       <nav class="jump" aria-label="On this page">${c.examples.map((ex) => `<button data-jump="ex-${kebab(ex.title)}">${ex.title}</button>`).join("")}<button data-jump="specs">Specifications</button><button data-jump="best-practices">Best practices</button><button data-jump="accessibility">Accessibility</button></nav>
       <h2 class="sr-only">Examples</h2>
       ${c.examples.map((ex) => `<section class="example" id="ex-${kebab(ex.title)}"><h3>${ex.title}</h3>${ex.desc ? `<p>${ex.desc}</p>` : ""}${stageHTML(p, c, ex)}</section>`).join("")}
@@ -503,6 +505,7 @@
       installation: `<h1>Installation</h1><p class="lede">Sutra is plain CSS plus copy-and-paste markup, so it works with React, Angular, Vue or no framework at all.</p>
         <ol class="steps"><li><b>Install from GitHub</b>${pre(`npm install github:kushagraathale/designsystem`)}</li>
         <li><b>Import one bundle per platform</b><p class="muted">Each bundle contains the tokens and every component class. Use the web bundle for browser products and the iOS bundle for mobile web, PWAs, Capacitor or Ionic apps.</p>${pre(`// React (main.tsx)\nimport "${PKG}/dist/sutra-web.css";\nimport "${PKG}/dist/sutra-ios.css";`)}${pre(`// Angular (angular.json → build → options)\n"styles": [\n  "node_modules/${PKG}/dist/sutra-web.css",\n  "src/styles.css"\n]`)}</li>
+        <li><b>Add the interactions</b><p class="muted">One small script makes every component work: menus open, tabs switch, sliders drag, toasts dismiss, and the motion components animate. It has no dependencies, works with markup rendered by any framework, and stops movement for people who prefer reduced motion.</p>${pre(`// React or Vue (main.tsx)\nimport "${PKG}/dist/sutra.js";`)}${pre(`// Angular (angular.json → build → options)\n"scripts": ["node_modules/${PKG}/dist/sutra.js"]`)}${pre(`<!-- Plain HTML -->\n<script src="node_modules/${PKG}/dist/sutra.js" defer></script>`)}</li>
         <li><b>Load the fonts</b><p class="muted">Web components use Inter. iOS components use the system font, which is San Francisco on Apple devices.</p>${pre(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">`)}</li>
         <li><b>Copy a component</b><p class="muted">Open any component, choose React, Angular or HTML, and press Copy code. Wrap your app in <code>un-root</code> or <code>ios-root</code> once.</p></li>
         <li><b>Switch to dark mode</b>${pre(`document.documentElement.dataset.theme = "dark"; // or "light"\n// Without the attribute, Sutra follows prefers-color-scheme.`)}</li></ol>`,
@@ -515,7 +518,7 @@
         <table class="specs"><tbody><tr><th>packages/tokens/web.css</th><td>Atlassian colour, elevation, spacing, radius, typography and motion tokens as <code>--ds-*</code> variables, light and dark.</td></tr><tr><th>packages/tokens/ios.css</th><td>Apple system colours, Dynamic Type styles, spacing, radius, materials and springs as <code>--ios-*</code> variables.</td></tr><tr><th>packages/tokens/tokens.json</th><td>W3C Design Tokens format for Style Dictionary and similar tools.</td></tr><tr><th>packages/tokens/figma-tokens-studio.json</th><td>Tokens Studio format for Figma variables.</td></tr></tbody></table>
         <h2>Regenerate</h2>${pre(`npm install\nnpm run build:tokens   # reads @atlaskit/tokens, writes packages/tokens and dist/`)}`,
       about: `<h1>About and credits</h1><p class="lede">Sutra is an independent design system that implements two public design foundations side by side. It isn't affiliated with or endorsed by Atlassian or Apple.</p>
-        <table class="specs"><tbody><tr><th>Web foundations</th><td>Token names and structure come from <a href="https://www.npmjs.com/package/@atlaskit/tokens" target="_blank" rel="noopener">@atlaskit/tokens</a> (Apache License 2.0, © Atlassian). Colour values are remapped onto ramps from <a href="https://tailwindcss.com" target="_blank" rel="noopener">Tailwind CSS</a> (MIT) in <code>scripts/sutra-palette.mjs</code>. Guidance links point to atlassian.design.</td></tr><tr><th>Mobile foundations</th><td>Colour and type values follow the tables in Apple's Human Interface Guidelines. Component styling is original CSS.</td></tr><tr><th>Fonts</th><td>Inter (SIL Open Font License) is the web typeface. San Francisco is used only through the system font stack.</td></tr><tr><th>Icons</th><td>Original to Sutra, MIT licensed. SF Symbols and Atlassian icons are not included.</td></tr><tr><th>Trademarks</th><td>Atlassian, Apple, iPhone and iOS are trademarks of their owners.</td></tr></tbody></table>`,
+        <table class="specs"><tbody><tr><th>Web foundations</th><td>Token names and structure come from <a href="https://www.npmjs.com/package/@atlaskit/tokens" target="_blank" rel="noopener">@atlaskit/tokens</a> (Apache License 2.0, © Atlassian). Colour values are remapped onto ramps from <a href="https://tailwindcss.com" target="_blank" rel="noopener">Tailwind CSS</a> (MIT) in <code>scripts/sutra-palette.mjs</code>. Guidance links point to atlassian.design.</td></tr><tr><th>Interactive and motion components</th><td>Component types such as the dock, dynamic island, number flow and hold-to-confirm were identified by reviewing the public catalogues of <a href="https://easyui.site" target="_blank" rel="noopener">Easy UI</a>, <a href="https://paceui.com" target="_blank" rel="noopener">PaceUI</a> and <a href="https://skiper-ui.com" target="_blank" rel="noopener">Skiper UI</a>. Sutra's versions are written from scratch on Sutra tokens; no code or artwork was copied. Behaviour lives in <code>dist/sutra.js</code>.</td></tr><tr><th>Mobile foundations</th><td>Colour and type values follow the tables in Apple's Human Interface Guidelines. Component styling is original CSS.</td></tr><tr><th>Fonts</th><td>Inter (SIL Open Font License) is the web typeface. San Francisco is used only through the system font stack.</td></tr><tr><th>Icons</th><td>Original to Sutra, MIT licensed. SF Symbols and Atlassian icons are not included.</td></tr><tr><th>Trademarks</th><td>Atlassian, Apple, iPhone and iOS are trademarks of their owners.</td></tr></tbody></table>`,
     };
     return `<div class="doc">${pages[id] || notFound()}</div>`;
   }
@@ -578,6 +581,7 @@
     const act = t.closest(".act[data-act]");
     if (act) {
       const st = act.closest(".stage"), data = STORE.get(st.dataset.key);
+      if (act.dataset.act === "reset") { const r = $(".export-root", st); r.innerHTML = data.ex.html; if (window.Sutra) window.Sutra.hydrate(r); toast("Example reset"); return; }
       if (act.dataset.act === "code") { const v = st.dataset.view === "preview" ? "react" : st.dataset.view; await copyText(codeFor(data, v)); toast(`${v === "css" ? "CSS" : v === "html" ? "HTML" : v[0].toUpperCase() + v.slice(1)} code copied`); }
       else {
         const wasHidden = st.dataset.view !== "preview"; if (wasHidden) st.dataset.view = "preview";
@@ -591,9 +595,6 @@
     }
     const sw = t.closest("[data-copy]"); if (sw) { await copyText(sw.dataset.copy); toast(`Copied ${sw.dataset.copy}`); return; }
     const icn = t.closest("[data-icon]"); if (icn) { const svg = window.ic(icn.dataset.icon, 24).replace('class="ic" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""); await copyText(svg); toast(`Copied “${icn.dataset.icon}” SVG`); return; }
-    const ptab = t.closest("[data-tabs] .un-tab"); if (ptab) { $$(".un-tab", ptab.parentElement).forEach((b) => b.setAttribute("aria-selected", b === ptab)); return; }
-    const seg = t.closest("[data-seg] .ios-segment"); if (seg) { $$(".ios-segment", seg.parentElement).forEach((b) => b.setAttribute("aria-selected", b === seg)); return; }
-    const pill = t.closest(".ios-segment-pill"); if (pill) { $$(".ios-segment-pill", pill.parentElement).forEach((b) => b.setAttribute("aria-pressed", b === pill)); return; }
     if (t.closest("#play-motion")) { $$(".motion-track").forEach((tr) => { const dot = $(".motion-dot", tr); dot.style.transition = "none"; tr.classList.remove("go"); void dot.offsetWidth; dot.style.transition = `left ${tr.dataset.dur} ${tr.dataset.ease}`; tr.classList.add("go"); }); return; }
     if (t.closest("#menu-btn")) { setMenu(!document.body.classList.contains("side-open")); return; }
     if (document.body.classList.contains("side-open") && !t.closest(".side")) { setMenu(false); return; }

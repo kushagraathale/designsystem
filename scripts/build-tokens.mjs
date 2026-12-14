@@ -295,6 +295,7 @@ try {
   mkdirSync(join(root, "dist"), { recursive: true });
   writeFileSync(join(root, "dist/sutra-web.css"), cat("packages/tokens/web.css", "packages/web/components.css"));
   writeFileSync(join(root, "dist/sutra-ios.css"), cat("packages/tokens/ios.css", "packages/ios/components.css"));
+  writeFileSync(join(root, "dist/sutra.js"), cat("packages/sutra.js"));
 } catch (e) { console.warn("Component CSS not found yet; bundles skipped."); }
 
 console.log(`web colours ${webColors.length}, ios colours ${ios.colors.length}, total css vars ${Object.keys(light).length + Object.keys(webStatic).length}`);
