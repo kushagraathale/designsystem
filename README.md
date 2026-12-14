@@ -1,8 +1,8 @@
-# Unison Design System
+# Sutra Design System
 
 One design system, two platforms:
 
-- **Web**: the [Atlassian Design System](https://atlassian.design)'s token structure with Unison's own look (neutral greys, one blue accent, Inter Medium headings, soft corners, hairline borders), built for dense, data-heavy products and dashboards.
+- **Web**: the [Atlassian Design System](https://atlassian.design)'s token structure with Sutra's own look (neutral greys, one blue accent, Inter Medium headings, soft corners, hairline borders), built for dense, data-heavy products and dashboards.
 - **Mobile (iOS)**: foundations from Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines), built for native-feeling iPhone apps.
 
 Every component and pattern has live examples you can copy as **React**, **Angular**, **HTML**, the exact **CSS** it uses, or straight into **Figma** as editable layers.
@@ -27,13 +27,13 @@ npm install github:kushagraathale/designsystem
 
 ```js
 // React
-import "designsystem/dist/unison-web.css"; // web components + tokens
-import "designsystem/dist/unison-ios.css"; // iOS components + tokens
+import "designsystem/dist/sutra-web.css"; // web components + tokens
+import "designsystem/dist/sutra-ios.css"; // iOS components + tokens
 ```
 
 ```jsonc
 // Angular: angular.json → build → options
-"styles": ["node_modules/designsystem/dist/unison-web.css", "src/styles.css"]
+"styles": ["node_modules/designsystem/dist/sutra-web.css", "src/styles.css"]
 ```
 
 Web components use Inter (load it from Google Fonts). iOS components use the system font, which is San Francisco on Apple devices.
@@ -71,4 +71,4 @@ The site is static. In the repository's **Settings → Pages**, set the source t
 
 ## Credits
 
-Unison is independent and is not affiliated with or endorsed by Atlassian or Apple. Web token names come from `@atlaskit/tokens` (Apache-2.0, © Atlassian) and colours are remapped onto Tailwind CSS ramps (MIT); see `NOTICE`. iOS colour and type values follow Apple's Human Interface Guidelines. Icons are original to this project. Atlassian Sans, San Francisco, SF Symbols and Atlassian's icons are not redistributed.
+Sutra is independent and is not affiliated with or endorsed by Atlassian or Apple. Web token names come from `@atlaskit/tokens` (Apache-2.0, © Atlassian) and colours are remapped onto Tailwind CSS ramps (MIT); see `NOTICE`. iOS colour and type values follow Apple's Human Interface Guidelines. Icons are original to this project. Atlassian Sans, San Francisco, SF Symbols and Atlassian's icons are not redistributed.

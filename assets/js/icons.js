@@ -1,4 +1,4 @@
-// Unison icon set: original 24px outline icons (MIT, part of this repo).
+// Sutra icon set: original 24px outline icons (MIT, part of this repo).
 // Apple's SF Symbols and Atlassian's icon glyphs are licensed separately, so neither is redistributed here.
 window.ICONS = {
   "chevron-down": '<path d="m6 9 6 6 6-6"/>',

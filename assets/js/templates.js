@@ -1,4 +1,4 @@
-// Templates: full screens composed only from Unison web components. All names, data and copy are fictional.
+// Templates: full screens composed only from Sutra web components. All names, data and copy are fictional.
 (function () {
   const I = window.ic;
   const { field, spinner, composer } = window.WEBH;

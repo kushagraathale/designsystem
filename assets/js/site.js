@@ -1,4 +1,4 @@
-// Unison documentation site: routing, rendering, code generation and Figma export.
+// Sutra documentation site: routing, rendering, code generation and Figma export.
 (function () {
   "use strict";
   const I = window.ic;
@@ -12,8 +12,8 @@
   const kebab = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   const P = {
-    web: { key: "web", label: "Web", long: "Web", basis: "Atlassian Design System", basisUrl: "https://atlassian.design", reg: window.REG_WEB, root: "un-root", canvas: "canvas--web", thumb: "card-thumb--web", bundle: "dist/unison-web.css", sheet: "packages/web/components.css", prefix: "un", chip: "chip--web" },
-    ios: { key: "ios", label: "Mobile", long: "Mobile (iOS)", basis: "Apple Human Interface Guidelines", basisUrl: "https://developer.apple.com/design/human-interface-guidelines", reg: window.REG_IOS, root: "ios-root", canvas: "canvas--ios", thumb: "card-thumb--ios", bundle: "dist/unison-ios.css", sheet: "packages/ios/components.css", prefix: "ios", chip: "chip--ios" },
+    web: { key: "web", label: "Web", long: "Web", basis: "Atlassian Design System", basisUrl: "https://atlassian.design", reg: window.REG_WEB, root: "un-root", canvas: "canvas--web", thumb: "card-thumb--web", bundle: "dist/sutra-web.css", sheet: "packages/web/components.css", prefix: "un", chip: "chip--web" },
+    ios: { key: "ios", label: "Mobile", long: "Mobile (iOS)", basis: "Apple Human Interface Guidelines", basisUrl: "https://developer.apple.com/design/human-interface-guidelines", reg: window.REG_IOS, root: "ios-root", canvas: "canvas--ios", thumb: "card-thumb--ios", bundle: "dist/sutra-ios.css", sheet: "packages/ios/components.css", prefix: "ios", chip: "chip--ios" },
   };
   const FOUNDATIONS = [
     ["color", "Color", "palette"], ["typography", "Typography", "type"], ["spacing", "Spacing", "ruler"], ["radius", "Radius", "corner"],
@@ -23,8 +23,8 @@
   const counts = { web: P.web.reg.length, ios: P.ios.reg.length, tokens: T.web.colors.length + T.ios.colors.length + T.web.spacing.length + T.web.radius.length + T.web.type.length + T.ios.type.length + T.ios.space.length + T.ios.radius.length + T.web.motion.length + T.ios.motion.length };
 
   // ---------------------------------------------------------------- theme
-  const setTheme = (t) => { document.documentElement.dataset.theme = t; localStorage.setItem("unison-theme", t); $("#theme-btn").innerHTML = I(t === "dark" ? "sun" : "moon", 18); };
-  setTheme(localStorage.getItem("unison-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  const setTheme = (t) => { document.documentElement.dataset.theme = t; localStorage.setItem("sutra-theme", t); $("#theme-btn").innerHTML = I(t === "dark" ? "sun" : "moon", 18); };
+  setTheme(localStorage.getItem("sutra-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   $("#theme-btn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 
   // ---------------------------------------------------------------- toast & clipboard
@@ -287,7 +287,7 @@
     const W = Math.ceil(maxX - minX), H = Math.ceil(maxY - minY);
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${num(minX)} ${num(minY)} ${W} ${H}" fill="none"><defs>${defs.join("")}</defs>${content}</svg>`;
   }
-  window.UnisonExportSVG = exportSVG;
+  window.SutraExportSVG = exportSVG;
 
   // ================================================================ RENDERING HELPERS
   const findComp = (pk, id) => P[pk].reg.find((c) => c.id === id);
@@ -348,13 +348,16 @@
     const phoneHTML = P.ios.reg.find((c) => c.id === "lists").examples[0].html;
     const dash = window.PATTERNS.web.find((x) => x.id === "dashboard").examples[0].html;
     const comps = (pk) => P[pk].reg.slice(0, 8).map((c) => `<div class="card">${thumb(P[pk], c.examples[0])}<div class="card-body"><b><a class="card-link" href="#/${pk}/components/${c.id}">${c.name}</a></b><small>${c.category}</small></div></div>`).join("");
-    const sample = `import "${PKG}/dist/unison-web.css";\n\nexport function SaveBar() {\n  return (\n    <div className="un-root un-btn-group">\n      <button className="un-btn un-btn--default">Cancel</button>\n      <button className="un-btn un-btn--primary">Save changes</button>\n    </div>\n  );\n}`;
-    return `<section class="hero"><div class="hero-badge"><i></i>${counts.web + counts.ios} components · React · Angular · Figma</div>
-      <h1>One system.<br><span class="grad">Two platforms.</span></h1>
-      <p>Unison pairs the Atlassian Design System's foundations for dense web products with Apple's Human Interface Guidelines for iPhone. Every component ships as React, Angular, HTML and editable Figma layers.</p>
-      <div class="hero-ctas"><a class="pill" href="#/web">${I("apps", 18)}Explore Web</a><a class="pill pill--ghost" href="#/ios">${I("phone", 18)}Explore Mobile</a></div>
-      <div class="stats"><div><b>${counts.web}</b><small>Web components</small></div><div><b>${counts.ios}</b><small>iOS components</small></div><div><b>${window.PATTERNS.web.length + window.PATTERNS.ios.length}</b><small>Patterns</small></div><div><b>${TPL("web").length + TPL("ios").length}</b><small>Templates</small></div><div><b>${counts.tokens}</b><small>Design tokens</small></div></div></section>
-      <div class="showcase"><div class="showcase-web"><div class="browserbar"><i></i><i></i><i></i><span>your-app.example/dashboard</span></div><div class="scaled un-root">${dash}</div></div><div class="showcase-phone ios-root">${phoneHTML}</div></div>
+    const sample = `import "${PKG}/dist/sutra-web.css";\n\nexport function SaveBar() {\n  return (\n    <div className="un-root un-btn-group">\n      <button className="un-btn un-btn--default">Cancel</button>\n      <button className="un-btn un-btn--primary">Save changes</button>\n    </div>\n  );\n}`;
+    return `<section class="hero">
+      <div class="hero-in">
+        <h1 class="hero-title">One design system for web apps and iPhone.</h1>
+        <div class="hero-side">
+          <p>${counts.web + counts.ios} components with live examples in light and dark. Copy any of them as React, Angular, HTML or editable Figma layers.</p>
+          <div class="hero-ctas"><a class="pill" href="#/web/components">Browse web components</a><a class="pill pill--ghost" href="#/ios/components">Browse iOS components</a></div>
+        </div>
+      </div>
+      <div class="showcase" aria-label="Sutra web dashboard and iPhone list examples"><div class="showcase-web"><div class="browserbar"><i></i><i></i><i></i><span>your-app.example/dashboard</span></div><div class="scaled un-root">${dash}</div></div><div class="showcase-phone ios-root">${phoneHTML}</div></div></section>
       <section class="section"><div class="section-head"><div><h2>Built on two proven foundations.</h2><p>Web uses Atlassian's semantic token structure (464 colour tokens, light and dark) on a quiet neutral palette, Inter Medium headings and soft 10–20px corners. Mobile uses Apple's Dynamic Type, system colours, materials and 44pt targets.</p></div></div>
         <div class="feature-grid">${FOUNDATIONS.slice(0, 6).map(([id, l, ic]) => `<a class="feature" href="#/web/foundations/${id}">${I(ic, 28)}<b>${l}</b><small>${{ color: "Semantic tokens with light and dark values on both platforms.", typography: "Inter with medium-weight headings on web; Apple's 11 Dynamic Type styles.", spacing: "8px base on web, 4pt grid with 16pt margins on iOS.", radius: "From 4px checkboxes to 38pt sheets.", elevation: "Surfaces and shadows on web; Liquid Glass materials on iOS.", motion: "Durations, easings and spring curves." }[id]}</small></a>`).join("")}</div></section>
       <section class="section"><div class="section-head"><div><h2>Every component, three ways.</h2><p>Open any example and switch between the preview, React, Angular, HTML and the exact CSS it uses. Or copy it straight into Figma as editable layers.</p></div></div>
@@ -369,8 +372,8 @@
 
   function pageOverview(pk) {
     const p = P[pk];
-    return `<div class="doc"><div class="eyebrow"><span class="chip ${p.chip}">${p.long}</span></div><h1>${pk === "web" ? "Unison for the web" : "Unison for iPhone"}</h1>
-      <p class="lede">${pk === "web" ? "For dashboards and data-heavy products. The token structure comes from the Atlassian Design System; the look is Unison's own: neutral greys, a single blue accent, Inter Medium headings, 10–20px corners and hairline borders instead of heavy shadows." : "For native-feeling iPhone apps. Foundations come from Apple's Human Interface Guidelines: system colours that adapt to dark mode, Dynamic Type, materials, 44pt touch targets and capsule controls."}</p>
+    return `<div class="doc"><div class="eyebrow"><span class="chip ${p.chip}">${p.long}</span></div><h1>${pk === "web" ? "Sutra for the web" : "Sutra for iPhone"}</h1>
+      <p class="lede">${pk === "web" ? "For dashboards and data-heavy products. The token structure comes from the Atlassian Design System; the look is Sutra's own: neutral greys, a single blue accent, Inter Medium headings, 10–20px corners and hairline borders instead of heavy shadows." : "For native-feeling iPhone apps. Foundations come from Apple's Human Interface Guidelines: system colours that adapt to dark mode, Dynamic Type, materials, 44pt touch targets and capsule controls."}</p>
       <div class="meta-row"><a href="${p.basisUrl}" target="_blank" rel="noopener">Source: ${p.basis} ${I("external", 12)}</a><span>${p.reg.length} components</span><span>${window.PATTERNS[pk].length} patterns</span>${TPL(pk).length ? `<span>${TPL(pk).length} templates</span>` : ""}</div>
       <h2>Foundations</h2><div class="feature-grid">${FOUNDATIONS.map(([id, l, ic]) => `<a class="feature" href="#/${pk}/foundations/${id}">${I(ic, 26)}<b>${l}</b></a>`).join("")}</div>
       <h2>Patterns</h2><div class="cards">${window.PATTERNS[pk].map((pt) => `<div class="card">${thumb(p, pt.examples[0])}<div class="card-body"><b><a class="card-link" href="#/${pk}/patterns/${pt.id}">${pt.name}</a></b><small>${pt.summary.split(".")[0]}.</small></div></div>`).join("")}</div>
@@ -397,7 +400,7 @@
       <div class="pager">${prev ? `<a href="#/${pk}/components/${prev.id}"><small>Previous</small>${prev.name}</a>` : "<span></span>"}${next ? `<a href="#/${pk}/components/${next.id}"><small>Next</small>${next.name}</a>` : ""}</div></div>`;
   }
 
-  const pageTemplates = (pk) => `<div class="doc"><div class="eyebrow"><span class="chip ${P[pk].chip}">${P[pk].long}</span></div><h1>Templates</h1><p class="lede">${TPL(pk).length} full screens built only from Unison components: dashboards, AI chat, settings and generative UI. Copy a whole screen as React, Angular, HTML or Figma layers, then swap in your data.</p><div class="cards">${TPL(pk).map((t) => tplCard(pk, t)).join("")}</div></div>`;
+  const pageTemplates = (pk) => `<div class="doc"><div class="eyebrow"><span class="chip ${P[pk].chip}">${P[pk].long}</span></div><h1>Templates</h1><p class="lede">${TPL(pk).length} full screens built only from Sutra components: dashboards, AI chat, settings and generative UI. Copy a whole screen as React, Angular, HTML or Figma layers, then swap in your data.</p><div class="cards">${TPL(pk).map((t) => tplCard(pk, t)).join("")}</div></div>`;
   function pageTemplate(pk, id) {
     const p = P[pk], list = TPL(pk), t = list.find((x) => x.id === id); if (!t) return notFound();
     const i = list.indexOf(t), prev = list[i - 1], next = list[i + 1];
@@ -471,14 +474,14 @@
         <h2>Shadows</h2><table class="specs"><tbody>${T.web.shadows.map(([n, l, d, de]) => `<tr><th><code>${n}</code></th><td>${de}<br><small style="font-family:var(--mono);font-size:12px">${l}</small></td></tr>`).join("")}</tbody></table>`;
       else body = head("Materials blur and tint what's behind them, so content keeps its context. Liquid Glass controls float above content; thicker materials sit behind text that must stay legible.") +
         `<div class="elev-grid ios-root ios-wallpaper" style="position:relative">${[["Ultra thin", "ultrathin"], ["Thin", "thin"], ["Regular", "regular"], ["Thick", "thick"]].map(([l, k]) => `<div class="elev-item" style="background:var(--ios-glass);backdrop-filter:var(--ios-material-${k});-webkit-backdrop-filter:var(--ios-material-${k});box-shadow:inset 0 0 0 .5px var(--ios-glass-edge), var(--ios-glass-shadow);color:var(--ios-label)"><b>${l}</b><span>--ios-material-${k}</span></div>`).join("")}</div>
-        <div class="callout"><b>SwiftUI:</b> <code>.background(.ultraThinMaterial)</code> … <code>.thickMaterial</code>, and <code>.glassEffect()</code> for Liquid Glass controls. On the web Unison approximates them with <code>backdrop-filter</code>.</div>`;
+        <div class="callout"><b>SwiftUI:</b> <code>.background(.ultraThinMaterial)</code> … <code>.thickMaterial</code>, and <code>.glassEffect()</code> for Liquid Glass controls. On the web Sutra approximates them with <code>backdrop-filter</code>.</div>`;
     } else if (id === "motion") {
       const rows = pk === "web" ? T.web.motion : T.ios.motion.map(([k, v]) => [`--ios-${k}`, v]);
       body = head(pk === "web" ? "Motion is quick and practical: short durations for small changes, longer ones for large surfaces, and easings that start fast and settle." : "iOS motion is physical: springs that respond to the gesture's velocity. Keep it brief, purposeful and respect Reduce Motion.") +
         `<p><button class="pill" id="play-motion" style="height:38px;font-size:15px">${I("play", 16)}Play all</button></p>` +
         rows.map(([n, v]) => { const isDur = /duration/.test(n); return `<div class="motion-row"><code class="tokname">${n}</code><div class="motion-track" data-ease="${isDur ? "cubic-bezier(.2,0,0,1)" : v}" data-dur="${isDur ? v : "800ms"}"><span class="motion-dot"></span></div><small style="font-family:var(--mono);font-size:12px;color:var(--text2)">${v.length > 22 ? v.slice(0, 22) + "…" : v}</small></div>`; }).join("");
     } else if (id === "iconography") {
-      body = head("Unison ships its own outline icon set, drawn on a 24px grid with a 1.75px stroke. Apple's SF Symbols and Atlassian's icons have their own licences, so they aren't redistributed; on iOS, use SF Symbols in native code.") +
+      body = head("Sutra ships its own outline icon set, drawn on a 24px grid with a 1.75px stroke. Apple's SF Symbols and Atlassian's icons have their own licences, so they aren't redistributed; on iOS, use SF Symbols in native code.") +
         `<div class="toolbar"><input class="input" id="icon-filter" placeholder="Filter ${Object.keys(window.ICONS).length} icons"><span class="muted" style="font-size:14px">Click to copy the SVG. It pastes into Figma as a vector.</span></div><div class="icon-grid" id="icon-grid">${Object.keys(window.ICONS).map((n) => `<button class="icon-cell" data-icon="${n}">${I(n, 24)}${n}</button>`).join("")}</div>`;
     } else if (id === "layout") {
       body = pk === "web" ? head("Layouts use a 12-column grid with 16px gutters across six breakpoints. Side navigation is inline from 1024px and becomes a drawer below.") +
@@ -497,12 +500,12 @@
   function pageStart(id) {
     const pre = (s) => `<pre class="code-card"><code>${highlight(s)}</code></pre>`;
     const pages = {
-      installation: `<h1>Installation</h1><p class="lede">Unison is plain CSS plus copy-and-paste markup, so it works with React, Angular, Vue or no framework at all.</p>
+      installation: `<h1>Installation</h1><p class="lede">Sutra is plain CSS plus copy-and-paste markup, so it works with React, Angular, Vue or no framework at all.</p>
         <ol class="steps"><li><b>Install from GitHub</b>${pre(`npm install github:kushagraathale/designsystem`)}</li>
-        <li><b>Import one bundle per platform</b><p class="muted">Each bundle contains the tokens and every component class. Use the web bundle for browser products and the iOS bundle for mobile web, PWAs, Capacitor or Ionic apps.</p>${pre(`// React (main.tsx)\nimport "${PKG}/dist/unison-web.css";\nimport "${PKG}/dist/unison-ios.css";`)}${pre(`// Angular (angular.json → build → options)\n"styles": [\n  "node_modules/${PKG}/dist/unison-web.css",\n  "src/styles.css"\n]`)}</li>
+        <li><b>Import one bundle per platform</b><p class="muted">Each bundle contains the tokens and every component class. Use the web bundle for browser products and the iOS bundle for mobile web, PWAs, Capacitor or Ionic apps.</p>${pre(`// React (main.tsx)\nimport "${PKG}/dist/sutra-web.css";\nimport "${PKG}/dist/sutra-ios.css";`)}${pre(`// Angular (angular.json → build → options)\n"styles": [\n  "node_modules/${PKG}/dist/sutra-web.css",\n  "src/styles.css"\n]`)}</li>
         <li><b>Load the fonts</b><p class="muted">Web components use Inter. iOS components use the system font, which is San Francisco on Apple devices.</p>${pre(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">`)}</li>
         <li><b>Copy a component</b><p class="muted">Open any component, choose React, Angular or HTML, and press Copy code. Wrap your app in <code>un-root</code> or <code>ios-root</code> once.</p></li>
-        <li><b>Switch to dark mode</b>${pre(`document.documentElement.dataset.theme = "dark"; // or "light"\n// Without the attribute, Unison follows prefers-color-scheme.`)}</li></ol>`,
+        <li><b>Switch to dark mode</b>${pre(`document.documentElement.dataset.theme = "dark"; // or "light"\n// Without the attribute, Sutra follows prefers-color-scheme.`)}</li></ol>`,
       figma: `<h1>Figma workflow</h1><p class="lede">Every example, swatch and icon can go straight into Figma as editable layers, and the tokens can become Figma variables.</p>
         <h2>Copy components</h2><ol class="steps"><li><b>Press Copy to Figma</b> on any example.</li><li><b>In Figma, press ⌘V</b> (Ctrl+V on Windows). The SVG becomes a frame of vector layers with real text layers, named after each part (for example “btn / primary”).</li><li><b>Install the fonts</b> so text stays editable: Inter from Google Fonts, and SF Pro from Apple's developer fonts page.</li></ol>
         <div class="callout"><b>What carries over:</b> fills, strokes, corner radii, gradients, drop shadows, clipping and text. Background blur on glass materials doesn't, so add a Background blur effect (about 30) to those layers after pasting.</div>
@@ -511,8 +514,8 @@
       tokens: `<h1>Design tokens</h1><p class="lede">${counts.tokens} tokens, generated from source so they never drift.</p>
         <table class="specs"><tbody><tr><th>packages/tokens/web.css</th><td>Atlassian colour, elevation, spacing, radius, typography and motion tokens as <code>--ds-*</code> variables, light and dark.</td></tr><tr><th>packages/tokens/ios.css</th><td>Apple system colours, Dynamic Type styles, spacing, radius, materials and springs as <code>--ios-*</code> variables.</td></tr><tr><th>packages/tokens/tokens.json</th><td>W3C Design Tokens format for Style Dictionary and similar tools.</td></tr><tr><th>packages/tokens/figma-tokens-studio.json</th><td>Tokens Studio format for Figma variables.</td></tr></tbody></table>
         <h2>Regenerate</h2>${pre(`npm install\nnpm run build:tokens   # reads @atlaskit/tokens, writes packages/tokens and dist/`)}`,
-      about: `<h1>About and credits</h1><p class="lede">Unison is an independent design system that implements two public design foundations side by side. It isn't affiliated with or endorsed by Atlassian or Apple.</p>
-        <table class="specs"><tbody><tr><th>Web foundations</th><td>Token names and structure come from <a href="https://www.npmjs.com/package/@atlaskit/tokens" target="_blank" rel="noopener">@atlaskit/tokens</a> (Apache License 2.0, © Atlassian). Colour values are remapped onto ramps from <a href="https://tailwindcss.com" target="_blank" rel="noopener">Tailwind CSS</a> (MIT) in <code>scripts/unison-palette.mjs</code>. Guidance links point to atlassian.design.</td></tr><tr><th>Mobile foundations</th><td>Colour and type values follow the tables in Apple's Human Interface Guidelines. Component styling is original CSS.</td></tr><tr><th>Fonts</th><td>Inter (SIL Open Font License) is the web typeface. San Francisco is used only through the system font stack.</td></tr><tr><th>Icons</th><td>Original to Unison, MIT licensed. SF Symbols and Atlassian icons are not included.</td></tr><tr><th>Trademarks</th><td>Atlassian, Apple, iPhone and iOS are trademarks of their owners.</td></tr></tbody></table>`,
+      about: `<h1>About and credits</h1><p class="lede">Sutra is an independent design system that implements two public design foundations side by side. It isn't affiliated with or endorsed by Atlassian or Apple.</p>
+        <table class="specs"><tbody><tr><th>Web foundations</th><td>Token names and structure come from <a href="https://www.npmjs.com/package/@atlaskit/tokens" target="_blank" rel="noopener">@atlaskit/tokens</a> (Apache License 2.0, © Atlassian). Colour values are remapped onto ramps from <a href="https://tailwindcss.com" target="_blank" rel="noopener">Tailwind CSS</a> (MIT) in <code>scripts/sutra-palette.mjs</code>. Guidance links point to atlassian.design.</td></tr><tr><th>Mobile foundations</th><td>Colour and type values follow the tables in Apple's Human Interface Guidelines. Component styling is original CSS.</td></tr><tr><th>Fonts</th><td>Inter (SIL Open Font License) is the web typeface. San Francisco is used only through the system font stack.</td></tr><tr><th>Icons</th><td>Original to Sutra, MIT licensed. SF Symbols and Atlassian icons are not included.</td></tr><tr><th>Trademarks</th><td>Atlassian, Apple, iPhone and iOS are trademarks of their owners.</td></tr></tbody></table>`,
     };
     return `<div class="doc">${pages[id] || notFound()}</div>`;
   }
@@ -540,13 +543,13 @@
     app.className = full ? "layout layout--full" : "layout";
     app.innerHTML = full ? `<main class="main" id="main">${html}${footer()}</main>` : `<aside class="side" aria-label="Section navigation">${sidebar(side, cur)}</aside><main class="main" id="main">${html}${footer()}</main>`;
     $$(".gnav-links a").forEach((l) => l.setAttribute("aria-current", l.dataset.sec === (a || "home") ? "page" : "false"));
-    document.title = (($("h1", app) || {}).innerText || "Unison").replace(/\s+/g, " ").trim() + (a ? " · Unison Design System" : "");
+    document.title = (($("h1", app) || {}).innerText || "Sutra").replace(/\s+/g, " ").trim() + (a ? " · Sutra Design System" : "");
     setMenu(false);
     window.scrollTo(0, 0);
     const curLink = $(".side [aria-current='page']"), sideEl = $(".side"); if (curLink && sideEl) sideEl.scrollTop = curLink.offsetTop - sideEl.clientHeight / 2;
     fitThumbs(); if (document.fonts) document.fonts.ready.then(fitThumbs);
   }
-  const footer = () => `<footer class="footer">Unison Design System · <a href="${REPO}" target="_blank" rel="noopener">GitHub</a> · Web token structure from @atlaskit/tokens (Apache-2.0), colours from Tailwind CSS ramps (MIT). Mobile values from Apple's Human Interface Guidelines. Not affiliated with Atlassian or Apple.</footer>`;
+  const footer = () => `<footer class="footer">Sutra Design System · <a href="${REPO}" target="_blank" rel="noopener">GitHub</a> · Web token structure from @atlaskit/tokens (Apache-2.0), colours from Tailwind CSS ramps (MIT). Mobile values from Apple's Human Interface Guidelines. Not affiliated with Atlassian or Apple.</footer>`;
   function setMenu(open) {
     document.body.classList.toggle("side-open", open);
     const b = $("#menu-btn"); if (b) { b.setAttribute("aria-expanded", open); b.setAttribute("aria-label", open ? "Close navigation" : "Open navigation"); }

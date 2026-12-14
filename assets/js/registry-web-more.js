@@ -1,5 +1,5 @@
 // More web components: base controls Atlassian doesn't ship, app blocks, and AI interface components.
-// All use Atlassian tokens (--ds-*) and Unison's un- classes.
+// All use Atlassian tokens (--ds-*) and Sutra's un- classes.
 (function () {
   const I = window.ic;
   const { field, spinner } = window.WEBH;
