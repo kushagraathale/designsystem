@@ -349,7 +349,7 @@
     C("live-chart", "Live chart", "Charts", EASY("live-line-chart"),
       "A live chart streams new points in from the right as data arrives, with the latest value called out.",
       [ex("Requests per second", "A new point arrives every second. Pause stops the stream.",
-        `<div class="un-live" style="width:480px"><div class="un-row" style="justify-content:space-between"><span><small class="un-text-subtle">Requests / s</small><b class="un-h-l un-live-value">1,284</b></span><button class="un-btn un-btn--subtle un-btn--compact un-live-pause" aria-pressed="false">${I("pause", 14)}Pause</button></div><svg viewBox="0 0 480 140" preserveAspectRatio="none" aria-hidden="true"><path class="un-live-area"/><path class="un-live-line"/><circle class="un-live-dot" r="4"/></svg></div>`)],
+        `<div class="un-live" style="width:480px"><div class="un-live-head"><span class="un-live-stat"><small class="un-text-subtle">Requests / s</small><b class="un-h-l un-live-value">1,284</b></span><button class="un-btn un-btn--subtle un-btn--compact un-live-pause" aria-pressed="false">${I("pause", 14)}Pause</button></div><svg class="un-live-plot" viewBox="0 0 480 140" aria-hidden="true"><path class="un-live-area"/><path class="un-live-line"/><circle class="un-live-dot" r="4"/></svg></div>`)],
       [["Rate", "1 point per second, 60 points shown"], ["Line", "2px, chart.categorical 1"], ["Latest", "Dot plus value above the chart"]],
       ["Let people pause the stream.", "Show the latest value in text."], ["Don't animate the y-axis scale on every point."],
       ["The latest value is in text; the chart is decorative.", "Streaming stops under reduced motion until people press play."]));

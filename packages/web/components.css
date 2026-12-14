@@ -1544,7 +1544,9 @@ polygon.un-viz-area.un-viz-line { stroke: var(--c); stroke-width: 2; }
 
 /* Live chart */
 .un-live { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: var(--ds-radius-xlarge); background: var(--ds-surface-raised); box-shadow: inset 0 0 0 1px var(--ds-border); }
-.un-live svg { width: 100%; height: 140px; overflow: visible; }
+.un-live-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.un-live-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.un-live-plot { display: block; width: 100%; height: 140px; overflow: visible; }
 .un-live-line { fill: none; stroke: var(--ds-chart-categorical-1); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .un-live-area { fill: var(--ds-chart-categorical-1); opacity: .12; }
 .un-live-dot { fill: var(--ds-chart-categorical-1); stroke: var(--ds-surface-raised); stroke-width: 2; }

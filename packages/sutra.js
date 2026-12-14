@@ -305,17 +305,23 @@
   }
   function liveChart(el) {
     const line = $(".un-live-line", el), area = $(".un-live-area", el), dot = $(".un-live-dot", el), out = $(".un-live-value", el);
-    const W = 480, H = 140, N = 60; const pts = Array.from({ length: N }, (_, i) => 1100 + Math.sin(i / 5) * 120 + Math.random() * 80);
+    const plot = line.ownerSVGElement, H = 140, N = 60; let W = 480; const pts = Array.from({ length: N }, (_, i) => 1100 + Math.sin(i / 5) * 120 + Math.random() * 80);
     const draw = () => {
+      const w = Math.round(plot.getBoundingClientRect().width); if (w > 0 && w !== W) { W = w; plot.setAttribute("viewBox", `0 0 ${W} ${H}`); }
       const lo = 900, hi = 1600, x = (i) => (i / (N - 1)) * W, y = (p) => H - ((p - lo) / (hi - lo)) * H;
       const d = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p).toFixed(1)}`).join("");
       line.setAttribute("d", d); area.setAttribute("d", `${d}L${W} ${H}L0 ${H}Z`);
       dot.setAttribute("cx", W); dot.setAttribute("cy", y(pts[N - 1]).toFixed(1)); out.textContent = Math.round(pts[N - 1]).toLocaleString("en-US");
     };
-    draw();
+    draw(); if ("ResizeObserver" in root) new ResizeObserver(draw).observe(plot);
     el.__paused = RM();
-    const pb = $(".un-live-pause", el); if (pb && el.__paused) { pb.setAttribute("aria-pressed", "true"); pb.lastChild.textContent = "Play"; }
+    const pb = $(".un-live-pause", el); if (pb) livePause(pb, el.__paused);
     every(el, 1000, () => { if (el.__paused) return; const last = pts[pts.length - 1]; pts.push(clamp(last + (Math.random() - 0.48) * 90, 950, 1550)); pts.shift(); draw(); });
+  }
+  const LIVE_ICON = { pause: '<path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/>', play: '<path fill="currentColor" d="M8 5.5v13l10.5-6.5Z"/>' };
+  function livePause(pb, paused) {
+    const ic = pb.querySelector("svg"); if (ic) ic.innerHTML = LIVE_ICON[paused ? "play" : "pause"];
+    pb.setAttribute("aria-pressed", paused); pb.lastChild.textContent = paused ? "Play" : "Pause";
   }
   function feed(el) {
     const list = $(".un-feed-list", el); if (!list || RM()) return;
@@ -580,7 +586,7 @@
     if ((el = t.closest("[data-billing]"))) { const seg = el.closest(".un-segmented"); segSelect(seg, el); $$(".un-numflow[data-m]", seg.parentElement).forEach((n) => nfSet(n, +n.dataset[el.dataset.billing])); return; }
     if ((el = t.closest(".un-kanban-card"))) return;
     if ((el = t.closest(".un-donut-legend button"))) { const d = el.closest(".un-donut"), on = el.getAttribute("aria-pressed") !== "true"; if (!on && $$(".un-donut-legend [aria-pressed=true]", d).length === 1) return; el.setAttribute("aria-pressed", on); $(`.un-donut-seg[data-name="${el.dataset.name}"]`, d).classList.toggle("is-hidden", !on); donutLayout(d); return; }
-    if ((el = t.closest(".un-live-pause"))) { const l = el.closest(".un-live"); l.__paused = !l.__paused; el.setAttribute("aria-pressed", l.__paused); el.lastChild.textContent = l.__paused ? "Play" : "Pause"; return; }
+    if ((el = t.closest(".un-live-pause"))) { const l = el.closest(".un-live"); l.__paused = !l.__paused; livePause(el, l.__paused); return; }
     if ((el = t.closest(".un-scramble-btn"))) { $$(".un-scramble", el.parentElement).forEach(scramble); return; }
     if ((el = t.closest(".un-stream-btn"))) { return stream(parentWith(el, ".un-stream"), el); }
     if ((el = t.closest(".un-reveal-replay"))) { const tx = parentWith(el, ".un-reveal-text"); tx.classList.remove("is-in"); const b = tx.closest(".un-scrollframe-body"); b.scrollTo({ top: 0, behavior: "auto" }); setTimeout(() => b.scrollTo({ top: tx.offsetTop - 40, behavior: RM() ? "auto" : "smooth" }), 50); setTimeout(() => tx.classList.add("is-in"), 500); return; }
